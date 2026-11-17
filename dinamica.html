@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a2330">
+<title>Vento e pendio · Libretto di volo</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a2330;--panel:#11324a;--line:#25506f;--text:#eaf2f8;--muted:#a6c0d4;--school:#b43128;--sky:#79b9e0;--wind:#ffffff;--warn:#ff6b5a;--ok:#7fd1a6;--amber:#f2c14e;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px;display:flex;flex-direction:column;gap:16px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:6px 12px 6px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.draft{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--school);border-radius:999px;padding:4px 10px;white-space:nowrap}
+header{display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);font-size:14px}
+h1{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;margin:0;text-wrap:balance}
+.lead{color:var(--muted);margin:4px 0 0;font-size:16px;line-height:1.4;max-width:60ch}
+.stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#2b5c99;touch-action:manipulation}
+canvas{display:block;width:100%;height:min(58vh,500px)}
+.readout{display:flex;align-items:center;gap:14px;padding:8px 14px;background:var(--panel);border-top:1px solid var(--line);flex-wrap:wrap}
+.readout div{display:flex;flex-direction:column;line-height:1.1}
+.readout span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.readout strong{font-family:var(--display);font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{margin-left:auto;font-family:var(--display);font-weight:700;font-size:15px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:rgba(127,209,166,.18);color:var(--ok)}.chip.mid{background:rgba(242,193,78,.18);color:var(--amber)}.chip.warn{background:rgba(255,107,90,.2);color:var(--warn)}
+.narr{background:var(--panel);border-top:1px solid var(--line);padding:12px 14px;min-height:72px;font-size:15px;line-height:1.35;display:flex;gap:10px;align-items:flex-start}
+.narr b{font-family:var(--display);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);white-space:nowrap;padding-top:2px}
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:14px}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl>label,.ctl>.lab{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px}
+.ctl output{font-family:var(--display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.ctl small{color:var(--muted);font-size:13px;line-height:1.3}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#7fb0d8,#eaf2f8)}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#7fb0d8,#eaf2f8)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ink);margin-top:-9px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:var(--body);font-weight:600;font-size:15px;color:var(--text);background:#1b3e5a;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--text);color:var(--ink)}
+button.primary{background:var(--school);color:#fff;border-color:var(--school);font-size:16px;padding:11px 18px}
+.floatbtn{position:absolute;right:10px;top:10px;font-size:14px;padding:8px 13px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+h2{font-family:var(--display);font-weight:700;font-size:24px;margin:0}
+ol.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;line-height:1.4;font-size:16px}
+ol.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:18px;width:30px;height:30px;border-radius:50%;background:var(--school);color:#fff;display:grid;place-items:center}
+ol.steps li strong{display:block;font-family:var(--display);font-size:19px;font-weight:700}
+.note{background:rgba(180,49,40,.16);border:1px solid rgba(180,49,40,.5);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;margin:0}
+footer{color:var(--muted);font-size:13px;line-height:1.4}
+@media (max-width:600px){main{gap:10px}h1{font-size:28px}.eyebrow{font-size:12px}.lead,.ctl small{display:none}canvas{height:40vh}
+  .narr{min-height:0;font-size:14px;padding:8px 12px}.controls{padding:10px 14px;gap:8px}.ctl{gap:2px}.ctl>label,.ctl>.lab{font-size:14px}.ctl output{font-size:19px}.readout strong{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="./#teoria-meteo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Studio</a>
+    <span class="draft">Bozza da rivedere</span>
+  </div>
+  <header>
+    <div class="eyebrow">Teoria · Meteorologia</div>
+    <h1>Vento e pendio</h1>
+    <p class="lead">Il vento che incontra un pendio è costretto a salire. Cambia vento, direzione e pendio, poi sposta la vela: davanti al pendio, sopra la cresta o dietro.</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="cv" aria-label="Sezione di un pendio con il vento che sale davanti e il sottovento dietro la cresta"></canvas>
+    <div class="readout">
+      <div><span>Aria che sale</span><strong id="oW">–</strong></div>
+      <div><span>Variometro</span><strong id="oV">–</strong></div>
+      <div><span>Avanzi a</span><strong id="oG">–</strong></div>
+      <span class="chip ok" id="oChip">–</span>
+    </div>
+    <div class="narr" aria-live="polite"><b id="nk">Ora</b><span id="nt"></span></div>
+  </div>
+
+  <section class="controls" aria-label="Condizioni">
+    <div class="ctl">
+      <label for="v">Vento <output id="vv"></output></label>
+      <input id="v" type="range" min="0" max="40" step="1" value="18">
+      <small>Con poco vento la salita non basta; con troppo vento si fatica ad avanzare e si rischia di finire dietro la cresta.</small>
+    </div>
+    <div class="ctl">
+      <span class="lab">Direzione rispetto al pendio</span>
+      <div class="row" role="group" aria-label="Direzione" id="dir">
+        <button data-d="0" aria-pressed="true">Frontale</button>
+        <button data-d="45">Di traverso</button>
+        <button data-d="90">Parallelo</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="lab">Pendio</span>
+      <div class="row" role="group" aria-label="Pendio" id="slope">
+        <button data-p="dolce">Dolce</button>
+        <button data-p="ripido" aria-pressed="true">Ripido</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="lab">La vela è</span>
+      <div class="row" role="group" aria-label="Posizione della vela" id="pos">
+        <button data-q="davanti" aria-pressed="true">Davanti al pendio</button>
+        <button data-q="sopra">Alta sopra la cresta</button>
+        <button data-q="dietro">Dietro la cresta</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2>Come funziona</h2>
+    <ol class="steps">
+      <li><div><strong>Il pendio devia il vento verso l'alto</strong>Davanti e poco sopra il pendio esposto al vento l'aria sale: è l'ascendenza dinamica.</div></li>
+      <li><div><strong>Conta la parte di vento che "spinge" sul pendio</strong>Vento frontale e pendio ripido danno più salita. Di traverso la salita cala, parallelo al pendio quasi sparisce.</div></li>
+      <li><div><strong>Dietro la cresta l'aria scende</strong>Oltre la cresta il flusso si stacca dal terreno: aria che scende e rotori turbolenti. Più vento c'è, più il sottovento è esteso e violento.</div></li>
+      <li><div><strong>La vela deve poter avanzare</strong>La vela vola a circa 35 km/h rispetto all'aria. Con vento forte la velocità sul suolo si avvicina a zero: si resta fermi o si arretra verso la cresta.</div></li>
+    </ol>
+    <p class="note"><strong>Bozza.</strong> Questa pagina deve ancora essere controllata dagli istruttori della scuola. I numeri sono indicativi: i limiti di vento per gli allievi li decide l'istruttore.</p>
+  </section>
+
+  <footer>Modello semplificato a scopo didattico. Testi e grafica: don Dario Acquaroli.</footer>
+</main>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S = { v: 18, d: 0, p: 'ripido', q: 'davanti' };
+const TRIM = 35, SINK = 1.1;
+let W = 0, H = 0, DPR = 1, GY = 0, X0 = 0, XP = 0, X1 = 0, HP = 0;
+
+function resize() {
+  const r = cv.getBoundingClientRect(); DPR = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); GY = H * 0.9; geo();
+}
+function geo() { HP = H * (S.p === 'ripido' ? 0.46 : 0.36); XP = W * 0.6; X0 = XP - (S.p === 'ripido' ? HP * 1.25 : HP * 2.3); X1 = XP + HP * 0.9; }
+/* altezza del terreno (px sopra GY) */
+function terr(x) {
+  if (x <= X0 || x >= X1 + W) return 0;
+  if (x <= XP) { const t = (x - X0) / (XP - X0); return HP * (t * t * (3 - 2 * t)); }
+  const t = Math.min(1, (x - XP) / (X1 - XP)); return HP * (1 - t * t * (3 - 2 * t)) * 0.75 + HP * 0.25 * Math.max(0, 1 - (x - XP) / (W - XP));
+}
+const nFrac = () => Math.cos(S.d * Math.PI / 180);
+function lift() {
+  const vn = S.v / 3.6 * nFrac(), sl = S.p === 'ripido' ? Math.sin(35 * Math.PI / 180) : Math.sin(20 * Math.PI / 180);
+  const front = vn * sl * 0.5;
+  if (S.q === 'davanti') return front;
+  if (S.q === 'sopra') return front * 0.45;
+  return -(0.3 + S.v / 3.6 * 0.3 * Math.max(0.3, nFrac()));
+}
+/* linee di flusso */
+const LINES = [0.06, 0.16, 0.3, 0.48, 0.7];
+function streamY(x, h0) {                       // h0 in px sopra il suolo lontano
+  const decay = Math.exp(-h0 / (HP * 0.9));
+  const k = nFrac();
+  let lift = terr(Math.min(x, XP)) * decay * k;
+  if (x > XP) {                                 // dopo la cresta il flusso si stacca
+    const t = Math.min(1, (x - XP) / (W * 0.5));
+    lift = HP * decay * k * (1 - 0.35 * t);
+  }
+  return GY - h0 - lift;
+}
+let parts = [];
+for (let i = 0; i < 70; i++) parts.push({ x: Math.random(), l: i % LINES.length, ph: Math.random() * 6.28 });
+let swirls = [];
+for (let i = 0; i < 22; i++) swirls.push({ a: Math.random() * 6.28, r: 6 + Math.random() * 14, cx: Math.random(), cy: Math.random(), w: 1 + Math.random() });
+
+let gl = { x: 0, y: 0 }, t0 = performance.now(), last = t0;
+function target() {
+  if (S.q === 'davanti') return [X0 + (XP - X0) * 0.7 - 10, GY - terr(X0 + (XP - X0) * 0.7) - HP * 0.35];
+  if (S.q === 'sopra') return [XP - 6, GY - HP - HP * 0.9];
+  return [XP + (X1 - XP) * 0.6, GY - terr(XP + (X1 - XP) * 0.6) - HP * 0.28];
+}
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = (now - t0) / 1000;
+  const g = ctx.createLinearGradient(0, 0, 0, GY); g.addColorStop(0, '#2a5c98'); g.addColorStop(1, '#a9cfee');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const k = nFrac(), vf = S.v / 40;
+  /* zona di salita */
+  if (k > 0.1 && S.v > 3) {
+    ctx.fillStyle = `rgba(127,209,166,${0.10 + 0.22 * k * Math.min(1, vf * 1.6)})`;
+    ctx.beginPath(); ctx.moveTo(X0 + (XP - X0) * 0.25, GY - terr(X0 + (XP - X0) * 0.25));
+    const xa = X0 + (XP - X0) * 0.25, xb = XP + (X1 - XP) * 0.12;
+    for (let x = xa; x <= xb; x += 4) { const t = (x - xa) / (xb - xa); ctx.lineTo(x, GY - terr(x) - HP * Math.sin(Math.PI * Math.min(1, t * 1.08)) * (0.35 + 0.45 * vf) * k); }
+    for (let x = xb; x >= xa; x -= 4) ctx.lineTo(x, GY - terr(x));
+    ctx.fill();
+  }
+  /* sottovento */
+  const lee = Math.min(1, 0.25 + vf * 1.2) * Math.max(0.15, k);
+  ctx.fillStyle = `rgba(255,107,90,${0.05 + 0.3 * lee})`;
+  ctx.beginPath(); ctx.moveTo(XP, GY - HP);
+  const leeLen = (X1 - XP) * (0.8 + vf * 1.4);
+  for (let x = XP; x <= Math.min(W, XP + leeLen); x += 6) ctx.lineTo(x, Math.min(GY - terr(x), GY - HP + (x - XP) * 0.12));
+  for (let x = Math.min(W, XP + leeLen); x >= XP; x -= 6) ctx.lineTo(x, GY - terr(x));
+  ctx.fill();
+  /* rotori */
+  for (const s of swirls) {
+    if (!reduce) s.a += dt * s.w * (0.5 + vf * 3);
+    const cx = XP + 12 + s.cx * leeLen * 0.9, base = GY - terr(cx);
+    const cy = base - 8 - s.cy * Math.max(10, (base - (GY - HP)) * 0.8);
+    ctx.strokeStyle = `rgba(255,255,255,${0.1 + 0.5 * lee})`; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(cx, cy, s.r * (0.6 + lee * 0.6), s.a, s.a + 4.2); ctx.stroke();
+  }
+  /* linee di flusso e particelle */
+  for (const h of LINES) {
+    const h0 = h * GY * 0.9;
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.2; ctx.beginPath();
+    for (let x = 0; x <= W; x += 6) { const y = streamY(x, h0); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke();
+  }
+  for (const p of parts) {
+    if (!reduce) p.x += dt * (0.02 + S.v / 600);
+    if (p.x > 1) p.x -= 1;
+    const x = p.x * W, y = streamY(x, LINES[p.l] * GY * 0.9);
+    ctx.fillStyle = `rgba(255,255,255,${0.5 + 0.4 * vf})`; ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill();
+  }
+  /* terreno */
+  ctx.fillStyle = '#4f7a66'; ctx.beginPath(); ctx.moveTo(0, H);
+  for (let x = 0; x <= W; x += 4) ctx.lineTo(x, GY - terr(x)); ctx.lineTo(W, H); ctx.fill();
+  ctx.fillStyle = '#3d6652'; ctx.fillRect(0, GY, W, H - GY);
+  ctx.font = '700 12px Barlow, system-ui'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left';
+  ctx.fillText('VENTO →', 10, 20);
+  ctx.textAlign = 'center';
+  if (k > 0.2 && S.v > 3) ctx.fillText('sale', X0 + (XP - X0) * 0.55, GY - terr(X0 + (XP - X0) * 0.55) - HP * 0.42);
+  if (k > 0.2) ctx.fillText('sottovento', Math.min(W - 40, XP + leeLen * 0.55), GY - HP * 0.55);
+  if (k < 0.2) { ctx.fillStyle = 'rgba(10,35,48,.75)'; ctx.fillRect(W / 2 - 120, 30, 240, 26); ctx.fillStyle = '#fff'; ctx.fillText('Vento parallelo: scorre lungo il pendio', W / 2, 48); }
+  /* vela */
+  const [tx, ty] = target(); gl.x += (tx - gl.x) * (1 - Math.pow(0.08, dt)); gl.y += (ty - gl.y) * (1 - Math.pow(0.08, dt));
+  const shake = S.q === 'dietro' && !reduce ? Math.sin(t * 17) * (2 + vf * 6) : Math.sin(t * 1.6) * 3;
+  drawGlider(gl.x, gl.y + shake, S.q === 'dietro' ? Math.sin(t * 9) * 0.25 * vf : 0);
+  requestAnimationFrame(frame);
+}
+function drawGlider(x, y, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(-1, 1);
+  ctx.strokeStyle = 'rgba(20,20,30,.85)'; ctx.lineWidth = .9;
+  ctx.beginPath(); ctx.moveTo(-14, -2); ctx.lineTo(0, 14); ctx.lineTo(14, -2); ctx.stroke();
+  ctx.fillStyle = '#b43128'; ctx.beginPath(); ctx.moveTo(-17, -1); ctx.quadraticCurveTo(0, -14, 17, -1); ctx.quadraticCurveTo(0, -8, -17, -1); ctx.fill();
+  ctx.fillStyle = '#1b2232'; ctx.beginPath(); ctx.arc(0, 15, 3, 0, 7); ctx.fill(); ctx.restore();
+}
+const f1 = n => (Math.round(n * 10) / 10).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const setN = (k, t) => { $('nk').textContent = k; $('nt').textContent = t; };
+function ui() {
+  geo();
+  $('vv').textContent = S.v + ' km/h';
+  const w = lift(), vario = w - SINK, gs = TRIM - S.v * Math.max(0.2, nFrac());
+  $('oW').textContent = (w >= 0 ? '+' : '−') + f1(Math.abs(w)) + ' m/s';
+  $('oV').textContent = (vario >= 0 ? '+' : '−') + f1(Math.abs(vario)) + ' m/s';
+  $('oG').textContent = Math.max(0, Math.round(gs)) + ' km/h';
+  const c = $('oChip');
+  let cls, lab, k = 'Ora', msg;
+  if (S.q === 'dietro') { cls = 'warn'; lab = 'Sottovento'; k = 'Attenzione';
+    msg = S.v < 8 ? 'Con poco vento il sottovento è debole, ma qui l\'aria scende comunque: non è il posto dove stare.' : 'Dietro la cresta l\'aria scende e si rompe in rotori: la vela perde quota e può chiudersi. Si sta sempre davanti al pendio.'; }
+  else if (S.v >= 26 && nFrac() > 0.5) { cls = 'warn'; lab = 'Troppo vento'; k = 'Attenzione';
+    msg = 'La salita c\'è, ma avanzi a ' + Math.max(0, Math.round(gs)) + ' km/h sul suolo: fatichi a staccarti dal pendio e rischi di essere spinto dietro la cresta.'; }
+  else if (vario < 0) { cls = 'mid'; lab = 'Non basta';
+    msg = nFrac() < 0.2 ? 'Il vento scorre parallelo al pendio e non è costretto a salire: niente dinamica.' : S.v < 12 ? 'Vento debole: l\'aria sale meno di quanto la vela scende. Si plana verso l\'atterraggio.' : 'L\'aria sale, ma non abbastanza da compensare la discesa della vela (circa 1,1 m/s).'; }
+  else { cls = 'ok'; lab = 'Si sta in aria';
+    msg = S.q === 'sopra' ? 'Sopra la cresta la salita è più debole e il vento ti spinge indietro: meglio restare davanti al pendio.' : 'L\'aria sale più di quanto la vela scende: davanti al pendio si sta in aria, avanti e indietro lungo il costone.'; }
+  c.className = 'chip ' + cls; c.textContent = lab; setN(k, msg);
+}
+$('v').addEventListener('input', e => { S.v = +e.target.value; ui(); });
+const group = (id, key, attr) => $(id).addEventListener('click', e => { const b = e.target.closest('[data-' + attr + ']'); if (!b) return;
+  S[key] = attr === 'd' ? +b.dataset[attr] : b.dataset[attr]; $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); ui(); });
+group('dir', 'd', 'd'); group('slope', 'p', 'p'); group('pos', 'q', 'q');
+addEventListener('resize', () => { resize(); });
+resize(); ui(); const [x, y] = target(); gl.x = x; gl.y = y; requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

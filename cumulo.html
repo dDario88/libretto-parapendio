@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a2330">
+<title>Come nasce un cumulo · Libretto di volo</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* colori della scuola: blu notte, rosso, celeste; l'arancione resta per l'aria calda */
+  --ink:#0a2330;
+  --panel:#11324a;
+  --line:#25506f;
+  --text:#eaf2f8;
+  --muted:#a6c0d4;
+  --school:#b43128;
+  --sky:#79b9e0;
+  --thermal:#f2a65a;
+  --warn:#ff6b5a;
+  --ok:#7fd1a6;
+  --blue:#79b9e0;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px;display:flex;flex-direction:column;gap:16px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:6px 12px 6px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.draft{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--school);border-radius:999px;padding:4px 10px;white-space:nowrap}
+header{display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);font-size:14px}
+h1{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;margin:0;text-wrap:balance}
+.lead{color:var(--muted);margin:4px 0 0;font-size:16px;line-height:1.4;max-width:60ch}
+.stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#2b5c99;touch-action:manipulation}
+canvas{display:block;width:100%;height:min(64vh,560px);cursor:pointer}
+.narr{background:var(--panel);border-top:1px solid var(--line);padding:12px 14px;min-height:84px;font-size:15px;line-height:1.35;display:flex;gap:10px;align-items:flex-start}
+.narr b{font-family:var(--display);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);white-space:nowrap;padding-top:2px}
+.chip{display:inline-block;align-self:flex-start;font-family:var(--display);font-weight:700;font-size:17px;padding:3px 10px;border-radius:999px;line-height:1.2}
+.chip.blu{background:rgba(121,185,224,.18);color:var(--blue)}
+.chip.ok{background:rgba(127,209,166,.18);color:var(--ok)}
+.chip.warn{background:rgba(255,107,90,.2);color:var(--warn)}
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:14px}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px}
+.ctl label output{font-family:var(--display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.ctl small{color:var(--muted);font-size:13px;line-height:1.3}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--track-a),var(--track-b))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--track-a),var(--track-b))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ink);margin-top:-9px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+#t{--track-a:#7fb0d8;--track-b:var(--thermal)}
+#td{--track-a:#c9b48a;--track-b:#5fa8e8}
+#inv{--track-a:#55607a;--track-b:#c9d6ee}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:var(--body);font-weight:600;font-size:15px;color:var(--text);background:#1b3e5a;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--text);color:var(--ink)}
+button.primary{background:var(--school);color:#fff;border-color:var(--school);font-size:16px;padding:11px 18px}
+h2{font-family:var(--display);font-weight:700;font-size:24px;margin:0}
+ol.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;line-height:1.4;font-size:16px}
+ol.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:18px;width:30px;height:30px;border-radius:50%;background:var(--school);color:#fff;display:grid;place-items:center}
+ol.steps li strong{display:block;font-family:var(--display);font-size:19px;font-weight:700}
+.rule{font-family:var(--display);font-size:20px;background:#1b3e5a;border-radius:12px;padding:10px 12px;font-variant-numeric:tabular-nums;border-left:4px solid var(--sky)}
+.floatbtn{position:absolute;right:10px;top:10px;font-size:14px;padding:8px 13px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.readout{display:flex;align-items:center;gap:14px;padding:8px 14px;background:var(--panel);border-top:1px solid var(--line)}
+.readout div{display:flex;flex-direction:column;line-height:1.1}
+.readout span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.readout strong{font-family:var(--display);font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout .chip{margin-left:auto;font-size:15px;text-transform:none;letter-spacing:0;align-self:center;white-space:nowrap}
+.presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+.presets::-webkit-scrollbar{display:none}
+.presets button{white-space:nowrap;font-size:14px;padding:7px 12px}
+.note{background:rgba(180,49,40,.16);border:1px solid rgba(180,49,40,.5);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4}
+@media (max-width:600px){
+  main{gap:10px}
+  h1{font-size:28px}
+  .eyebrow{font-size:12px}
+  .lead,.ctl small{display:none}
+  canvas{height:39vh}
+  .narr{min-height:0;font-size:14px;padding:8px 12px}
+  .controls{padding:10px 14px;gap:4px}
+  .ctl{gap:0}
+  .ctl label{font-size:14px}
+  .ctl label output{font-size:19px}
+  input[type=range]{height:28px}
+}
+footer{color:var(--muted);font-size:13px;line-height:1.4}
+@media (max-width:380px){h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="./#teoria-meteo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Studio</a>
+    <span class="draft">Bozza da rivedere</span>
+  </div>
+  <header>
+    <div class="eyebrow">Teoria · Meteorologia</div>
+    <h1>Come nasce un cumulo</h1>
+    <p class="lead">Muovi temperatura, umidità e inversione: guarda dove si forma la base della nube, fin dove sale la termica e che giornata ti aspetta.</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="sky" aria-label="Simulazione di una termica e di un cumulo"></canvas>
+    <button class="primary floatbtn" id="follow">Segui una bolla</button>
+    <div class="readout">
+      <div><span>Base</span><strong id="oBase">–</strong></div>
+      <div><span>Top termica</span><strong id="oTop">–</strong></div>
+      <span class="chip ok" id="oDay">–</span>
+    </div>
+    <div class="narr" aria-live="polite"><b id="nk">Ora</b><span id="nt"></span></div>
+  </div>
+
+  <section class="controls" aria-label="Condizioni">
+    <div class="row presets" role="group" aria-label="Esempi">
+      <button data-p="estate">Mattina d'estate</button>
+      <button data-p="cross">Giornata da cross</button>
+      <button data-p="blu">Termica blu</button>
+      <button data-p="temporale">Temporale</button>
+    </div>
+    <div class="ctl">
+      <label for="t">Temperatura al suolo <output id="vt"></output></label>
+      <input id="t" type="range" min="8" max="36" step="1" value="24">
+      <small>Più il suolo è caldo, più l'aria che parte è calda e la termica è forte.</small>
+    </div>
+    <div class="ctl">
+      <label for="td">Punto di rugiada <output id="vtd"></output></label>
+      <input id="td" type="range" min="-4" max="24" step="1" value="12">
+      <small>Misura l'umidità: più è vicino alla temperatura, più l'aria è umida e la nube nasce bassa.</small>
+    </div>
+    <div class="ctl">
+      <label for="inv">Inversione in quota <output id="vinv"></output></label>
+      <input id="inv" type="range" min="600" max="3600" step="100" value="2600">
+      <small>Uno strato d'aria più calda che fa da coperchio: la termica lì si ferma. Tutto a destra: nessuna inversione.</small>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2>Come funziona</h2>
+    <ol class="steps">
+      <li><div><strong>Il sole scalda il suolo, non l'aria</strong>Rocce e campi asciutti si scaldano più di boschi e laghi.</div></li>
+      <li><div><strong>L'aria sopra si scalda e sale</strong>È più calda e più leggera dell'aria intorno: è la termica.</div></li>
+      <li><div><strong>Salendo si raffredda</strong>Si espande e perde circa 1 °C ogni 100 m. Il suo punto di rugiada scende molto meno, circa 0,2 °C ogni 100 m.</div></li>
+      <li><div><strong>Condensa: nasce la base</strong>Quando temperatura e rugiada si incontrano il vapore diventa goccioline. La base è piatta perché la quota è la stessa per tutta la termica.</div></li>
+      <li><div><strong>Il cumulo cresce fino al coperchio</strong>Con un'inversione resta un bel cumulo da volo. Senza coperchio e con aria umida può crescere in verticale fino al cumulonembo.</div></li>
+    </ol>
+    <div class="rule">Base ≈ 125 m × (T − Td)</div>
+    <p class="note"><strong>Bozza.</strong> Questa pagina deve ancora essere controllata dagli istruttori della scuola. In caso di dubbio vale quello che dicono loro.</p>
+  </section>
+
+  <footer>Modello semplificato a scopo didattico, non sostituisce il briefing meteo dell'istruttore. Ispirato alla serie «Le parapente expliqué» di Sebastien Nash. Testi e grafica: don Dario Acquaroli.</footer>
+</main>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const cv = $('sky'), ctx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ZMAX = 3600;
+let W = 0, H = 0, DPR = 1, GY = 0, TOPPAD = 40;
+
+const S = { T: 24, Td: 12, inv: 2600 };
+const PRESETS = {
+  estate:   { T: 20, Td: 11, inv: 1700 },
+  cross:    { T: 27, Td: 11, inv: 3000 },
+  blu:      { T: 29, Td: 4,  inv: 1500 },
+  temporale:{ T: 30, Td: 20, inv: 3600 }
+};
+
+function model() {
+  const Td = Math.min(S.Td, S.T - 1);
+  const base = 125 * (S.T - Td);
+  const noInv = S.inv >= 3600;
+  let top, day;
+  if (!noInv && S.inv <= base) { top = S.inv; day = 'blu'; }
+  else if (base >= ZMAX) { top = ZMAX; day = 'blu'; }
+  else {
+    let cap = noInv ? Math.min(ZMAX + 4000, base + 700 + Math.max(0, Td - 6) * 260 + Math.max(0, S.T - 22) * 90) : S.inv;
+    top = cap;
+    day = (top - base) > 1600 ? 'warn' : 'ok';
+  }
+  return { Td, base, top, day, noInv };
+}
+
+/* ---------- scene geometry ---------- */
+function zy(z) { return GY - (GY - TOPPAD) * (z / ZMAX); }
+let FX0, FX1, CX;   // warm field
+function resize() {
+  const r = cv.getBoundingClientRect();
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = r.width; H = r.height;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  GY = H * 0.84;
+  FX0 = W * 0.42; FX1 = W * 0.70; CX = (FX0 + FX1) / 2;
+  buildBackdrop();
+}
+
+/* seeded random for stable shapes */
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+/* backdrop: mountains + ground drawn once per size */
+let back = null;
+function buildBackdrop() {
+  back = document.createElement('canvas');
+  back.width = cv.width; back.height = cv.height;
+  const b = back.getContext('2d'); b.setTransform(DPR,0,0,DPR,0,0);
+  seed = 11;
+  const ridge = (yb, amp, col, n) => {
+    b.fillStyle = col; b.beginPath(); b.moveTo(0, GY);
+    for (let i = 0; i <= n; i++) {
+      const x = W * i / n;
+      const y = yb - amp * (0.35 + 0.65 * rnd());
+      b.lineTo(x, y);
+    }
+    b.lineTo(W, GY); b.closePath(); b.fill();
+  };
+  ridge(GY - 10, H * 0.22, 'rgba(120,146,178,0.75)', 7);
+  ridge(GY, H * 0.13, '#4f7a66', 9);
+  // ground
+  const g = b.createLinearGradient(0, GY, 0, H);
+  g.addColorStop(0, '#4c7a45'); g.addColorStop(1, '#335a33');
+  b.fillStyle = g; b.fillRect(0, GY, W, H - GY);
+  // forest
+  for (let x = 6; x < FX0 - 10; x += 15) for (let y = GY + 6; y < H; y += 14) {
+    b.fillStyle = (x + y) % 3 ? '#27502f' : '#2f5c36';
+    b.beginPath(); b.arc(x + 6, y + 6, 7, 0, 7); b.fill();
+  }
+  // lake
+  b.fillStyle = '#4b8bb8'; b.beginPath();
+  b.ellipse(FX1 + (W - FX1) / 2, GY + (H - GY) * 0.5, (W - FX1) * 0.38, (H - GY) * 0.28, 0, 0, 7); b.fill();
+  b.font = '600 12px Barlow, system-ui'; b.fillStyle = 'rgba(255,255,255,.85)'; b.textAlign = 'center';
+  b.fillText('bosco', FX0 / 2, H - 8);
+  b.fillText('lago', FX1 + (W - FX1) / 2, GY + (H - GY) * 0.5 + 4);
+}
+
+/* ---------- cloud puffs (normalized) ---------- */
+seed = 3;
+const PUFFS = [];
+for (let i = 0; i < 80; i++) {
+  const v = rnd();               // vertical position 0..1
+  const spread = 1 - v * 0.55;   // narrower towards top
+  PUFFS.push({ u: (rnd() * 2 - 1) * spread, v, r: 0.2 + rnd() * 0.22, ph: rnd() * 6.28 });
+}
+
+/* ---------- live state ---------- */
+let cur = { base: 1500, top: 2600, grow: 0, dark: 0 };
+const bubbles = [];
+let follow = null;
+let pg = { z: 300, a: 0 };
+let flash = 0;
+let t0 = performance.now(), last = t0;
+
+function spawnBubble() {
+  bubbles.push({ x: FX0 + 14 + Math.random() * (FX1 - FX0 - 28), z: 0, v: 0, r: 4 + Math.random() * 6, w: Math.random() * 6.28 });
+}
+
+function draw(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const t = (now - t0) / 1000;
+  const m = model();
+  const k = 1 - Math.pow(0.04, dt);             // smoothing
+  cur.base += (Math.min(m.base, ZMAX + 200) - cur.base) * k;
+  cur.top += (Math.min(m.top, ZMAX + 4000) - cur.top) * k;
+  const wantGrow = m.day === 'blu' ? 0 : 1;
+  cur.grow += (wantGrow - cur.grow) * (1 - Math.pow(0.25, dt));
+  cur.dark += ((m.day === 'warn' ? 1 : 0) - cur.dark) * (1 - Math.pow(0.3, dt));
+
+  /* sky */
+  const hum = Math.max(0, Math.min(1, (m.Td + 4) / 28));
+  const sky = ctx.createLinearGradient(0, 0, 0, GY);
+  const top = mix([38, 84, 150], [70, 78, 96], cur.dark * 0.8);
+  const bot = mix(mix([150, 198, 236], [205, 220, 232], hum * 0.6), [120, 126, 140], cur.dark * 0.7);
+  sky.addColorStop(0, rgb(top)); sky.addColorStop(1, rgb(bot));
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+
+  /* sun */
+  const sx = W * 0.86, sy = zy(2900);
+  const sg = ctx.createRadialGradient(sx, sy, 4, sx, sy, 70);
+  sg.addColorStop(0, 'rgba(255,240,180,1)'); sg.addColorStop(0.3, 'rgba(255,224,130,.9)'); sg.addColorStop(1, 'rgba(255,224,130,0)');
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, 70, 0, 7); ctx.fill();
+
+  ctx.drawImage(back, 0, 0, W, H);
+
+  /* warm field, intensity from T */
+  const heat = Math.max(0, Math.min(1, (S.T - 8) / 26));
+  const pulse = reduce ? 1 : 0.9 + 0.1 * Math.sin(t * 3);
+  ctx.fillStyle = rgb(mix([150, 152, 80], [238, 150, 70], heat * pulse));
+  ctx.fillRect(FX0, GY, FX1 - FX0, H - GY);
+  ctx.font = '600 12px Barlow, system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.95)';
+  ctx.fillText('campo / rocce', CX, H - 8);
+
+  /* thermal column */
+  const colTop = Math.min(m.day === 'blu' ? m.top : cur.base, ZMAX);
+  const ty = zy(colTop);
+  const cg = ctx.createLinearGradient(0, GY, 0, ty);
+  cg.addColorStop(0, `rgba(242,166,90,${0.28 * heat + 0.06})`); cg.addColorStop(1, 'rgba(242,166,90,0)');
+  ctx.fillStyle = cg; ctx.beginPath();
+  ctx.moveTo(FX0 + 10, GY); ctx.lineTo(FX1 - 10, GY);
+  ctx.lineTo(CX + (FX1 - FX0) * 0.55, ty); ctx.lineTo(CX - (FX1 - FX0) * 0.55, ty); ctx.closePath(); ctx.fill();
+
+  /* bubbles */
+  if (!reduce && Math.random() < dt * (3 + heat * 9)) spawnBubble();
+  const zStop = m.day === 'blu' ? m.top : cur.base + 60;
+  for (let i = bubbles.length - 1; i >= 0; i--) {
+    const b = bubbles[i];
+    b.v = 240 + heat * 420;
+    b.z += b.v * dt;
+    const life = 1 - Math.max(0, (b.z - zStop * 0.82) / (zStop * 0.18));
+    if (life <= 0 || b.z > ZMAX) { bubbles.splice(i, 1); continue; }
+    const spread = 1 + b.z / 2000;
+    const x = CX + (b.x - CX) * spread + Math.sin(t * 2 + b.w) * 4;
+    ctx.fillStyle = `rgba(255,190,120,${0.55 * life})`;
+    ctx.beginPath(); ctx.arc(x, zy(b.z), b.r * (1 + b.z / 3000), 0, 7); ctx.fill();
+  }
+
+  /* condensation / base line */
+  if (m.base < ZMAX) {
+    const by = zy(m.base);
+    ctx.setLineDash([7, 6]); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(44, by); ctx.lineTo(W, by); ctx.stroke(); ctx.setLineDash([]);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '700 13px Barlow, system-ui';
+    ctx.fillText('BASE ' + Math.round(m.base / 10) * 10 + ' m', 40, by + 16);
+  }
+
+  /* cloud */
+  drawCloud(t, m);
+
+  /* inversion band */
+  if (!m.noInv) {
+    const iy = zy(S.inv);
+    const ig = ctx.createLinearGradient(0, iy - 16, 0, iy + 16);
+    ig.addColorStop(0, 'rgba(242,166,90,0)'); ig.addColorStop(.5, 'rgba(242,166,90,.38)'); ig.addColorStop(1, 'rgba(242,166,90,0)');
+    ctx.fillStyle = ig; ctx.fillRect(0, iy - 16, W, 32);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#fff3e0'; ctx.font = '700 13px Barlow, system-ui';
+    ctx.fillText('INVERSIONE ' + S.inv + ' m', W - 10, iy - 6);
+  }
+
+  /* rain + lightning for overdevelopment */
+  if (cur.dark > 0.3 && cur.grow > 0.5) {
+    const by = zy(cur.base);
+    ctx.strokeStyle = `rgba(200,215,235,${0.35 * cur.dark})`; ctx.lineWidth = 1.2;
+    for (let i = 0; i < 26; i++) {
+      const x = CX - 90 + ((i * 37 + t * 140) % 180);
+      const y = by + ((i * 53 + t * 380) % (GY - by));
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 4, y + 14); ctx.stroke();
+    }
+    if (!reduce && Math.random() < dt * 0.5) flash = 1;
+    if (flash > 0) {
+      ctx.strokeStyle = `rgba(255,255,230,${flash})`; ctx.lineWidth = 2.5;
+      ctx.beginPath(); let x = CX + 20, y = by;
+      ctx.moveTo(x, y);
+      seed = 99; while (y < GY) { x += (rnd() - 0.5) * 30; y += 20 + rnd() * 20; ctx.lineTo(x, Math.min(y, GY)); }
+      ctx.stroke();
+      ctx.fillStyle = `rgba(255,255,255,${flash * 0.15})`; ctx.fillRect(0, 0, W, H);
+      flash -= dt * 4;
+    }
+  }
+
+  /* paraglider */
+  const pgTarget = m.day === 'blu' ? Math.min(m.top - 120, ZMAX - 200) : Math.min(m.base - 180, ZMAX - 200);
+  pg.z += (Math.max(250, pgTarget) - pg.z) * (1 - Math.pow(0.5, dt));
+  pg.a += dt * 1.3;
+  drawGlider(CX + Math.cos(pg.a) * (FX1 - FX0) * 0.42, zy(pg.z) + Math.sin(pg.a) * 6, Math.sin(pg.a));
+
+  /* followed bubble */
+  if (follow) stepFollow(dt, m);
+
+  /* altitude axis */
+  ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(30, GY); ctx.lineTo(30, TOPPAD); ctx.stroke();
+  ctx.font = '600 11px Barlow, system-ui'; ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,.9)';
+  for (let z = 0; z <= ZMAX; z += 500) {
+    const y = zy(z);
+    ctx.beginPath(); ctx.moveTo(30, y); ctx.lineTo(37, y); ctx.stroke();
+    ctx.fillText(z === 0 ? '0' : (z / 1000).toLocaleString('it-IT') + ' km', 4, y - 4);
+  }
+
+  requestAnimationFrame(draw);
+}
+
+function drawCloud(t, m) {
+  if (cur.grow < 0.02 || cur.base >= ZMAX) return;
+  const by = zy(cur.base);
+  const thick = Math.max(150, cur.top - cur.base);
+  const hPx = Math.min(by - 6, (GY - TOPPAD) * thick / ZMAX) * cur.grow;
+  const wPx = Math.min(W * 0.26, 55 + Math.min(thick, 1400) * 0.045) * (0.5 + 0.5 * cur.grow);
+  const g = cur.grow;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, W, by); ctx.clip();
+  // anvil for towering cloud
+  if (cur.dark > 0.2) {
+    const ay = by - hPx;
+    ctx.fillStyle = `rgba(210,214,224,${0.85 * cur.dark})`;
+    ctx.beginPath(); ctx.ellipse(CX + 30, ay + 14, wPx * 1.6 * cur.dark, 22, 0, 0, 7); ctx.fill();
+  }
+  const sorted = PUFFS.slice().sort((a, b) => b.v - a.v);
+  for (const p of sorted) {
+    const wob = reduce ? 0 : Math.sin(t * 0.8 + p.ph) * 0.03;
+    const x = CX + p.u * wPx * (1 - p.v * 0.1);
+    const y = by - p.v * hPx + 10;
+    const r = (p.r + wob) * wPx * 0.62 * g;
+    const shade = mix([255, 255, 255], [118, 126, 142], cur.dark * 0.9);
+    const under = mix([196, 206, 222], [64, 70, 84], cur.dark);
+    const gr = ctx.createRadialGradient(x - r * 0.3, y - r * 0.45, r * 0.1, x, y, r);
+    const uc = mix(shade, under, 0.5); gr.addColorStop(0, rgb(shade)); gr.addColorStop(0.7, rgb(mix(shade, under, 0.3))); gr.addColorStop(0.92, `rgba(${uc[0]|0},${uc[1]|0},${uc[2]|0},0.9)`); gr.addColorStop(1, `rgba(${uc[0]|0},${uc[1]|0},${uc[2]|0},0)`);
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, Math.max(1, r), 0, 7); ctx.fill();
+  }
+  // flat dark base
+  const bg = ctx.createLinearGradient(0, by - 18, 0, by);
+  bg.addColorStop(0, 'rgba(0,0,0,0)'); bg.addColorStop(1, `rgba(40,50,70,${0.35 + cur.dark * 0.4})`);
+  ctx.fillStyle = bg; ctx.fillRect(CX - wPx * 0.85, by - 18, wPx * 1.7, 18);
+  ctx.restore();
+}
+
+function drawGlider(x, y, side) {
+  ctx.save(); ctx.translate(x, y);
+  const s = 0.75 + 0.25 * Math.abs(side);
+  ctx.scale(side >= 0 ? s : -s, s);
+  ctx.strokeStyle = 'rgba(30,30,40,.8)'; ctx.lineWidth = 0.8;
+  ctx.beginPath(); ctx.moveTo(-15, -2); ctx.lineTo(0, 14); ctx.lineTo(15, -2); ctx.stroke();
+  ctx.fillStyle = '#b43128';
+  ctx.beginPath(); ctx.moveTo(-17, -1); ctx.quadraticCurveTo(0, -14, 17, -1); ctx.quadraticCurveTo(0, -8, -17, -1); ctx.fill();
+  ctx.fillStyle = '#1b2232'; ctx.beginPath(); ctx.arc(0, 15, 3, 0, 7); ctx.fill();
+  ctx.restore();
+}
+
+/* follow one parcel */
+function startFollow() {
+  follow = { z: 0, x: CX, phase: 'sale', hold: 0 };
+}
+function stepFollow(dt, m) {
+  const f = follow;
+  const stopZ = m.day === 'blu' ? m.top : Math.min(m.top, ZMAX - 60);
+  if (f.z < stopZ) f.z = Math.min(stopZ, f.z + dt * (reduce ? 900 : 260));
+  else f.hold += dt;
+  const T = S.T - f.z / 100;
+  const Tdz = m.Td - 0.2 * f.z / 100;
+  const inCloud = m.day !== 'blu' && f.z >= m.base;
+  const y = zy(f.z);
+  const r = 18 + f.z / 300;
+  ctx.globalAlpha = Math.max(0, 1 - f.hold / 3);
+  ctx.fillStyle = inCloud ? 'rgba(255,255,255,.9)' : 'rgba(242,166,90,.85)';
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(f.x, y, r, 0, 7); ctx.fill(); ctx.stroke();
+  // label
+  const lx = f.x + r + 8, txt1 = 'T ' + fmt(inCloud ? Math.max(T, Tdz) : T) + '°', txt2 = 'Td ' + fmt(Tdz) + '°';
+  ctx.fillStyle = 'rgba(10,35,48,.88)';
+  roundRect(lx, y - 22, 72, 44, 8); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '700 15px Barlow, system-ui'; ctx.textAlign = 'left';
+  ctx.fillText(txt1, lx + 8, y - 4); ctx.fillStyle = '#9fd0ff'; ctx.fillText(txt2, lx + 8, y + 15);
+  ctx.globalAlpha = 1;
+
+  let key, msg;
+  if (f.z < Math.min(m.base, stopZ) - 1) {
+    key = Math.round(f.z) + ' m';
+    msg = 'La bolla sale e si raffredda di 1 °C ogni 100 m. La rugiada scende di soli 0,2 °C: la distanza tra i due numeri si accorcia.';
+  } else if (m.day === 'blu') {
+    key = 'Stop';
+    msg = m.base >= ZMAX || S.inv >= 3600
+      ? 'Aria troppo secca: la bolla non arriva al punto di rugiada. Termica senza nube.'
+      : 'La bolla sbatte contro l\'inversione prima di condensare: termica blu, niente cumuli a segnarla.';
+  } else if (f.z < stopZ - 1) {
+    key = 'Condensa';
+    msg = 'A ' + Math.round(m.base / 10) * 10 + ' m temperatura e rugiada si incontrano: il vapore diventa goccioline. Qui nasce la base piatta.';
+  } else {
+    key = 'Top';
+    msg = m.day === 'warn'
+      ? 'Niente coperchio e aria umida: il cumulo cresce in verticale. Cumulonembo, si va ad atterrare per tempo.'
+      : 'La nube cresce fino all\'inversione e lì si appiattisce. Cumulo da volo: sotto la base si sale.';
+  }
+  setNarr(key, msg);
+  if (f.hold > 3.2) { follow = null; updateUI(); }
+}
+
+/* ---------- helpers ---------- */
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const rgb = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+const fmt = n => (Math.round(n * 10) / 10).toLocaleString('it-IT', { maximumFractionDigits: 1 });
+function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function setNarr(k, t) { $('nk').textContent = k; $('nt').textContent = t; }
+
+/* ---------- UI ---------- */
+function updateUI() {
+  $('vt').textContent = S.T + ' °C';
+  $('vtd').textContent = S.Td + ' °C';
+  $('vinv').textContent = S.inv >= 3600 ? 'nessuna' : S.inv + ' m';
+  const m = model();
+  $('oBase').textContent = m.base >= ZMAX ? 'oltre 3.600 m' : (Math.round(m.base / 10) * 10).toLocaleString('it-IT') + ' m';
+  $('oTop').textContent = m.top > ZMAX ? 'oltre 3.600 m' : Math.round(m.top).toLocaleString('it-IT') + ' m';
+  const day = $('oDay');
+  day.className = 'chip ' + m.day;
+  day.textContent = m.day === 'blu' ? 'Termica blu' : m.day === 'ok' ? 'Cumuli da volo' : 'Sovrasviluppo';
+  if (!follow) {
+    if (m.day === 'blu') setNarr('Ora', m.base >= ZMAX || m.noInv
+      ? 'Aria molto secca: la termica c\'è ma non arriva a condensare. Niente cumuli.'
+      : 'L\'inversione è più bassa della quota di condensazione: termiche senza nube, più difficili da trovare.');
+    else if (m.day === 'ok') setNarr('Ora', 'La termica condensa a ' + (Math.round(m.base / 10) * 10).toLocaleString('it-IT') + ' m e il cumulo si ferma contro l\'inversione. Sotto la base si sale.');
+    else setNarr('Attenzione', 'Aria umida e nessun coperchio: il cumulo cresce in verticale verso il cumulonembo. Giornata da non volare.');
+  }
+  document.querySelectorAll('[data-p]').forEach(b => {
+    const p = PRESETS[b.dataset.p];
+    b.setAttribute('aria-pressed', p.T === S.T && p.Td === S.Td && p.inv === S.inv);
+  });
+}
+['t', 'td', 'inv'].forEach(id => $(id).addEventListener('input', e => {
+  const v = +e.target.value;
+  if (id === 't') { S.T = v; if (S.Td > v - 1) { S.Td = v - 1; $('td').value = S.Td; } }
+  if (id === 'td') { S.Td = Math.min(v, S.T - 1); e.target.value = S.Td; }
+  if (id === 'inv') S.inv = v;
+  updateUI();
+}));
+document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => {
+  Object.assign(S, PRESETS[b.dataset.p]);
+  $('t').value = S.T; $('td').value = S.Td; $('inv').value = S.inv;
+  follow = null; updateUI();
+}));
+$('follow').addEventListener('click', startFollow);
+cv.addEventListener('click', startFollow);
+
+addEventListener('resize', resize);
+resize(); updateUI();
+cur.base = model().base; cur.top = model().top; cur.grow = model().day === 'blu' ? 0 : 1;
+pg.z = Math.max(250, cur.base - 180);
+for (let i = 0; i < 14; i++) { spawnBubble(); bubbles[bubbles.length - 1].z = Math.random() * 1200; }
+requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

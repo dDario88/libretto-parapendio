@@ -1,60 +1,1624 @@
 {
- "versione": 1,
- "nota": "Elenco degli argomenti. Le schede si aggiungono qui dopo la revisione degli istruttori: non serve aggiornare l'app.",
+ "versione": 2,
+ "libro": "G. Teppa, «Parapendio», Fonderia Mestieri 2022",
+ "nota": "Teoria del corso: schede scritte per la scuola seguendo i capitoli del libro.",
  "argomenti": [
   {
-   "id": "meteo",
-   "nome": "Meteorologia",
-   "descrizione": "Vento, ascendenze e segnali del cielo: quello che serve per decidere se e dove volare.",
-   "stato": "in preparazione",
+   "id": "cap1",
+   "nome": "1 · Grandezze fisiche",
+   "descrizione": "Massa, peso, forze, velocità: le idee di base per capire perché la vela vola.",
+   "capitolo": 1,
+   "pagine": "5–12",
+   "libro": "G. Teppa, «Parapendio», Fonderia Mestieri 2022",
+   "stato": "pubblicato",
    "revisore": "",
-   "schede": [],
-   "domande": []
+   "schede": [
+    {
+     "id": "grandezze",
+     "titolo": "Misurare il mondo: grandezze e unità",
+     "pagine": "5, 8",
+     "widget": "scalari",
+     "sezioni": [
+      {
+       "h": "Che cos'è una grandezza fisica",
+       "p": "Una grandezza fisica è una caratteristica di un oggetto o di un fenomeno che si può misurare: la lunghezza di un cordino, la massa di un pilota, la temperatura dell'aria, la velocità del vento. Misurare vuol dire confrontare quella caratteristica con un campione scelto una volta per tutte, l'unità di misura, e contare quante volte ci sta dentro.\n\nGrandezze diverse non si possono mescolare: non ha senso sommare dei gradi a dei metri. Per questo ognuna ha la sua unità, e per comodità se ne usano multipli e sottomultipli: i chilometri per la distanza tra decollo e atterraggio, i centimetri per regolare un cosciale."
+      },
+      {
+       "h": "Le unità che useremo",
+       "p": "Il Sistema Internazionale stabilisce le unità di riferimento. Per il volo ci servono soprattutto il metro (m) per lunghezze e quote, il chilogrammo (kg) per la massa, il secondo (s) per il tempo, il newton (N) per le forze e il kelvin (K) per la temperatura. Nella vita di tutti i giorni la temperatura si legge in gradi centigradi: 0 °C corrispondono a circa 273 K, quindi una giornata a 20 °C è a circa 293 K."
+      },
+      {
+       "h": "Un numero, oppure una freccia",
+       "p": "Alcune grandezze sono descritte completamente da un numero con la sua unità: la temperatura (18 °C), la pressione (1013 hPa), la durata di un volo (12 minuti). Si chiamano grandezze scalari.\n\nPer altre il numero non basta. Dire che il vento soffia a 15 km/h serve a poco se non si sa da dove arriva e verso dove va. Forze e velocità hanno bisogno anche di una direzione e di un verso: sono grandezze vettoriali, e si rappresentano con una freccia."
+      }
+     ],
+     "involo": "Al campo leggi di continuo grandezze vettoriali: la manica a vento ti mostra direzione e verso del vento, e con quanto è tesa ti fa capire anche l'intensità. La temperatura sul termometro dell'auto, invece, è solo un numero.",
+     "ricorda": "Scalare: basta un numero (temperatura, pressione, tempo). Vettoriale: serve una freccia (forza, velocità, vento)."
+    },
+    {
+     "id": "massapeso",
+     "titolo": "Massa e peso non sono la stessa cosa",
+     "pagine": "5, 8",
+     "widget": "massapeso",
+     "sezioni": [
+      {
+       "h": "La massa: quanta materia c'è",
+       "p": "La massa dice quanta materia contiene un corpo. Un pilota di 75 kg con imbrago, vela e attrezzatura per altri 15 kg forma un sistema di 90 kg. Questa massa resta la stessa ovunque: in decollo, in volo, perfino sulla Luna."
+      },
+      {
+       "h": "Il peso: la forza con cui la Terra ci attira",
+       "p": "Il peso è un'altra cosa: è la forza con cui la Terra tira quella massa verso il suo centro. Si ottiene moltiplicando la massa per l'accelerazione di gravità, che sulla Terra vale circa 9,81 m/s². Il nostro sistema di 90 kg pesa quindi circa 883 newton, sempre diretti verso il basso.\n\nSe lo stesso sistema fosse sulla Luna, dove la gravità è circa sei volte più debole, la massa resterebbe di 90 kg, ma il peso scenderebbe a circa 146 newton."
+      },
+      {
+       "h": "Perché diciamo «chili» per tutte e due",
+       "p": "Nella vita di tutti i giorni nessuno compra un newton di pane o dice di pesare 700 newton: usiamo i chilogrammi anche per il peso. È un'abitudine formalmente scorretta ma comoda, perché sulla Terra il peso espresso in «chili» ha lo stesso numero della massa. Anche in queste schede, parlando di forze, useremo spesso i chilogrammi. Per avere un'idea: un newton equivale più o meno al peso di un etto."
+      }
+     ],
+     "involo": "La vela deve reggere il peso di tutto il sistema: pilota, imbrago, vela e quello che porti con te. Per questo ogni vela ha un intervallo di peso al decollo indicato dal costruttore, da rispettare.",
+     "ricorda": "La massa è quanta materia c'è e non cambia. Il peso è una forza (massa × gravità) ed è sempre diretto verso il basso."
+    },
+    {
+     "id": "inerzia",
+     "titolo": "L'inerzia",
+     "pagine": "6",
+     "widget": "inerzia",
+     "sezioni": [
+      {
+       "h": "La tendenza a non cambiare",
+       "p": "Ogni corpo tende a conservare il suo stato: se è fermo resta fermo, se si muove continua a muoversi in linea retta e alla stessa velocità, finché una forza non interviene a cambiare le cose. È il primo principio della dinamica, formulato da Newton, e questa tendenza si chiama inerzia."
+      },
+      {
+       "h": "Perché nella vita di tutti i giorni non ce ne accorgiamo",
+       "p": "Che un oggetto fermo resti fermo è evidente. La seconda parte del principio sembra invece contraddire l'esperienza: le cose che spingiamo prima o poi si fermano, e viene spontaneo pensare che per muoversi abbiano bisogno di una spinta continua.\n\nIn realtà si fermano perché c'è sempre una forza che le frena: l'attrito con il suolo, la resistenza dell'aria. Più l'attrito è piccolo, più a lungo l'oggetto continua a scivolare. Una scatola spinta sull'asfalto si ferma presto, su un pavimento liscio va più lontano, su un cuscino d'aria come il disco dell'air hockey quasi non si ferma più."
+      },
+      {
+       "h": "Più massa, più inerzia",
+       "p": "Prendi due dischi uguali nella forma, uno di un etto e uno di dieci chili. Per mettere in moto il più pesante serve una forza molto maggiore, e una volta in moto serve una forza molto maggiore anche per fermarlo. La massa misura proprio questo: quanto un corpo resiste ai cambiamenti di velocità e di direzione."
+      }
+     ],
+     "involo": "In volo il pilota, appeso sotto la vela, ha molta più massa della vela. Se la vela rallenta di colpo, per esempio con una frenata brusca, il pilota per inerzia continua ad andare avanti e oscilla davanti a lei: è il pendolamento. Al contrario, quando la vela accelera il pilota resta indietro. Comandi dolci e progressivi limitano queste oscillazioni.",
+     "ricorda": "Un corpo cambia velocità o direzione solo se una forza agisce su di lui. Più massa ha, più forza serve."
+    },
+    {
+     "id": "archimede",
+     "titolo": "La vela pesa 7 kg, ma ne muovi 19",
+     "pagine": "6–7",
+     "widget": "archimede",
+     "sezioni": [
+      {
+       "h": "La spinta di Archimede",
+       "p": "Qualsiasi corpo immerso in un fluido, acqua o aria che sia, riceve una spinta verso l'alto uguale al peso del fluido che sposta. È il motivo per cui una nave d'acciaio galleggia: la sua forma le fa spostare un volume d'acqua che pesa quanto lei. Un sasso invece sposta poca acqua, la spinta non basta a reggerlo e va a fondo."
+      },
+      {
+       "h": "Il caso della vela",
+       "p": "Il parapendio è un caso curioso. Piegato nella sacca pesa circa 7 kg. Quando si gonfia, nei cassoni entrano circa 10 metri cubi d'aria, che hanno una massa di circa 12 kg.\n\nVerrebbe da pensare che in volo la vela pesi 19 kg, ma non è così. L'aria che sta dentro la vela è immersa nell'aria esterna, e la spinta di Archimede la sostiene esattamente: è come se non pesasse. Il peso della vela in volo resta quindi di circa 7 kg."
+      },
+      {
+       "h": "Ma per muoverla contano tutti i 19 kg",
+       "p": "Quando la vela accelera, rallenta o cambia direzione, l'aria che ha dentro si muove con lei. Per l'inerzia quindi contano tutti i 19 kg: la vela gonfia è molto più restia a cambiare movimento di quanto il suo peso lasci pensare."
+      }
+     ],
+     "involo": "Al gonfiaggio lo senti bene: la vela è leggera, ma una volta piena d'aria ha bisogno di una trazione decisa per salire sopra la testa, e una volta lanciata tende a superarti se non la fermi al momento giusto. È la sua inerzia.",
+     "ricorda": "In volo la vela pesa come chiusa nella sacca (circa 7 kg), ma per l'inerzia conta anche l'aria che ha dentro (circa 19 kg in tutto)."
+    },
+    {
+     "id": "vettori",
+     "titolo": "Le forze sono frecce",
+     "pagine": "7–8",
+     "widget": "vettore",
+     "sezioni": [
+      {
+       "h": "Che cos'è una forza",
+       "p": "Una forza è ciò che può mettere in moto un corpo fermo, fermarne uno in movimento, fargli cambiare direzione o deformarlo. Il legame tra forza e movimento si scrive F = m · a: la forza è uguale alla massa moltiplicata per l'accelerazione che produce. A parità di forza, un corpo con il doppio della massa accelera la metà."
+      },
+      {
+       "h": "Le quattro informazioni di una freccia",
+       "p": "Una forza si disegna con una freccia, chiamata vettore, che porta quattro informazioni:\n• il punto di applicazione: dove la forza agisce;\n• la direzione: la retta su cui giace, verticale, orizzontale o inclinata;\n• il verso: da quale parte punta lungo quella retta;\n• l'intensità: quanto è forte, indicata dalla lunghezza della freccia secondo una scala scelta."
+      },
+      {
+       "h": "Un esempio: il peso",
+       "p": "Il peso di un pilota di 80 kg è una freccia applicata al suo baricentro, con direzione verticale e verso il basso. Se scegliamo la scala di un quadretto ogni 10 kg, la freccia sarà lunga otto quadretti."
+      }
+     ],
+     "involo": "Tutta l'aerodinamica del parapendio si racconta con poche frecce: il peso verso il basso, la forza dell'aria sulla vela, la loro somma. Saperle leggere è il primo passo per capire perché la vela vola.",
+     "ricorda": "Una forza è una freccia: dove agisce, su quale retta, verso dove, quanto è forte."
+    },
+    {
+     "id": "somma",
+     "titolo": "Sommare le forze",
+     "pagine": "9–10",
+     "widget": "somma",
+     "sezioni": [
+      {
+       "h": "Forze sulla stessa retta",
+       "p": "Se due forze agiscono lungo la stessa direzione, sommarle è semplice. Se puntano dalla stessa parte si sommano le intensità: chi spinge un'auto in panne da dietro con 30 kg e chi la tira da davanti con una corda con altri 30 kg le applicano insieme 60 kg.\n\nSe invece puntano in versi opposti le intensità si sottraggono, e la forza risultante va dalla parte di quella più forte. Nel tiro alla fune, 200 kg da una parte e 150 dall'altra danno 50 kg verso la squadra più forte."
+      },
+      {
+       "h": "Forze con direzioni diverse",
+       "p": "Quando due forze formano un angolo si usa la regola del parallelogramma. Si disegnano le due frecce a partire dallo stesso punto; dalla punta di ciascuna si traccia una linea parallela all'altra; le due linee si incontrano in un punto. La freccia che va dal punto di partenza a quell'incrocio è la risultante: un'unica forza che ha lo stesso effetto delle due insieme."
+      },
+      {
+       "h": "Un esempio: la canoa tirata da due rive",
+       "p": "Immagina una canoa trainata con due corde, una da ciascuna sponda di un canale. Nessuna delle due tira nella direzione del canale, eppure la canoa avanza dritta al centro: la sua direzione è quella della diagonale del parallelogramma, cioè della risultante."
+      }
+     ],
+     "involo": "Sulla vela agiscono sempre più forze insieme: il peso e la forza dell'aria, che a sua volta si può vedere come somma di due parti, la portanza e la resistenza. Il movimento della vela dipende sempre dalla loro risultante.",
+     "ricorda": "Stessa direzione: si sommano o si sottraggono. Direzioni diverse: regola del parallelogramma."
+    },
+    {
+     "id": "scomposizione",
+     "titolo": "Scomporre una forza",
+     "pagine": "10–11",
+     "widget": "scomponi",
+     "sezioni": [
+      {
+       "h": "Il percorso inverso",
+       "p": "Così come due forze si possono riunire in una sola, una forza si può dividere in due. Si scelgono due direzioni che passano per il punto di applicazione; dalla punta della forza si tracciano le parallele a quelle direzioni; dove si incontrano si leggono le due componenti.\n\nUna forza si può scomporre in infiniti modi diversi, a seconda delle direzioni scelte. A noi interesserà quasi sempre scomporla lungo due direzioni perpendicolari tra loro."
+      },
+      {
+       "h": "Perché ci serve",
+       "p": "In volo questa operazione è continua. Il peso, che punta sempre verso il basso, si può dividere in una parte lungo la traiettoria, che spinge la vela in avanti e la fa planare, e una parte perpendicolare alla traiettoria, che grava sulla vela e deve essere sostenuta dall'aria. Più la traiettoria è inclinata, più cresce la parte che spinge in avanti."
+      },
+      {
+       "h": "Un esempio con i numeri",
+       "p": "Un sistema di 90 kg che plana con una pendenza di circa 6° ha una componente lungo la traiettoria di circa 9 kg, mentre quella perpendicolare resta di circa 89 kg. È quella piccola parte da 9 kg che fa avanzare la vela; l'altra è quasi tutto il peso."
+      }
+     ],
+     "involo": "Questa scomposizione tornerà nel capitolo di aerodinamica, quando vedremo perché la vela scende sempre un po' mentre avanza e da che cosa dipende quanto lontano riesce a planare.",
+     "ricorda": "Una forza si può dividere in due componenti perpendicolari. In planata il peso si divide in una parte che fa avanzare e una che grava sulla vela."
+    },
+    {
+     "id": "equilibrio",
+     "titolo": "Velocità costante: forze in equilibrio",
+     "pagine": "7",
+     "widget": "equilibrio",
+     "sezioni": [
+      {
+       "h": "Che cosa fa cambiare la velocità",
+       "p": "Per il primo principio, un corpo su cui le forze si annullano a vicenda procede in linea retta a velocità costante. Se invece la somma delle forze non è zero, il corpo accelera nella direzione della risultante: la sua velocità aumenta, diminuisce o cambia direzione."
+      },
+      {
+       "h": "Il carrello della spesa",
+       "p": "Spingi un carrello pieno: all'inizio la tua spinta è più forte dell'attrito delle ruote e il carrello accelera. Poi, se continui a spingere sempre allo stesso modo, arriva un momento in cui spinta e attrito si equivalgono: da lì il carrello procede a velocità costante, anche se tu continui a spingere. Smetti di spingere e resta solo l'attrito: il carrello rallenta fino a fermarsi."
+      },
+      {
+       "h": "Il parapendio in planata",
+       "p": "Un parapendio che plana dritto a velocità costante è proprio in questa situazione: il peso del sistema verso il basso e la forza dell'aria sulla vela verso l'alto sono uguali e opposti. Quando tiri o rilasci i freni rompi l'equilibrio per qualche istante: la vela rallenta o accelera finché le forze non tornano a bilanciarsi a una nuova velocità."
+      }
+     ],
+     "involo": "Ogni volta che, dopo un comando, la vela cerca una nuova velocità, stai osservando le forze che ritrovano l'equilibrio. Per questo i comandi vanno dati con progressività, aspettando la risposta della vela.",
+     "ricorda": "Velocità costante e traiettoria dritta vogliono dire forze in equilibrio. Se una forza prevale, si accelera o si rallenta."
+    },
+    {
+     "id": "velocita",
+     "titolo": "Velocità rispetto all'aria e rispetto al suolo",
+     "pagine": "11",
+     "widget": "velocita",
+     "sezioni": [
+      {
+       "h": "La velocità dipende da chi guarda",
+       "p": "Una velocità ha senso solo se diciamo rispetto a che cosa. Pensa a un passeggero che cammina nel corridoio di un treno a 5 km/h. Per chi è seduto nello stesso vagone va a 5 km/h. Per chi guarda il treno passare dalla banchina, se il treno viaggia a 100 km/h, il passeggero va a 105 km/h quando cammina verso la testa del treno e a 95 km/h quando cammina verso la coda."
+      },
+      {
+       "h": "La vela vola nell'aria",
+       "p": "Il parapendio si muove sempre rispetto all'aria che lo circonda: è quell'aria che scorre sulla vela e la sostiene. Questa è la velocità all'aria, e dipende da come usi i comandi, non dal vento.\n\nIl vento però sposta tutta la massa d'aria rispetto al terreno, e la vela con lei, come il treno porta con sé il passeggero. La velocità al suolo è quindi la velocità all'aria più o meno quella del vento."
+      },
+      {
+       "h": "I numeri",
+       "p": "Se voli a 30 km/h rispetto all'aria: con aria calma avanzi sul terreno a 30 km/h; con 10 km/h di vento contro avanzi a 20 km/h; con 10 km/h di vento a favore corri a 40 km/h. In tutti e tre i casi la vela vola esattamente allo stesso modo. (Per essere precisi, si considera la parte orizzontale della velocità.)"
+      }
+     ],
+     "involo": "Per questo si decolla e si atterra controvento: la vela ha la velocità all'aria che le serve per volare, ma rispetto al suolo vai più piano, e la corsa e l'atterraggio sono più brevi e dolci. Con il vento alle spalle la stessa vela tocca terra molto più veloce.",
+     "ricorda": "Velocità al suolo = velocità all'aria ± vento. La vela «sente» solo la velocità all'aria."
+    },
+    {
+     "id": "accelerazione",
+     "titolo": "L'accelerazione",
+     "pagine": "11–12",
+     "widget": "accelerazione",
+     "sezioni": [
+      {
+       "h": "Quanto cambia la velocità",
+       "p": "L'accelerazione dice di quanto cambia la velocità in ogni secondo, e si misura in metri al secondo ogni secondo (m/s²). Un'auto che parte da ferma con un'accelerazione di 1 m/s² dopo un secondo va a 1 m/s, dopo due secondi a 2 m/s, dopo dieci secondi a 10 m/s, cioè 36 km/h. Se a quel punto smette di accelerare, prosegue a velocità costante: la sua accelerazione è zero."
+      },
+      {
+       "h": "Accelerare, frenare, girare",
+       "p": "Anche rallentare è un'accelerazione, con il segno meno. E c'è accelerazione anche quando la velocità resta uguale ma cambia la direzione: in virata la vela accelera verso l'interno della curva, ed è per questo che ti senti premere nell'imbrago."
+      },
+      {
+       "h": "Accelerazione e forza",
+       "p": "Ricorda F = m · a: senza una forza non c'è accelerazione. Nella rincorsa di decollo sono le tue gambe, insieme alla vela che tira, a fornire la forza che ti porta da fermo alla velocità di volo."
+      }
+     ],
+     "involo": "In decollo devi accelerare con una corsa decisa e continua finché la vela non ti solleva. Se rallenti a metà corsa, la vela perde velocità all'aria e smette di sostenerti.",
+     "ricorda": "Accelerazione: quanto cambia la velocità ogni secondo. Si accelera anche frenando e anche girando."
+    },
+    {
+     "id": "pressione",
+     "titolo": "Pressione e gradiente",
+     "pagine": "12",
+     "widget": "pressione",
+     "sezioni": [
+      {
+       "h": "La pressione",
+       "p": "La pressione è una forza distribuita su una superficie: si calcola dividendo la forza per l'area su cui agisce. La stessa persona, con lo stesso peso, sprofonda nella neve fresca con gli scarponi e resta quasi in superficie con le ciaspole: la forza è uguale, ma distribuita su un'area più grande dà una pressione più bassa.\n\nAnche l'aria preme su tutto ciò che tocca: è la pressione atmosferica. Si misura in ettopascal (hPa) e al livello del mare vale in media circa 1013 hPa. Salendo di quota c'è meno aria sopra di noi e la pressione diminuisce. Ne parleremo nel capitolo di meteorologia."
+      },
+      {
+       "h": "Il gradiente",
+       "p": "Si chiama gradiente il modo in cui una grandezza cambia al variare di un'altra. Due gradienti ci interessano in modo particolare:\n• il gradiente del vento: la velocità del vento diminuisce avvicinandosi al suolo, frenata dall'attrito con il terreno;\n• il gradiente termico verticale: la temperatura dell'aria di solito diminuisce salendo di quota, in media di circa 0,65 °C ogni 100 metri."
+      }
+     ],
+     "involo": "Il gradiente del vento si fa sentire in atterraggio, negli ultimi metri; il gradiente termico decide quanto saranno vivaci le termiche e a che quota nasceranno i cumuli. Li ritroveremo entrambi più avanti.",
+     "ricorda": "Pressione: forza diviso superficie. Gradiente: come cambia una grandezza al variare di un'altra, per esempio con la quota.",
+     "interattiva": {
+      "url": "gradiente.html",
+      "titolo": "Il gradiente in atterraggio",
+      "sotto": "Vento in quota e terreno: quanto cala il vento negli ultimi metri"
+     }
+    }
+   ],
+   "domande": [
+    {
+     "d": "Quale di queste è una grandezza vettoriale?",
+     "r": [
+      "La temperatura dell'aria",
+      "La velocità del vento",
+      "La pressione atmosferica",
+      "La durata del volo"
+     ],
+     "ok": 1,
+     "spiega": "Il vento ha bisogno di intensità, direzione e verso: si rappresenta con una freccia. Le altre bastano un numero e un'unità."
+    },
+    {
+     "d": "Un sistema pilota più vela di 90 kg viene portato sulla Luna. Che cosa succede?",
+     "r": [
+      "La massa resta 90 kg e il peso diminuisce",
+      "La massa diminuisce e il peso resta uguale",
+      "Massa e peso restano uguali",
+      "Massa e peso diminuiscono"
+     ],
+     "ok": 0,
+     "spiega": "La massa è la quantità di materia e non cambia; il peso dipende dalla gravità, che sulla Luna è circa sei volte più debole."
+    },
+    {
+     "d": "Dopo una frenata brusca il pilota oscilla in avanti, davanti alla vela. Perché?",
+     "r": [
+      "Per inerzia: il pilota tende a continuare alla velocità di prima",
+      "Per la spinta di Archimede",
+      "Per il gradiente del vento",
+      "Perché la vela diventa più pesante"
+     ],
+     "ok": 0,
+     "spiega": "La vela rallenta, ma il pilota, che ha molta più massa, per inerzia continua ad andare avanti: è il pendolamento."
+    },
+    {
+     "d": "Perché in volo la vela pesa circa come chiusa nella sacca, anche se dentro ha circa 12 kg d'aria?",
+     "r": [
+      "Perché l'aria nei cassoni è sostenuta dalla spinta di Archimede",
+      "Perché l'aria nei cassoni è più calda",
+      "Perché in volo la vela perde l'aria",
+      "Perché in volo la gravità diminuisce"
+     ],
+     "ok": 0,
+     "spiega": "L'aria interna è immersa nell'aria esterna e viene equilibrata dalla spinta di Archimede. Per l'inerzia, però, quella massa d'aria conta."
+    },
+    {
+     "d": "Quali informazioni porta la freccia che rappresenta una forza?",
+     "r": [
+      "Solo l'intensità",
+      "Intensità e verso",
+      "Punto di applicazione, direzione, verso e intensità",
+      "Direzione e quota"
+     ],
+     "ok": 2,
+     "spiega": "Un vettore indica dove agisce la forza, su quale retta, verso quale parte e quanto è forte."
+    },
+    {
+     "d": "Tiro alla fune: una squadra tira con 200 kg verso sinistra, l'altra con 150 kg verso destra. Qual è la risultante?",
+     "r": [
+      "350 kg verso sinistra",
+      "50 kg verso sinistra",
+      "50 kg verso destra",
+      "Zero"
+     ],
+     "ok": 1,
+     "spiega": "Forze sulla stessa retta e con versi opposti si sottraggono; la risultante va dalla parte di quella più intensa."
+    },
+    {
+     "d": "Un parapendio plana dritto a velocità costante. Che cosa si può dire delle forze che agiscono su di lui?",
+     "r": [
+      "Sono in equilibrio: la loro somma è zero",
+      "Il peso è più forte della forza dell'aria",
+      "La forza dell'aria è più forte del peso",
+      "Non agisce nessuna forza"
+     ],
+     "ok": 0,
+     "spiega": "Velocità costante e traiettoria dritta significano che la risultante delle forze è nulla."
+    },
+    {
+     "d": "Voli a 30 km/h rispetto all'aria con 10 km/h di vento contro. A che velocità avanzi rispetto al suolo?",
+     "r": [
+      "40 km/h",
+      "30 km/h",
+      "20 km/h",
+      "10 km/h"
+     ],
+     "ok": 2,
+     "spiega": "Il vento contro sottrae la sua velocità: 30 − 10 = 20 km/h rispetto al suolo."
+    },
+    {
+     "d": "Perché si atterra controvento?",
+     "r": [
+      "Perché la velocità al suolo è più bassa e l'atterraggio più dolce",
+      "Perché la vela vola più veloce rispetto all'aria",
+      "Perché controvento non c'è gradiente",
+      "Perché così la vela pesa meno"
+     ],
+     "ok": 0,
+     "spiega": "La velocità all'aria resta quella che serve per volare, ma rispetto al terreno si arriva più lenti."
+    },
+    {
+     "d": "Un'auto parte da ferma con un'accelerazione di 1 m/s². Quanto va veloce dopo 5 secondi?",
+     "r": [
+      "1 m/s",
+      "5 m/s",
+      "25 m/s",
+      "0,2 m/s"
+     ],
+     "ok": 1,
+     "spiega": "Ogni secondo la velocità cresce di 1 m/s: dopo 5 secondi va a 5 m/s, cioè 18 km/h."
+    },
+    {
+     "d": "Che cosa si intende per gradiente del vento?",
+     "r": [
+      "La diminuzione del vento avvicinandosi al suolo",
+      "L'aumento della temperatura con la quota",
+      "Una raffica improvvisa",
+      "La differenza di pressione tra due valli"
+     ],
+     "ok": 0,
+     "spiega": "Vicino al terreno l'attrito frena l'aria: il vento cala negli ultimi metri, e lo si avverte in atterraggio."
+    }
+   ]
   },
   {
-   "id": "aero",
-   "nome": "Aerodinamica",
-   "descrizione": "Come vola una vela: portanza, velocità, stallo, polare.",
-   "stato": "in preparazione",
-   "schede": [],
-   "domande": [],
-   "revisore": ""
+   "id": "cap2",
+   "nome": "2 · Attrezzatura",
+   "descrizione": "Vela, cordini, bretelle e imbrago: com'è fatto un parapendio.",
+   "capitolo": 2,
+   "pagine": "13–14",
+   "stato": "pubblicato",
+   "revisore": "",
+   "schede": [
+    {
+     "id": "vela",
+     "titolo": "Com'è fatta la vela",
+     "pagine": "13",
+     "widget": "vela",
+     "sezioni": [
+      {
+       "h": "Due superfici e tante pareti",
+       "p": "La vela è fatta di due teli di tessuto sovrapposti. Quello di sopra si chiama estradosso, quello di sotto, a cui sono attaccati i cordini, intradosso. Tra i due teli corrono molte pareti verticali, le centine: sono loro a dare alla vela, in ogni punto, la forma del profilo alare, cioè la sezione «a goccia allungata» che le permette di volare.\n\nLo spazio tra due centine si chiama cassone. Se guardi una vela in volo la vedi divisa in tante strisce affiancate, dal centro verso le estremità: ognuna è un cassone."
+      },
+      {
+       "h": "Davanti aperta, dietro chiusa",
+       "p": "La parte anteriore della vela, il bordo d'attacco, ha delle aperture, le bocche: da lì entra l'aria che gonfia i cassoni e tiene la vela in pressione. La parte posteriore, il bordo d'uscita, è invece cucita e chiusa, così l'aria resta dentro.\n\nNelle centine ci sono grandi fori, i fori intercassoni. Lasciano passare l'aria da un cassone all'altro: la pressione si distribuisce in modo uniforme e, se una parte della vela si chiude per una raffica o per una manovra, l'aria rientra in fretta e la vela si riapre."
+      },
+      {
+       "h": "La forma ad arco",
+       "p": "Vista da davanti la vela non è piatta ma curva, ad arco: è la campanatura. Verso le estremità i cassoni diventano più piccoli e stretti e la distanza tra bordo d'attacco e bordo d'uscita si riduce. Alle due estremità ci sono le bande stabilizzatrici, che aiutano la vela a mantenere la direzione."
+      }
+     ],
+     "involo": "Prima di ogni decollo si controlla che le bocche siano libere e che nei cassoni non ci siano sassi, foglie o neve: un cassone che non si gonfia bene cambia il comportamento di tutta la vela.",
+     "ricorda": "Estradosso sopra, intradosso sotto. Le centine danno la forma, i cassoni contengono l'aria, i fori intercassoni la distribuiscono."
+    },
+    {
+     "id": "cavi",
+     "titolo": "I cordini e i freni",
+     "pagine": "13–14",
+     "widget": "cavi",
+     "sezioni": [
+      {
+       "h": "Dalla vela al pilota",
+       "p": "Dall'intradosso partono i cordini, o cavi, che sostengono il pilota. Non sono cuciti direttamente al tessuto ma a piccole linguette, spesso triangolari, che distribuiscono lo sforzo su una superficie più ampia. Su alcune vele ci sono anche centine oblique, che ripartiscono ancora meglio il peso tra i cordini e rendono l'estradosso più liscio.\n\nIl carico non è distribuito in modo uguale: i cordini anteriori reggono circa il 70% del peso, quelli posteriori il restante 30%. Per questo i cordini devono allungarsi il meno possibile: se si allungano, il profilo si deforma e la vela cambia assetto."
+      },
+      {
+       "h": "I maillon",
+       "p": "In basso i cordini si collegano alle bretelle con piccoli moschettoni a vite chiamati maillon rapide. Hanno forma triangolare o rettangolare, si chiudono con una ghiera e portano inciso il carico che possono sopportare."
+      },
+      {
+       "h": "I freni",
+       "p": "Due cordini, di solito di colore diverso dagli altri, sono i freni. Partono con più rami dal bordo d'uscita, a destra e a sinistra, si riuniscono in un unico cavo che passa in una carrucola sulla bretella posteriore e finisce in una maniglia.\n\nTirando la maniglia si abbassa il bordo d'uscita: la vela rallenta. Tirando un solo freno si abbassa solo una metà del bordo d'uscita, quella metà rallenta e la vela gira da quella parte."
+      }
+     ],
+     "involo": "Nel controllo pre-volo i cordini si separano e si guardano fino alla vela: niente nodi, niente cordini passati sopra la vela, freni liberi di scorrere. Un cordino incastrato può impedire alla vela di gonfiarsi in modo simmetrico.",
+     "ricorda": "Circa 70% del peso sui cordini anteriori, 30% sui posteriori. Freno tirato = bordo d'uscita abbassato = vela più lenta."
+    },
+    {
+     "id": "bretelle",
+     "titolo": "Le bretelle",
+     "pagine": "14",
+     "widget": "bretelle",
+     "sezioni": [
+      {
+       "h": "Che cosa sono",
+       "p": "Le bretelle sono le fettucce che uniscono i cordini all'imbrago. Un tempo erano solo due per lato: una anteriore, per i cordini che vanno verso il bordo d'attacco, e una posteriore. Oggi sono quattro, cinque o anche più per lato, e si indicano con le lettere A, B, C e D andando dal bordo d'attacco verso il bordo d'uscita."
+      },
+      {
+       "h": "A, B, C, D",
+       "p": "Le bretelle A portano i cordini del bordo d'attacco. Spesso sono divise in due: una per i cordini centrali e una, più piccola, per quelli delle estremità; questa separazione serve a fare le «orecchie», la manovra in cui si chiudono le estremità per scendere più in fretta.\n\nLe B portano i cordini della fila successiva. Seguono le C e le D. Sulla bretella posteriore c'è un anello in cui scorre il cavo del freno e un fermo, un bottone o una calamita, a cui si aggancia la maniglia quando non la usi. L'anello è abbastanza largo da far scorrere il cavo ma non la maniglia: se la lasci in volo, resta vicino alla bretella."
+      },
+      {
+       "h": "L'acceleratore",
+       "p": "Alla base delle bretelle anteriori ci sono due piccole carrucole in cui passa un cavo collegato a una pedana, l'acceleratore. Spingendo la pedana con i piedi le carrucole si avvicinano e le bretelle anteriori si accorciano rispetto alle posteriori: la vela cambia assetto, si inclina un po' in avanti e vola più veloce."
+      }
+     ],
+     "involo": "Quando prepari la vela, le bretelle si dispongono in ordine, senza giri, con le A verso l'interno e i freni liberi dietro. È uno dei punti della sequenza di controlli: bretelle in ordine e maillon chiusi.",
+     "ricorda": "A = bordo d'attacco, D = bordo d'uscita. L'acceleratore accorcia le bretelle anteriori e fa volare la vela più veloce."
+    },
+    {
+     "id": "imbrago",
+     "titolo": "L'imbrago",
+     "pagine": "14",
+     "widget": "imbrago",
+     "sezioni": [
+      {
+       "h": "Da sedile a poltrona",
+       "p": "I primi imbraghi erano sellette con un'asse rigida e qualche cinghia. Oggi sono vere poltrone, regolabili per adattarsi al corpo del pilota, diverse a seconda dell'uso: scuola, montagna, gara."
+      },
+      {
+       "h": "Le parti essenziali",
+       "p": "Quasi tutti gli imbraghi, tranne quelli leggerissimi da montagna, hanno:\n• una seduta rigida su cui ti siedi;\n• due cosciali e un pettorale con fibbie per agganciarti, sganciarti e regolarti;\n• due spallacci regolabili;\n• una protezione dorsale, che attutisce un urto in caso di impatto;\n• un contenitore per il paracadute d'emergenza, con una maniglia ben visibile per estrarlo;\n• una cinghia che collega i cosciali al pettorale."
+      },
+      {
+       "h": "La cinghia che salva",
+       "p": "Quella cinghia tra cosciali e pettorale ha uno scopo preciso: evitare che un pilota che si è dimenticato di chiudere i cosciali scivoli fuori dall'imbrago dopo il decollo. È successo, e le conseguenze sono state tragiche."
+      }
+     ],
+     "involo": "Nella sequenza di controlli l'imbrago viene prima di tutto: cosciali chiusi, pettorale chiuso, maniglia dell'emergenza al suo posto e spina di chiusura inserita. Si controlla ogni volta, anche se l'hai appena indossato.",
+     "ricorda": "Cosciali e pettorale chiusi, emergenza al suo posto: sempre, prima di ogni gonfiaggio."
+    }
+   ],
+   "domande": [
+    {
+     "d": "Come si chiama il telo inferiore della vela, a cui sono attaccati i cordini?",
+     "r": [
+      "Estradosso",
+      "Intradosso",
+      "Centina",
+      "Bordo d'uscita"
+     ],
+     "ok": 1,
+     "spiega": "Estradosso è il telo superiore, intradosso quello inferiore."
+    },
+    {
+     "d": "A che cosa servono i fori intercassoni?",
+     "r": [
+      "A far uscire l'aria in atterraggio",
+      "A distribuire l'aria tra i cassoni e aiutare la riapertura",
+      "A rendere la vela più leggera",
+      "A far passare i cordini"
+     ],
+     "ok": 1,
+     "spiega": "L'aria passa da un cassone all'altro: pressione uniforme e riapertura più rapida dopo una chiusura."
+    },
+    {
+     "d": "Come si ripartisce circa il peso tra i cordini?",
+     "r": [
+      "50% anteriori, 50% posteriori",
+      "30% anteriori, 70% posteriori",
+      "70% anteriori, 30% posteriori",
+      "Tutto sui freni"
+     ],
+     "ok": 2,
+     "spiega": "I cordini anteriori reggono la maggior parte del carico, circa il 70%."
+    },
+    {
+     "d": "Che cosa succede tirando un solo freno?",
+     "r": [
+      "La vela accelera",
+      "Si abbassa metà bordo d'uscita e la vela gira da quel lato",
+      "Si chiudono le orecchie",
+      "La vela si gonfia di più"
+     ],
+     "ok": 1,
+     "spiega": "Il lato frenato rallenta e la vela gira da quella parte."
+    },
+    {
+     "d": "A che cosa serve la divisione delle bretelle A in due?",
+     "r": [
+      "A fare le orecchie",
+      "Ad agganciare l'emergenza",
+      "A regolare l'imbrago",
+      "Ad accelerare"
+     ],
+     "ok": 0,
+     "spiega": "La bretella A esterna porta i cordini delle estremità: tirandola si chiudono le orecchie."
+    },
+    {
+     "d": "Che cosa fa l'acceleratore?",
+     "r": [
+      "Allunga le bretelle anteriori",
+      "Accorcia le bretelle anteriori e la vela va più veloce",
+      "Tira i freni",
+      "Chiude il bordo d'attacco"
+     ],
+     "ok": 1,
+     "spiega": "Le carrucole si avvicinano, le bretelle anteriori si accorciano e la vela vola più veloce."
+    },
+    {
+     "d": "Perché c'è una cinghia tra cosciali e pettorale?",
+     "r": [
+      "Per stare più comodi",
+      "Per non scivolare fuori se si dimenticano i cosciali aperti",
+      "Per agganciare la vela",
+      "Per tenere la maniglia dell'emergenza"
+     ],
+     "ok": 1,
+     "spiega": "È una protezione contro l'errore più grave: decollare con i cosciali aperti."
+    }
+   ]
   },
   {
-   "id": "pilotaggio",
-   "nome": "Tecnica di pilotaggio",
-   "descrizione": "Gonfiaggio, decollo, virate, avvicinamento e atterraggio.",
-   "stato": "in preparazione",
-   "schede": [],
-   "domande": [],
-   "revisore": ""
-  },
-  {
-   "id": "materiali",
-   "nome": "Materiali",
-   "descrizione": "Vela, imbrago, emergenza e loro controlli.",
-   "stato": "in preparazione",
-   "schede": [],
-   "domande": [],
-   "revisore": ""
-  },
-  {
-   "id": "sicurezza",
-   "nome": "Sicurezza ed emergenza",
-   "descrizione": "Chiusure, emergenza, atterraggi d'emergenza.",
-   "stato": "in preparazione",
-   "schede": [],
-   "domande": [],
-   "revisore": ""
-  },
-  {
-   "id": "normativa",
-   "nome": "Normativa",
-   "descrizione": "Regole del volo da diporto o sportivo, spazi aerei, precedenze.",
-   "stato": "in preparazione",
-   "schede": [],
-   "domande": [],
-   "revisore": ""
+   "id": "cap3",
+   "nome": "3 · Aerodinamica",
+   "descrizione": "Perché la vela vola: portanza, resistenza, efficienza, polare, stallo e stabilità.",
+   "capitolo": 3,
+   "pagine": "15–49",
+   "stato": "pubblicato",
+   "revisore": "",
+   "parti": [
+    {
+     "id": "3a",
+     "nome": "3A · Come vola un parapendio",
+     "pagine": "15–24"
+    },
+    {
+     "id": "3b",
+     "nome": "3B · Da dove nasce la portanza",
+     "pagine": "24–38"
+    },
+    {
+     "id": "3c",
+     "nome": "3C · Prestazioni e stabilità",
+     "pagine": "38–49"
+    }
+   ],
+   "schede": [
+    {
+     "id": "ventorel",
+     "titolo": "Il vento relativo e i filetti fluidi",
+     "pagine": "15–16",
+     "widget": "galleria:oggetti",
+     "sezioni": [
+      {
+       "h": "Che cos'è l'aerodinamica",
+       "p": "L'aerodinamica studia come si muove un corpo solido immerso in un gas, nel nostro caso la vela nell'aria, e quali forze nascono da questo movimento. Non riguarda solo il volo: le carrozzerie delle auto, i caschi dei ciclisti, le palline da golf con le fossette sono tutti studiati con l'aerodinamica."
+      },
+      {
+       "h": "Conta solo il movimento relativo",
+       "p": "Per le forze che nascono non fa differenza se è il corpo a muoversi nell'aria ferma o l'aria a muoversi contro il corpo fermo. Conta solo l'aria che il corpo incontra, con la sua velocità e la sua direzione: si chiama vento relativo. È lo stesso principio delle gallerie del vento, dove il modello sta fermo e l'aria gli soffia contro."
+      },
+      {
+       "h": "Filetti fluidi",
+       "p": "Per disegnare l'aria in movimento la si immagina fatta di tanti strati sottili che scorrono paralleli, come fogli: ogni linea è un filetto fluido. Quando i filetti incontrano un ostacolo si dividono, una parte passa sopra e una sotto, e sull'ostacolo nascono delle forze. Lo senti con l'ombrello in una giornata ventosa: inclinandolo un poco, all'improvviso ti tira verso l'alto e indietro."
+      }
+     ],
+     "involo": "La vela non sa nulla del terreno: sente solo il vento relativo. Per questo, quando prepari il decollo, guardi da dove arriva l'aria e metti la vela con il bordo d'attacco rivolto proprio lì.",
+     "ricorda": "Vento relativo: l'aria che il corpo incontra. Le forze dipendono da lui, non dalla velocità rispetto al suolo.",
+     "parte": "3a"
+    },
+    {
+     "id": "decollo",
+     "titolo": "Il decollo: la vela regge prima sé, poi te",
+     "pagine": "16–17",
+     "widget": "decollo",
+     "sezioni": [
+      {
+       "h": "Una forza che ti tiene su",
+       "p": "Guardando un parapendio in volo sembra appeso a un filo invisibile. Quel filo è una forza diretta verso l'alto, che si oppone al peso del pilota. Nasce dal movimento della vela nell'aria: senza velocità rispetto all'aria non c'è forza."
+      },
+      {
+       "h": "La velocità all'aria in decollo",
+       "p": "In decollo la vela riceve aria da due fonti: la tua corsa e il vento che soffia sul pendio. La velocità con cui l'aria scorre sulla vela è la somma delle due. Per questo, con un po' di vento frontale, basta una corsa breve; con aria calma devi correre di più."
+      },
+      {
+       "h": "Tre momenti",
+       "p": "All'inizio, a bassa velocità, la vela si gonfia e sale sopra la testa, ma la forza che crea basta appena a reggere sé stessa. Correndo più veloce la forza cresce e comincia a sostenere anche una parte del tuo peso: ti senti alleggerire. Solo quando la velocità all'aria è sufficiente la forza regge tutto il sistema e i piedi si staccano.\n\nC'è un momento delicato in mezzo: la vela quasi ti solleva, ma non ancora. Se in quell'istante smetti di correre, la velocità cala, la forza cala e finisci per sederti sul pendio. Qualche passo deciso in più avrebbe fatto il decollo."
+      }
+     ],
+     "involo": "La regola della scuola: si corre finché i piedi non lasciano davvero il terreno, e anche un passo dopo. Non ci si siede nell'imbrago durante la corsa.",
+     "ricorda": "La forza che sostiene nasce dalla velocità all'aria: corsa più vento. Smettere di correre troppo presto vuol dire non decollare.",
+     "parte": "3a"
+    },
+    {
+     "id": "scendere",
+     "titolo": "Volare vuol dire scendere nell'aria",
+     "pagine": "17–18",
+     "widget": "planata",
+     "sezioni": [
+      {
+       "h": "Il carburante del parapendio",
+       "p": "Ogni cosa che si muove consuma energia: l'auto la benzina, noi il cibo. Anche il parapendio ha un carburante, molto particolare: la quota, insieme al peso del pilota. Scendendo, la quota si trasforma nella velocità che serve a creare la forza che ci sostiene."
+      },
+      {
+       "h": "La regola di ogni mezzo senza motore",
+       "p": "Un mezzo che vola senza motore si muove sempre, rispetto all'aria che lo circonda, lungo una traiettoria inclinata verso il basso. Vale per il deltaplano, per l'aliante e per il parapendio. Si spende quota per guadagnare velocità."
+      },
+      {
+       "h": "E allora come si sale?",
+       "p": "Rispetto all'aria non si sale mai. Si sale rispetto al terreno quando l'aria in cui voli sale più in fretta di quanto tu scendi in essa: in una termica, o davanti a un pendio esposto al vento. La vela continua a scendere nell'aria, ma è l'aria intera a portarla in alto."
+      }
+     ],
+     "involo": "Quando stai planando verso l'atterraggio senza ascendenze, la quota che hai è tutto il carburante che ti resta: è per questo che si pianifica l'avvicinamento con margine.",
+     "ricorda": "Rispetto all'aria il parapendio scende sempre. Si sale solo se l'aria sale più in fretta.",
+     "parte": "3a"
+    },
+    {
+     "id": "efficienza1",
+     "titolo": "L'efficienza: quanto lontano arrivi",
+     "pagine": "18–19",
+     "widget": "efficienza",
+     "sezioni": [
+      {
+       "h": "Traiettorie più o meno piatte",
+       "p": "Osservando più parapendii che partono dallo stesso decollo in aria calma si nota che alcuni scendono con traiettorie ripide e altri planano quasi in orizzontale. La pendenza della traiettoria si chiama efficienza: più la traiettoria è piatta, più la vela è efficiente."
+      },
+      {
+       "h": "Un numero semplice",
+       "p": "L'efficienza si esprime con un numero: quanti metri percorri in orizzontale per ogni metro di quota perso. Una vela da scuola ha un'efficienza intorno a 8: da 100 metri di quota, in aria calma, plana per circa 800 metri."
+      },
+      {
+       "h": "Da che cosa dipende",
+       "p": "Due cose fanno cambiare l'efficienza. La prima è la vela: forma, profilo, allungamento. La seconda è il pilotaggio: con i freni rilasciati la vela va più veloce e di solito la traiettoria è più pendente; frenando si rallenta e l'efficienza cambia, prima migliorando un po' e poi peggiorando man mano che si frena di più. Più avanti vedremo che esiste una posizione dei freni in cui la traiettoria è la più piatta possibile."
+      }
+     ],
+     "involo": "Dal decollo, l'efficienza ti dice se riesci a raggiungere un atterraggio: con efficienza 8 e 400 metri di dislivello, in aria calma arrivi a circa 3 km. Con vento contro molto meno.",
+     "ricorda": "Efficienza = metri in orizzontale per ogni metro di quota perso. Più alta, più lontano arrivi.",
+     "parte": "3a"
+    },
+    {
+     "id": "risultante",
+     "titolo": "La risultante aerodinamica è uguale al peso",
+     "pagine": "19–20",
+     "widget": "risultante",
+     "sezioni": [
+      {
+       "h": "La forza dell'aria",
+       "p": "Finora abbiamo disegnato la forza che sostiene la vela come una freccia generica. Da qui la chiamiamo risultante aerodinamica. Dipende dalla superficie e dalla forma della vela, da come usi i freni, dalla densità dell'aria e soprattutto dalla velocità all'aria. È applicata più o meno al centro della vela, verso il bordo d'attacco."
+      },
+      {
+       "h": "Deve stare sulla stessa retta del peso",
+       "p": "Se la risultante non fosse esattamente verticale, sommata al peso darebbe una forza che spinge la vela in avanti o indietro: vedremmo parapendii che accelerano senza fine o che rallentano fino a non poter più volare. Non succede: in volo dritto e a velocità costante la risultante aerodinamica sta sulla stessa retta del peso, verso l'alto."
+      },
+      {
+       "h": "E deve essere uguale al peso",
+       "p": "Per lo stesso motivo deve avere la stessa intensità. Se fosse più piccola, il parapendio cadrebbe accelerando verso il suolo; se fosse più grande, salirebbe sempre più veloce. In volo dritto e uniforme la risultante aerodinamica è uguale e contraria al peso: qualunque velocità tu scelga con i freni, una volta stabilizzata, la forza che ti sostiene è sempre uguale al tuo peso."
+      }
+     ],
+     "involo": "Questo spiega perché, dopo un comando, la vela «cerca» per qualche secondo la nuova velocità: in quel momento le due forze non sono uguali. Quando tornano uguali, il volo si stabilizza.",
+     "ricorda": "In volo dritto e costante la risultante aerodinamica è uguale e contraria al peso del sistema.",
+     "parte": "3a"
+    },
+    {
+     "id": "carrello",
+     "titolo": "Il carrellino sul piano inclinato",
+     "pagine": "20–22",
+     "widget": "carrello",
+     "sezioni": [
+      {
+       "h": "Fermo sul tavolo",
+       "p": "Un carrellino fermo su un tavolo orizzontale è in equilibrio: il suo peso spinge verso il basso e il tavolo risponde con una forza uguale e contraria, la reazione del piano. È il terzo principio della dinamica: a ogni azione corrisponde una reazione uguale e contraria."
+      },
+      {
+       "h": "Sul piano inclinato",
+       "p": "Mettiamo ora il carrellino su un piano inclinato. Il suo peso si scompone in due parti: una perpendicolare al piano, il peso apparente, che viene bilanciata dalla reazione del piano; e una parallela al piano, la trazione, che nessuno bilancia. Il carrellino comincia a scendere e ad accelerare."
+      },
+      {
+       "h": "La velocità smette di crescere",
+       "p": "Scendendo sempre più veloce cresce anche la resistenza: attrito delle ruote, aria. A un certo punto la resistenza diventa uguale alla trazione. Da lì in poi le forze si annullano a due a due, trazione con resistenza e peso apparente con reazione del piano, e il carrellino scende a velocità costante. Non ha un motore, eppure si muove da solo: lo fa scendere la trazione, cioè una parte del suo peso."
+      }
+     ],
+     "involo": "Il parapendio funziona allo stesso modo. Al posto del piano c'è la traiettoria, al posto della reazione del piano c'è la portanza e al posto dell'attrito c'è la resistenza dell'aria. La pendenza del piano è l'efficienza.",
+     "ricorda": "Una parte del peso (la trazione) fa avanzare; la resistenza la bilancia e la velocità diventa costante.",
+     "parte": "3a"
+    },
+    {
+     "id": "forze",
+     "titolo": "Portanza e resistenza",
+     "pagine": "22–23",
+     "widget": "ripartizione",
+     "sezioni": [
+      {
+       "h": "Dal carrello alla vela",
+       "p": "Immagina ora un carrello appeso a una carrucola che scorre su un cavo inclinato. Il peso sta sul carrello, la forza che lo sostiene agisce sulla carrucola. Se sostituisci la carrucola con la vela e il carrello con il pilota hai il disegno delle forze in volo: il cavo immaginario è la traiettoria, la sua pendenza è l'efficienza."
+      },
+      {
+       "h": "Le due componenti",
+       "p": "La risultante aerodinamica è comoda da disegnare ma difficile da studiare, perché dipende da molti fattori. Per questo la si divide in due componenti, rispetto alla direzione del vento relativo:\n• la portanza, perpendicolare al vento relativo: è la parte che ti sostiene;\n• la resistenza, parallela al vento relativo: è la parte che ti frena."
+      },
+      {
+       "h": "Che cosa si bilancia con che cosa",
+       "p": "In volo dritto e uniforme le forze si annullano a coppie: la portanza bilancia la parte del peso perpendicolare alla traiettoria (il peso apparente), la resistenza bilancia la parte del peso lungo la traiettoria (la trazione). Più la traiettoria è piatta, più la resistenza è piccola rispetto alla portanza."
+      }
+     ],
+     "involo": "Il rapporto tra portanza e resistenza è proprio l'efficienza: una vela che crea molta portanza con poca resistenza plana lontano.",
+     "ricorda": "Portanza: perpendicolare al vento relativo, sostiene. Resistenza: parallela, frena. La loro somma è la risultante aerodinamica.",
+     "parte": "3a"
+    },
+    {
+     "id": "lastra",
+     "titolo": "Dalla lastra piana al profilo",
+     "pagine": "23",
+     "widget": "galleria:lastre",
+     "sezioni": [
+      {
+       "h": "Una lastra nel vento",
+       "p": "Metti la mano fuori dal finestrino di un'auto in corsa. Tenuta piatta, parallela al movimento, quasi non senti forza. Messa di taglio, perpendicolare all'aria, la spinta indietro è fortissima: è tutta resistenza, nella direzione del vento."
+      },
+      {
+       "h": "La lastra inclinata",
+       "p": "Inclina leggermente la mano, con il davanti un po' più alto: la forza cambia del tutto, punta verso l'alto e un po' indietro, e la mano vuole salire. Nasce in parte dall'aria che urta il palmo e in parte dall'aria che la mano devia verso il basso. È già una risultante aerodinamica, con la sua portanza e la sua resistenza."
+      },
+      {
+       "h": "Curva e spessore",
+       "p": "Se al posto della lastra piana usi una lastra curva, la forza aumenta. Se le aggiungi uno spessore, arrotondato davanti e sottile dietro, aumenta ancora: hai disegnato, in modo grossolano, il profilo alare."
+      }
+     ],
+     "involo": "La mano fuori dal finestrino è un ottimo esperimento da fare in macchina, da passeggero: cambiando l'inclinazione senti in un attimo la differenza tra portanza e resistenza.",
+     "ricorda": "Lastra di taglio: solo resistenza. Lastra inclinata: portanza e resistenza. Profilo curvo e spesso: molta più portanza.",
+     "parte": "3a"
+    },
+    {
+     "id": "profilo",
+     "titolo": "Il profilo alare",
+     "pagine": "24",
+     "widget": "profilo",
+     "sezioni": [
+      {
+       "h": "Che cos'è",
+       "p": "Il profilo alare è la forma che vedi tagliando un'ala nel senso della lunghezza, dal davanti al dietro. Nel parapendio è facilissimo vederlo: ogni centina ha la forma del profilo in quel punto della vela. Le centine centrali sono più lunghe e spesse, quelle delle estremità più corte e sottili, perché il costruttore usa profili diversi a seconda della posizione."
+      },
+      {
+       "h": "Le parti",
+       "p": "• Bordo d'attacco: la parte anteriore, arrotondata, dove sul parapendio ci sono le bocche.\n• Bordo d'uscita: la parte posteriore, sottile.\n• Estradosso: la superficie superiore, il dorso.\n• Intradosso: la superficie inferiore, il ventre.\n• Corda: il segmento dritto che unisce bordo d'attacco e bordo d'uscita.\n• Spessore massimo: la distanza più grande tra estradosso e intradosso.\n• Linea mediana: la linea a metà strada tra estradosso e intradosso.\n• Freccia: la distanza tra la linea mediana e la corda, cioè quanto il profilo è curvo."
+      },
+      {
+       "h": "I tipi di profilo",
+       "p": "A seconda della forma dell'intradosso i profili si dividono in concavo-convessi, piano-convessi e biconvessi, simmetrici o asimmetrici. I primi parapendii usavano soprattutto profili concavo-convessi; oggi si usano anche gli altri. Nelle vele moderne l'apertura delle bocche è rivolta un po' verso il basso, ma il profilo resta riconoscibile."
+      }
+     ],
+     "involo": "Quando una vela è gonfia e vola, ogni cassone mantiene il suo profilo grazie alla pressione interna. Se perde pressione, il profilo si deforma e la vela perde le sue qualità di volo: è quello che succede in una chiusura.",
+     "ricorda": "Bordo d'attacco davanti, bordo d'uscita dietro, estradosso sopra, intradosso sotto, corda in mezzo.",
+     "parte": "3a"
+    },
+    {
+     "id": "newton",
+     "titolo": "Newton: la vela spinge l'aria in basso",
+     "pagine": "24–25",
+     "widget": "newton",
+     "sezioni": [
+      {
+       "h": "Le tre leggi della dinamica",
+       "p": "Per spiegare come nasce la portanza esistono più teorie; qui ne vediamo due. La prima usa le tre leggi della dinamica di Newton:\n• un corpo non soggetto a forze resta fermo o si muove di moto rettilineo uniforme;\n• una forza è uguale a una massa per un'accelerazione;\n• a ogni azione corrisponde una reazione uguale e contraria."
+      },
+      {
+       "h": "Lo sciatore d'acqua",
+       "p": "Uno sciatore trainato da un motoscafo non affonda. Gli sci, inclinati e spinti in avanti dalla velocità, spostano continuamente acqua verso il basso: lo si vede dalla scia. Spingere in basso una massa d'acqua vuol dire darle un'accelerazione, cioè applicarle una forza; per la terza legge l'acqua risponde con una forza uguale e contraria, verso l'alto. È quella forza che tiene a galla lo sciatore."
+      },
+      {
+       "h": "Nel volo succede lo stesso",
+       "p": "Un profilo alare che scivola nell'aria devia verso il basso una grande quantità d'aria: quella che scorre sull'estradosso lascia il profilo inclinata verso il basso, quella che colpisce l'intradosso viene rallentata e deviata anch'essa. Massa d'aria spinta in basso vuol dire forza verso il basso sull'aria e, per reazione, forza verso l'alto sulla vela: la portanza. Oggi questa spiegazione è considerata la più vicina alla realtà."
+      }
+     ],
+     "involo": "Dietro e sotto ogni parapendio in volo c'è una corrente d'aria spinta verso il basso. Per questo non si vola mai subito sotto e dietro un altro parapendio: si entra nella sua scia turbolenta.",
+     "ricorda": "La vela spinge aria verso il basso; per reazione l'aria spinge la vela verso l'alto.",
+     "parte": "3b"
+    },
+    {
+     "id": "bernoulli",
+     "titolo": "Bernoulli: pressione statica e dinamica",
+     "pagine": "26–28",
+     "widget": "bernoulli",
+     "sezioni": [
+      {
+       "h": "La pressione come pioggia di urti",
+       "p": "Immagina l'aria fatta di un'infinità di particelle che si muovono in tutte le direzioni e urtano tutto ciò che incontrano. La somma di questi urti su una superficie è la pressione statica: quella che misura un barometro, che c'è anche con l'aria ferma e che diminuisce salendo di quota, dove l'aria è più rarefatta."
+      },
+      {
+       "h": "La pressione dinamica",
+       "p": "Metti la mano fuori dal finestrino o in acqua da una barca in movimento: senti una spinta che cresce con la velocità e con la densità del fluido. È la pressione dinamica, dovuta al movimento: si calcola come metà della densità per la velocità al quadrato."
+      },
+      {
+       "h": "Il teorema",
+       "p": "Daniel Bernoulli, nel Settecento, scoprì che per un fluido che scorre lungo una superficie la somma della pressione statica e della pressione dinamica resta costante. Se la velocità aumenta, la pressione dinamica cresce e quindi la pressione statica deve diminuire.\n\nUn modo per immaginarlo: in una stanza rimbalzano palline che martellano il pavimento. Se cominci a lanciarne altre di traverso, veloci e parallele al pavimento, molte delle palline vengono trascinate via e i colpi sul pavimento diminuiscono: la pressione sul pavimento cala proprio perché il flusso è veloce."
+      },
+      {
+       "h": "L'esperimento del foglio",
+       "p": "Tieni un foglio di carta sotto le labbra e soffia sopra di esso: invece di abbassarsi, il foglio si alza. Sopra l'aria scorre veloce e la pressione statica diminuisce, sotto resta quella di prima: la differenza solleva il foglio."
+      }
+     ],
+     "involo": "Il variometro in auto lo dimostra: con i finestrini chiusi, aprendo una fessura a 80–100 km/h l'aria che corre lungo la carrozzeria abbassa la pressione nell'abitacolo e lo strumento segna una salita, anche se la strada è in piano.",
+     "ricorda": "Dove l'aria scorre più veloce, la pressione statica è più bassa.",
+     "parte": "3b"
+    },
+    {
+     "id": "venturi",
+     "titolo": "Il tubo di Venturi",
+     "pagine": "28–29",
+     "widget": "venturi",
+     "sezioni": [
+      {
+       "h": "Una strozzatura",
+       "p": "Il tubo di Venturi è un tubo che a un certo punto si restringe. L'aria (o l'acqua) che ci scorre dentro, arrivata alla strozzatura, è costretta ad accelerare: la stessa quantità deve passare in meno spazio. È quello che fai stringendo la bocca del tubo per innaffiare: il getto diventa più veloce e arriva più lontano."
+      },
+      {
+       "h": "Che cosa succede alle pressioni",
+       "p": "Misurando le pressioni sulle pareti si vede che nella strozzatura, dove il fluido è più veloce, la pressione statica è più bassa; nelle parti larghe, dove il fluido è più lento, è più alta. È il teorema di Bernoulli messo in pratica."
+      },
+      {
+       "h": "Il profilo è una mezza strozzatura",
+       "p": "Un profilo alare in volo si comporta in modo simile. I filetti d'aria più lontani non risentono della vela e fanno da parete; tra loro e l'estradosso curvo lo spazio si restringe come in una strozzatura. L'aria sopra l'ala accelera e la sua pressione scende."
+      }
+     ],
+     "involo": "Lo stesso effetto lo trovi in natura: il vento che passa in una sella tra due montagne accelera e può diventare molto più forte che nella valle.",
+     "ricorda": "Nella strozzatura il fluido accelera e la pressione statica scende.",
+     "parte": "3b"
+    },
+    {
+     "id": "pressioni",
+     "titolo": "Le pressioni sul profilo",
+     "pagine": "29–30",
+     "widget": "pressioni",
+     "sezioni": [
+      {
+       "h": "Sopra e sotto",
+       "p": "Seguiamo l'aria che arriva sul bordo d'attacco. Una parte passa sopra, lungo l'estradosso: lì lo spazio si restringe, l'aria accelera e la pressione statica diminuisce. Un'altra parte passa sotto, lungo l'intradosso: arriva sul ventre del profilo con un certo angolo, rallenta e la sua pressione aumenta."
+      },
+      {
+       "h": "Due terzi da sopra",
+       "p": "Il risultato è una depressione sull'estradosso e una sovrapressione sull'intradosso. Entrambe spingono il profilo verso l'alto, ma il contributo più grande viene da sopra: a certe incidenze circa due terzi della portanza nascono dalla depressione sull'estradosso e un terzo dalla pressione sull'intradosso."
+      },
+      {
+       "h": "Punto per punto",
+       "p": "• Sul bordo d'attacco, nel punto colpito di fronte dall'aria, la pressione è massima.\n• Sull'intradosso la pressione è un po' più alta di quella atmosferica.\n• Sull'estradosso è più bassa, soprattutto nella parte anteriore.\n• Al bordo d'uscita le differenze si annullano.\nLa distribuzione cambia con l'angolo con cui il vento relativo incontra il profilo."
+      }
+     ],
+     "involo": "Questa depressione sull'estradosso è anche ciò che tiene la vela tesa verso l'alto. Se l'incidenza diventa troppo piccola, per esempio in una forte turbolenza, la depressione cala e il bordo d'attacco può chiudersi.",
+     "ricorda": "La portanza nasce per circa 2/3 dalla depressione sopra e per 1/3 dalla pressione sotto.",
+     "parte": "3b"
+    },
+    {
+     "id": "formule",
+     "titolo": "Le formule di portanza e resistenza",
+     "pagine": "30–31",
+     "widget": "formula",
+     "sezioni": [
+      {
+       "h": "La formula della portanza",
+       "p": "La portanza si calcola così: P = ½ · Cp · ρ · V² · S. Sembra complicata, ma ogni lettera ha un significato semplice:\n• ρ (rho) è la densità dell'aria: più l'aria è densa, più forza;\n• V è la velocità del vento relativo, ed è al quadrato;\n• S è la superficie della vela;\n• Cp è il coefficiente di portanza, un numero senza unità che dipende dalla forma del profilo e dall'angolo d'incidenza, cioè da come usi i freni."
+      },
+      {
+       "h": "Il quadrato della velocità",
+       "p": "Il dettaglio più importante è il quadrato: se la velocità raddoppia, la portanza diventa quattro volte più grande; se la velocità scende alla metà, la portanza diventa un quarto. È per questo che la velocità all'aria è così decisiva in decollo e in atterraggio."
+      },
+      {
+       "h": "La resistenza",
+       "p": "La resistenza ha una formula identica, con un coefficiente diverso: R = ½ · Cr · ρ · V² · S. E anche la risultante aerodinamica ha la stessa forma, con un coefficiente C che si ottiene da Cp e Cr. A differenza della portanza, che può annullarsi, la resistenza di un corpo che si muove nell'aria non si può eliminare del tutto."
+      }
+     ],
+     "involo": "In montagna, a quote alte e con il caldo, l'aria è meno densa: per creare la stessa portanza la vela deve volare un po' più veloce. Lo noti in decollo, che richiede più corsa.",
+     "ricorda": "Portanza e resistenza crescono con il quadrato della velocità, con la densità dell'aria e con la superficie.",
+     "parte": "3b"
+    },
+    {
+     "id": "resforma",
+     "titolo": "La resistenza di forma",
+     "pagine": "32–33",
+     "widget": "forme",
+     "sezioni": [
+      {
+       "h": "Che cos'è la resistenza",
+       "p": "La resistenza è la componente della risultante aerodinamica parallela al vento relativo, nel suo stesso verso: la forza che si oppone al moto. Ha tre origini, che si sommano: la resistenza di forma, la resistenza d'attrito e la resistenza indotta."
+      },
+      {
+       "h": "La forma conta",
+       "p": "Oggetti con la stessa superficie esposta all'aria, una lastra, una sfera, una goccia, hanno resistenze molto diverse. L'aria che li incontra si divide e deve poi ricongiungersi dietro. Se la forma è dolce e affusolata i filetti seguono il contorno e si richiudono con poco disturbo. Se la forma è tozza, i filetti si staccano e dietro l'oggetto nasce una scia di vortici: lì la pressione è bassa e l'oggetto viene come risucchiato indietro."
+      },
+      {
+       "h": "La scia",
+       "p": "La resistenza di forma dipende dalle dimensioni di quella scia: grandissima per una lastra messa di traverso, piccola per un profilo ben disegnato. Per un profilo alare cresce con lo spessore e con la curvatura, e cambia con l'angolo d'incidenza."
+      }
+     ],
+     "involo": "Anche il pilota fa resistenza: un pilota seduto dritto, con le gambe a penzoloni, frena molto più di uno ben sdraiato nell'imbrago. In volo, una posizione composta fa guadagnare qualche metro.",
+     "ricorda": "Forma affusolata: scia piccola, poca resistenza. Forma tozza: scia di vortici, tanta resistenza.",
+     "parte": "3b"
+    },
+    {
+     "id": "attrito",
+     "titolo": "La resistenza d'attrito e lo strato limite",
+     "pagine": "33–34",
+     "widget": "strato",
+     "sezioni": [
+      {
+       "h": "L'aria è un po' appiccicosa",
+       "p": "L'aria ha una sua viscosità: non scivola su una superficie senza attrito. Lo strato d'aria a contatto con la vela è praticamente fermo, quello appena sopra scorre lentamente, il successivo un po' più veloce, e così via finché si raggiunge la velocità del flusso libero. Questo sottile insieme di strati si chiama strato limite."
+      },
+      {
+       "h": "Laminare o turbolento",
+       "p": "Se gli strati scorrono ordinati l'uno sull'altro, lo strato limite è laminare e l'attrito è piccolo. Se si mescolano in modo disordinato è turbolento: più spesso e con più attrito. Su una superficie liscia lo strato limite resta laminare più a lungo; su una superficie ruvida diventa presto turbolento. Contano anche la velocità e le dimensioni dell'oggetto, riassunte in un numero chiamato numero di Reynolds."
+      },
+      {
+       "h": "Il caso della pallina da golf",
+       "p": "Uno strato limite turbolento però ha un pregio: resta attaccato alla superficie più a lungo e ritarda il distacco dei filetti. Per questo la pallina da golf ha le fossette: l'attrito aumenta un poco, ma la scia diventa molto più piccola e la pallina va più lontano."
+      }
+     ],
+     "involo": "Un tessuto della vela invecchiato, poroso o sporco aumenta l'attrito e peggiora le prestazioni. È uno dei motivi per cui la vela si conserva asciutta, pulita e lontana dal sole quando non la usi.",
+     "ricorda": "Strato limite laminare: ordinato, poco attrito. Turbolento: disordinato, più attrito ma resta attaccato più a lungo.",
+     "parte": "3b"
+    },
+    {
+     "id": "indotta",
+     "titolo": "La resistenza indotta e i vortici marginali",
+     "pagine": "34–35",
+     "widget": "vortici",
+     "sezioni": [
+      {
+       "h": "Ali lunghe ma non infinite",
+       "p": "Le due resistenze viste finora esisterebbero anche per un'ala lunghissima. Ma ogni ala ha delle estremità, e lì nasce un terzo tipo di resistenza, la resistenza indotta, legata proprio alla creazione della portanza."
+      },
+      {
+       "h": "I vortici alle estremità",
+       "p": "Sotto la vela la pressione è più alta, sopra più bassa. Alle estremità l'aria trova un passaggio e tende ad aggirare il bordo, dal ventre verso il dorso. Combinandosi con il movimento in avanti, questo flusso si avvolge in due grandi vortici, uno per estremità: i vortici marginali. Assorbono energia e la pagano in resistenza."
+      },
+      {
+       "h": "Quando sono più forti",
+       "p": "La resistenza indotta cresce quando la vela vola lenta, con grandi angoli d'incidenza e molta differenza di pressione tra sotto e sopra. Al contrario, con l'aumentare della velocità diminuisce, mentre le resistenze di forma e d'attrito aumentano. Ali più allungate soffrono meno dei vortici marginali: per questo le vele da prestazione sono più lunghe e strette."
+      },
+      {
+       "h": "L'effetto suolo",
+       "p": "Vicino al terreno, a pochi metri, i vortici marginali non hanno spazio per formarsi del tutto: la resistenza indotta diminuisce e la vela sembra planare più a lungo. È l'effetto suolo, che senti nell'ultima parte dell'atterraggio."
+      }
+     ],
+     "involo": "Dietro un parapendio, soprattutto se lento, restano per qualche secondo due vortici che possono scuotere chi ci entra. È un motivo in più per non seguire un altro pilota da vicino, alle sue spalle.",
+     "ricorda": "Alle estremità l'aria passa da sotto a sopra e crea vortici: è la resistenza indotta, forte alle basse velocità.",
+     "parte": "3b"
+    },
+    {
+     "id": "angoli",
+     "titolo": "Incidenza, assetto e planata",
+     "pagine": "35–36",
+     "widget": "angoli",
+     "sezioni": [
+      {
+       "h": "Tre linee di riferimento",
+       "p": "Per descrivere come la vela si muove nell'aria servono tre linee: la corda del profilo, la traiettoria (che ha la stessa direzione del vento relativo, in verso opposto) e l'orizzonte, cioè la linea orizzontale. Gli angoli tra queste linee hanno un nome preciso."
+      },
+      {
+       "h": "I tre angoli",
+       "p": "• Angolo d'incidenza (o d'attacco): tra la corda e il vento relativo. Aumenta frenando, diminuisce accelerando. Dipende dalla lunghezza dei cordini e delle bretelle e da quanto tiri i freni.\n• Angolo d'assetto: tra la corda e l'orizzonte. È positivo quando il bordo d'attacco è più alto del bordo d'uscita (vela cabrata), negativo quando è più basso (vela picchiata). In aria calma, con i freni rilasciati, di solito è vicino allo zero.\n• Angolo di planata: tra la traiettoria e l'orizzonte. Dice quanto è ripida la discesa: più è piccolo, più l'efficienza è alta."
+      },
+      {
+       "h": "Un legame semplice",
+       "p": "I tre angoli sono legati: l'angolo di planata è uguale all'angolo d'incidenza meno l'angolo d'assetto. Per esempio, con un'incidenza di 11° e un assetto di 2°, l'angolo di planata è di 9°."
+      }
+     ],
+     "involo": "Quando tiri i freni non cambi la direzione in cui guarda la vela, ma l'angolo con cui l'aria la incontra: è l'incidenza che governa velocità, portanza e, se esageri, lo stallo.",
+     "ricorda": "Planata = incidenza − assetto. Frenando aumenta l'incidenza.",
+     "parte": "3b"
+    },
+    {
+     "id": "transitorio",
+     "titolo": "Che cosa succede quando tiri i freni",
+     "pagine": "36–37",
+     "widget": "equilibrio",
+     "sezioni": [
+      {
+       "h": "Prima e dopo",
+       "p": "In volo dritto e uniforme portanza, resistenza e peso sono in equilibrio. Tirando i freni cambi l'incidenza e quindi i coefficienti di portanza e resistenza: la risultante aerodinamica cambia e per un momento non è più uguale al peso. La vela rallenta e cambia traiettoria."
+      },
+      {
+       "h": "Il momento di squilibrio",
+       "p": "Prima del comando la vela volava in volo uniforme; dopo, quando si è stabilizzata, vola di nuovo in volo uniforme, ma a una velocità diversa. In mezzo c'è un breve momento di squilibrio, un transitorio, in cui le forze non si bilanciano e la vela si adatta. Ogni comando quindi porta a una nuova velocità e a un nuovo equilibrio, non a un cambio continuo."
+      },
+      {
+       "h": "Il ruolo del pilota",
+       "p": "Il pilota, con i freni, non aumenta né diminuisce la forza che lo sostiene: alla fine sarà sempre uguale al suo peso. Sceglie a quale velocità e con quale traiettoria volare."
+      }
+     ],
+     "involo": "Ogni volta che muovi i freni aspetta un istante che la vela trovi il nuovo equilibrio prima di dare un altro comando. I movimenti bruschi e ripetuti allungano il transitorio e fanno oscillare la vela.",
+     "ricorda": "Ogni comando apre un breve squilibrio; poi la vela torna in equilibrio a una nuova velocità.",
+     "parte": "3b"
+    },
+    {
+     "id": "stallo",
+     "titolo": "Lo stallo",
+     "pagine": "37–38",
+     "widget": "galleria:stallo",
+     "sezioni": [
+      {
+       "h": "Fino a un certo punto",
+       "p": "Tirando i freni l'incidenza aumenta e, fino a un certo punto, aumenta anche la portanza. Ma c'è un limite: oltre un angolo d'incidenza critico, l'aria non riesce più a seguire il contorno dell'estradosso. I filetti si staccano, al loro posto nascono vortici disordinati e la differenza di pressione che crea la portanza crolla. Questo è lo stallo."
+      },
+      {
+       "h": "Che cosa senti",
+       "p": "La vela, pur restando gonfia, cade quasi in verticale: la velocità verticale aumenta molto, quella orizzontale quasi scompare e non senti più il vento relativo sul viso. I comandi diventano molli e la vela tende a oscillare. Uscire dallo stallo è possibile, rilasciando i freni nel modo indicato dal manuale della vela, ma la vela compie una picchiata in avanti, più o meno ampia, prima di riprendere il volo normale."
+      },
+      {
+       "h": "Dipende dall'incidenza, non dalla velocità",
+       "p": "Si parla spesso di «velocità di stallo», ma lo stallo dipende soltanto dall'angolo d'incidenza. La velocità a cui lo si raggiunge cambia con il peso: lo stesso parapendio, con un pilota di 80 kg, stalla a una velocità più alta che con un pilota di 60 kg."
+      }
+     ],
+     "involo": "Lo stallo vicino al terreno è pericolosissimo: la vela cade e non c'è spazio per riprendere il volo. Per questo in atterraggio la frenata finale si dà solo a pochi metri dal suolo, al momento giusto, e mai prima.",
+     "ricorda": "Oltre l'incidenza critica i filetti si staccano e la portanza crolla. Lo stallo dipende dall'incidenza.",
+     "parte": "3b"
+    },
+    {
+     "id": "efficienza2",
+     "titolo": "L'efficienza, più precisamente",
+     "pagine": "38",
+     "widget": "pesostallo",
+     "sezioni": [
+      {
+       "h": "Il rapporto tra portanza e resistenza",
+       "p": "Nel linguaggio di tutti i giorni l'efficienza è la capacità di ottenere molto con poco. Per una vela è la capacità di percorrere distanze orizzontali con poca perdita di quota. Dal punto di vista aerodinamico l'efficienza è il rapporto tra portanza e resistenza: E = P / R, che si semplifica in E = Cp / Cr. Una vela con efficienza 8 fa 8 metri in orizzontale per ogni metro di quota perso."
+      },
+      {
+       "h": "Il peso non cambia l'efficienza",
+       "p": "Nella formula E = Cp / Cr non compare il peso del pilota: dipende solo dalla forma della vela e dall'angolo d'incidenza, cioè dal costruttore e da come il pilota usa i freni. Un pilota più pesante sulla stessa vela segue le stesse traiettorie, ma più velocemente. Lo vedremo con la polare."
+      },
+      {
+       "h": "Una raccomandazione",
+       "p": "Proprio perché in uno stallo le velocità verticali sono alte e serve spazio per uscirne, gli esercizi di stallo si fanno solo con un istruttore, ad alta quota, possibilmente sopra l'acqua e con tutto l'equipaggiamento di sicurezza."
+      }
+     ],
+     "involo": "Se presti la tua vela a un amico più pesante, ma dentro la gamma di peso indicata dal costruttore, planerà con la stessa pendenza: arriverà allo stesso punto, solo prima.",
+     "ricorda": "E = Cp / Cr: non dipende dal peso, ma dalla vela e dai freni.",
+     "parte": "3c"
+    },
+    {
+     "id": "polare",
+     "titolo": "La polare delle velocità",
+     "pagine": "39–40",
+     "widget": "polare:base",
+     "sezioni": [
+      {
+       "h": "Un grafico per tutte le velocità",
+       "p": "Il pilota può volare a tutte le velocità tra la minima e la massima. Per descrivere come si comporta la vela in tutta questa gamma si usa un grafico, la polare delle velocità (o odografa). Sull'asse orizzontale c'è la velocità orizzontale, su quello verticale, verso il basso, il tasso di caduta, cioè quanti metri al secondo scendi."
+      },
+      {
+       "h": "Come si costruisce",
+       "p": "Si vola in aria calma con i freni in posizioni diverse, dai freni rilasciati fino quasi allo stallo, e per ognuna si segnano la velocità orizzontale e il tasso di caduta. Unendo i punti si ottiene una curva. La retta che va dall'origine a un punto della curva è la traiettoria seguita a quella velocità."
+      },
+      {
+       "h": "I quattro punti",
+       "p": "• Massima velocità: il punto più a destra, freni rilasciati.\n• Minima caduta: il punto più alto della curva, dove scendi più lentamente; utile per restare in aria il più a lungo possibile, per esempio in una debole ascendenza.\n• Massima efficienza: il punto in cui la retta che parte dall'origine tocca la curva; è la traiettoria più piatta, quella che ti porta più lontano.\n• Stallo: l'estremo sinistro della curva. Oltre, la vela non si comporta più come un'ala."
+      }
+     ],
+     "involo": "Minima caduta e massima efficienza non coincidono: la prima serve a guadagnare tempo in aria, la seconda a guadagnare strada. Saperle distinguere è la base per scegliere a che velocità volare.",
+     "ricorda": "Massima velocità, massima efficienza, minima caduta, stallo: quattro punti della stessa curva.",
+     "parte": "3c"
+    },
+    {
+     "id": "polaresuolo",
+     "titolo": "Vento contro, vento a favore",
+     "pagine": "40–42",
+     "widget": "polare:vento",
+     "sezioni": [
+      {
+       "h": "La polare rispetto al suolo",
+       "p": "La polare descrive la vela rispetto all'aria. Ma noi vogliamo arrivare in un posto sul terreno, e se l'aria si muove le cose cambiano: la mosca che vola dentro un ascensore non fa fatica a salire, è l'ascensore a portarla. Allo stesso modo il vento porta la vela con sé."
+      },
+      {
+       "h": "Il trucco grafico",
+       "p": "Invece di spostare la curva, si sposta l'asse verticale: verso destra di una quantità pari al vento contrario, verso sinistra di una quantità pari al vento a favore. Dal nuovo incrocio degli assi si traccia di nuovo la retta tangente alla curva: il punto che tocca è la massima efficienza rispetto al suolo."
+      },
+      {
+       "h": "Che cosa ne viene",
+       "p": "• Con vento contrario la massima efficienza rispetto al suolo si sposta verso le alte velocità: conviene rilasciare i freni e volare più veloce.\n• Con vento a favore si sposta verso le basse velocità: conviene frenare un po' e restare più a lungo in aria, lasciando che il vento ti porti.\nSe voli con 25 km/h di velocità orizzontale e trovi 25 km/h di vento contro, rispetto al suolo resti fermo: scendi in verticale. Rilasciando i freni avanzi e la tua efficienza rispetto al suolo migliora."
+      }
+     ],
+     "involo": "Nel planare verso l'atterraggio con vento contro, non frenare per «allungare»: otterresti il contrario. Si allunga la planata accelerando.",
+     "ricorda": "Vento contro: vola più veloce. Vento a favore: vola più lento.",
+     "parte": "3c"
+    },
+    {
+     "id": "ascendenze",
+     "titolo": "Ascendenza e discendenza",
+     "pagine": "42–43",
+     "widget": "polare:verticale",
+     "sezioni": [
+      {
+       "h": "Quando l'aria sale",
+       "p": "In una massa d'aria che sale cambia la velocità verticale, non quella orizzontale. Se la vela scende di 1 m/s rispetto all'aria e sei in una termica che sale a 3 m/s, rispetto al suolo sali di 2 m/s. Sulla polare questo si rappresenta spostando l'asse orizzontale verso il basso di una quantità uguale all'ascendenza."
+      },
+      {
+       "h": "Dove si sposta la migliore efficienza",
+       "p": "Tracciando la tangente dal nuovo incrocio degli assi si vede che in ascendenza la massima efficienza rispetto al suolo si sposta verso le basse velocità: conviene volare lenti, vicini alla minima caduta, per sfruttare l'aria che sale."
+      },
+      {
+       "h": "Quando l'aria scende",
+       "p": "In discendenza si fa il contrario: l'asse orizzontale si sposta verso l'alto, e la massima efficienza rispetto al suolo si sposta verso le alte velocità. In aria che scende conviene accelerare per uscirne il prima possibile."
+      }
+     ],
+     "involo": "In tutti i casi la massima efficienza rispetto al suolo è la velocità che ti fa andare più lontano nelle condizioni del momento: lenti nell'aria che sale e con vento a favore, veloci nell'aria che scende e con vento contro.",
+     "ricorda": "Aria che sale: vola lento. Aria che scende: vola veloce e allontanati.",
+     "parte": "3c"
+    },
+    {
+     "id": "pesodiverso",
+     "titolo": "Piloti di peso diverso",
+     "pagine": "43–44",
+     "widget": "polare:peso",
+     "sezioni": [
+      {
+       "h": "Stessa vela, velocità diverse",
+       "p": "Se un pilota più pesante vola con la stessa vela, purché il suo peso sia dentro la gamma indicata dal costruttore, le velocità di volo sono nettamente diverse: il pilota più pesante è più veloce."
+      },
+      {
+       "h": "Perché",
+       "p": "In volo uniforme la risultante aerodinamica è uguale al peso. Se il peso aumenta deve aumentare anche lei. Nella formula ½ · C · ρ · V² · S, a parità di vela e di posizione dei freni, coefficiente, densità e superficie restano gli stessi: l'unica cosa che può crescere è la velocità."
+      },
+      {
+       "h": "Che cosa resta uguale",
+       "p": "L'efficienza, E = Cp / Cr, non dipende dal peso. Le traiettorie sono quindi le stesse per entrambi i piloti, solo percorse più velocemente da quello più pesante. La polare del pilota più pesante si ottiene spostando quella del più leggero in basso e a destra lungo le stesse rette. In realtà la curva si appiattisce un poco: per pochi chili la differenza è trascurabile, ma tra il minimo e il massimo della gamma di peso va considerata."
+      }
+     ],
+     "involo": "Con vento contro e in discendenza il pilota più pesante, che vola più veloce, ha un'efficienza rispetto al suolo migliore; in ascendenza debole, invece, il pilota più leggero, che scende più lentamente, resta in aria più a lungo.",
+     "ricorda": "Più peso: stesse traiettorie, velocità più alte. Più leggero: si sale meglio nelle ascendenze deboli.",
+     "parte": "3c"
+    },
+    {
+     "id": "coefficienti",
+     "titolo": "I grafici dei coefficienti",
+     "pagine": "44–45",
+     "widget": "coeff",
+     "sezioni": [
+      {
+       "h": "Il coefficiente di portanza",
+       "p": "Il coefficiente di portanza Cp dipende dal profilo e dall'angolo d'incidenza. Aumentando l'incidenza Cp cresce, fino a un valore massimo che corrisponde proprio all'incidenza critica di stallo; oltre, crolla. In pratica, tirando i freni aumenti l'incidenza e ottieni valori di Cp sempre più alti."
+      },
+      {
+       "h": "Attenzione: Cp non è la portanza",
+       "p": "Che il coefficiente cresca non vuol dire che cresca la portanza: frenando la velocità diminuisce, e la portanza dipende dal quadrato della velocità. Come abbiamo visto, in volo uniforme la portanza si aggiusta sempre per sostenere il peso."
+      },
+      {
+       "h": "Il coefficiente di resistenza",
+       "p": "Il coefficiente di resistenza Cr è minimo alle piccole incidenze, cioè alle velocità più alte, e cresce frenando, sempre più rapidamente vicino allo stallo. Il parapendio vola sempre a incidenze positive: la sua struttura morbida non sopporta incidenze sotto lo zero, perché il bordo d'attacco si chiuderebbe."
+      },
+      {
+       "h": "La polare di Eiffel",
+       "p": "Mettendo Cr sull'asse orizzontale e Cp su quello verticale si ottiene un terzo grafico, la polare di Eiffel (o di Lilienthal). Ogni suo punto corrisponde a un'incidenza. Anche qui la retta che parte dall'origine e tocca la curva indica la massima efficienza. Da non confondere con la polare delle velocità."
+      }
+     ],
+     "involo": "Queste curve cambiano da vela a vela, con la forma, il profilo e l'allungamento: è per questo che vele diverse, frenate allo stesso modo, si comportano in modo diverso.",
+     "ricorda": "Frenando cresce Cp fino allo stallo; Cr è minimo alle alte velocità e cresce frenando.",
+     "parte": "3c"
+    },
+    {
+     "id": "allungamento",
+     "titolo": "L'allungamento",
+     "pagine": "45–46",
+     "widget": "allungamento",
+     "sezioni": [
+      {
+       "h": "Un numero per la forma",
+       "p": "L'allungamento descrive quanto una vela è lunga e stretta. Si calcola dividendo il quadrato dell'apertura alare per la superficie: A = l² / S. In altre parole è il rapporto tra l'apertura e la corda media. Una vela da scuola ha un allungamento intorno a 5; le vele da competizione superano 7."
+      },
+      {
+       "h": "Perché allungare",
+       "p": "Con un allungamento maggiore le estremità pesano meno sul totale: i vortici marginali disturbano una parte più piccola della vela e la resistenza indotta diminuisce. Meno resistenza vuol dire più efficienza, uno dei parametri più importanti nella scelta di una vela, insieme alla velocità e al tasso di caduta."
+      },
+      {
+       "h": "Il prezzo da pagare",
+       "p": "Non si può allungare all'infinito: una vela più allungata è anche più instabile, più soggetta a chiusure e più impegnativa da pilotare. Il costruttore sceglie il compromesso tra prestazioni e sicurezza, lavorando anche su profili, spessori e altre soluzioni."
+      }
+     ],
+     "involo": "Le vele scuola hanno allungamenti contenuti proprio per essere tolleranti agli errori. Passare a una vela molto allungata richiede esperienza e va fatto con il consiglio dell'istruttore.",
+     "ricorda": "Più allungamento: meno resistenza indotta e più efficienza, ma anche meno stabilità.",
+     "parte": "3c"
+    },
+    {
+     "id": "carico",
+     "titolo": "Il carico alare",
+     "pagine": "46",
+     "widget": "carico",
+     "sezioni": [
+      {
+       "h": "Peso per metro quadrato",
+       "p": "Il carico alare è il peso che grava su ogni metro quadrato di vela: si ottiene dividendo il peso totale in volo, pilota con tutta l'attrezzatura, per la superficie della vela. Per esempio 95 kg su 26 m² danno circa 3,7 kg/m². Ogni vela ha un intervallo di peso indicato dal costruttore su una targhetta cucita sulla vela: è da rispettare."
+      },
+      {
+       "h": "Il fattore di carico",
+       "p": "Il carico non è sempre lo stesso. In volo dritto la vela sostiene esattamente il peso del sistema: si dice che il fattore di carico è 1 g. In virata la vela deve sostenere anche la forza che ti spinge verso l'esterno della curva: il carico aumenta, a 2 g la vela sostiene il doppio del tuo peso. Dopo una picchiata il carico prima diminuisce e poi, nella successiva cabrata, aumenta."
+      },
+      {
+       "h": "Più carico, più veloce",
+       "p": "A parità di vela, un carico alare più alto significa velocità più alte, come abbiamo visto per i piloti di peso diverso. Un carico più alto rende di solito la vela anche più stabile e reattiva in turbolenza."
+      }
+     ],
+     "involo": "Nelle virate strette lo senti nel corpo: ti schiacci nell'imbrago e la vela accelera. Più la virata è inclinata, più il carico sale, e salgono anche la velocità e il tasso di caduta.",
+     "ricorda": "Carico alare = peso totale / superficie. In virata il carico aumenta.",
+     "parte": "3c"
+    },
+    {
+     "id": "svergolamento",
+     "titolo": "Lo svergolamento",
+     "pagine": "46–47",
+     "widget": "svergola",
+     "sezioni": [
+      {
+       "h": "Centro ed estremità diversi",
+       "p": "La vela non ha la stessa incidenza in tutta la sua apertura. A freni rilasciati i cassoni centrali hanno un'incidenza un po' più grande di quelli delle estremità: il centro è più cabrato, le estremità più picchiate. Questa differenza si chiama svergolamento."
+      },
+      {
+       "h": "Con i freni tirati si inverte",
+       "p": "I freni agiscono sul bordo d'uscita soprattutto verso l'esterno, e alle estremità la corda è più corta: lo stesso abbassamento del bordo d'uscita cambia molto di più l'angolo delle estremità che quello del centro. Frenando, quindi, lo svergolamento si inverte: le estremità hanno un'incidenza maggiore del centro."
+      },
+      {
+       "h": "Perché serve",
+       "p": "Ad alte incidenze questo fa stallare prima le estremità: la vela avvisa il pilota e il centro continua a portare, il che è una garanzia di maggiore stabilità. A freni rilasciati, invece, una raffica che riduce l'incidenza tende a chiudere prima le estremità, meno importanti, che il centro. Uno svergolamento ben calcolato rende la vela più maneggevole alle alte velocità e più sicura."
+      }
+     ],
+     "involo": "Le piccole chiusure delle estremità in aria turbolenta sono frequenti e di solito si riaprono da sole: è anche un effetto voluto della progettazione.",
+     "ricorda": "Freni rilasciati: centro più cabrato delle estremità. Freni tirati: il contrario, e le estremità stallano per prime.",
+     "parte": "3c"
+    },
+    {
+     "id": "stabilita",
+     "titolo": "La stabilità e i tre assi",
+     "pagine": "47",
+     "widget": "assi",
+     "sezioni": [
+      {
+       "h": "Che cosa vuol dire stabile",
+       "p": "Un sistema è stabile se, dopo essere stato disturbato, tende a tornare da solo nella posizione di equilibrio. L'esempio classico è una pallina dentro una scodella: se la sposti sul bordo e la lasci, dopo qualche oscillazione torna sul fondo."
+      },
+      {
+       "h": "Stabilità della vela",
+       "p": "Una vela è stabile se, dopo un comando del pilota o una raffica, reagisce in modo da tornare nelle condizioni normali di volo. I profili che tendono a tornare all'equilibrio anche senza intervento del pilota si chiamano autostabili."
+      },
+      {
+       "h": "I tre assi",
+       "p": "Per descrivere i movimenti della vela si usano tre assi che passano per il suo centro:\n• asse verticale, attorno al quale avviene l'imbardata: la vela gira a destra o a sinistra;\n• asse longitudinale, da davanti a dietro, attorno al quale avviene il rollio: la vela si inclina su un fianco;\n• asse trasversale, da un'estremità all'altra, attorno al quale avviene il beccheggio: la vela va avanti e indietro, picchia e cabra."
+      }
+     ],
+     "involo": "I nomi dei tre movimenti, imbardata, rollio e beccheggio, ricorrono in tutta la tecnica di pilotaggio: è il linguaggio con cui l'istruttore ti descrive che cosa sta facendo la vela.",
+     "ricorda": "Imbardata: asse verticale. Rollio: asse longitudinale. Beccheggio: asse trasversale.",
+     "parte": "3c"
+    },
+    {
+     "id": "pendolare",
+     "titolo": "La stabilità pendolare",
+     "pagine": "47–48",
+     "widget": "pendolo",
+     "sezioni": [
+      {
+       "h": "Un pendolo appeso a un'ala",
+       "p": "Il parapendio ha una grande stabilità pendolare: il pilota, che porta quasi tutta la massa, è appeso parecchi metri sotto la vela. Le forze aerodinamiche agiscono in alto, nel centro di spinta; il peso agisce in basso, nel baricentro. Come un pendolo, se viene spostato tende a tornare sotto il punto di sospensione."
+      },
+      {
+       "h": "Rollio e beccheggio",
+       "p": "Se per una raffica o un comando la vela si inclina di lato, una volta cessata la causa la risultante aerodinamica e il peso non stanno più sulla stessa retta: la loro somma dà una forza che riporta il pilota sotto la vela. Lo stesso avviene se la vela si trova più avanti o più indietro del pilota: è ancora stabilità pendolare."
+      },
+      {
+       "h": "Il prezzo: le oscillazioni",
+       "p": "Il baricentro così basso dà stabilità, ma durante le manovre può causare oscillazioni ampie attorno agli assi. Frenando, il centro di spinta si sposta indietro: nasce una tendenza a picchiare che, insieme alla stabilità pendolare, riporta l'equilibrio. È il comportamento tipico dei profili autostabili."
+      }
+     ],
+     "involo": "Le oscillazioni si smorzano meglio con comandi dolci e tempestivi: si frena quando la vela va avanti e si rilascia quando torna indietro. Contrastarle in ritardo le amplifica.",
+     "ricorda": "Il pilota appeso in basso fa da pendolo: la vela tende sempre a tornarti sopra.",
+     "parte": "3c"
+    },
+    {
+     "id": "imbardata",
+     "titolo": "La stabilità di imbardata",
+     "pagine": "49",
+     "widget": "imbardata",
+     "sezioni": [
+      {
+       "h": "Il vento arriva di lato",
+       "p": "Se la vela scivola d'ala in una virata, o una raffica improvvisa cambia per un momento la direzione del vento relativo facendolo arrivare da un lato, le due metà della vela non lo incontrano allo stesso modo."
+      },
+      {
+       "h": "La campanatura fa il resto",
+       "p": "Per via della forma ad arco, la metà da cui arriva l'aria la incontra con un'incidenza più piccola e crea meno portanza; la metà opposta la incontra con un'incidenza più grande e crea più portanza. Questa differenza fa ruotare la vela attorno all'asse verticale finché non torna con il bordo d'attacco rivolto verso il nuovo vento relativo, e l'equilibrio si ristabilisce."
+      }
+     ],
+     "involo": "È lo stesso principio della banderuola o della manica a vento: la vela tende spontaneamente a rimettersi «di faccia» all'aria che la investe.",
+     "ricorda": "Con vento relativo laterale la vela ruota da sola finché non lo riceve di nuovo di fronte.",
+     "parte": "3c"
+    },
+    {
+     "id": "tesa",
+     "titolo": "Perché la vela resta tesa",
+     "pagine": "49",
+     "widget": "tesa",
+     "sezioni": [
+      {
+       "h": "Tre motivi",
+       "p": "Una vela senza strutture rigide resta aperta per tre ragioni:\n• la pressione dentro i cassoni, garantita dall'aria che entra dal bordo d'attacco;\n• la depressione sull'estradosso, che insieme al carico sui cordini tende il tessuto verso l'alto;\n• la campanatura, cioè la forma ad arco."
+      },
+      {
+       "h": "Pressione e depressione",
+       "p": "Dentro la vela la pressione è un po' più alta di quella esterna, abbastanza da tenerla gonfia come un palloncino. La depressione sull'estradosso, poi, dipende dall'incidenza: a piccoli angoli d'incidenza si riduce e cala anche la tendenza della vela a restare aperta. Per questo, in turbolenza, le chiusure sono più probabili quando la vela vola con incidenze basse."
+      },
+      {
+       "h": "La campanatura",
+       "p": "La portanza si disegna di solito con una sola freccia verticale, ma in realtà è la somma della portanza di ogni cassone, perpendicolare al tessuto in quel punto. Al centro è verticale, alle estremità è inclinata verso l'esterno. Ogni freccia inclinata ha una parte verticale, che contribuisce a sostenere il pilota, e una parte orizzontale verso l'esterno, che tira le due metà della vela in direzioni opposte e la tiene tesa, impedendole di chiudersi «a fisarmonica»."
+      }
+     ],
+     "involo": "In aria turbolenta si vola con un po' di freno: l'incidenza aumenta, la pressione interna e la depressione sull'estradosso crescono e la vela resta più tesa e più difficile da chiudere.",
+     "ricorda": "Pressione interna, depressione sopra e campanatura tengono la vela aperta. Incidenza troppo bassa = chiusure più facili.",
+     "parte": "3c"
+    }
+   ],
+   "domande": [
+    {
+     "d": "Che cosa si intende per vento relativo?",
+     "r": [
+      "Il vento misurato dalla manica a vento",
+      "L'aria che il corpo incontra muovendosi",
+      "Il vento in quota",
+      "La differenza tra vento e corsa"
+     ],
+     "ok": 1,
+     "spiega": "Conta il movimento relativo tra corpo e aria: è il vento relativo a creare le forze."
+    },
+    {
+     "d": "In decollo la velocità dell'aria sulla vela è data da:",
+     "r": [
+      "Solo la corsa del pilota",
+      "Solo il vento",
+      "La corsa del pilota più il vento frontale",
+      "La differenza tra corsa e vento"
+     ],
+     "ok": 2,
+     "spiega": "Con vento frontale le due velocità si sommano: per questo basta una corsa più breve."
+    },
+    {
+     "d": "Rispetto all'aria che lo circonda, un parapendio senza motore:",
+     "r": [
+      "Può salire se il pilota frena",
+      "Scende sempre",
+      "Vola in orizzontale con i freni a metà",
+      "Sale con i freni rilasciati"
+     ],
+     "ok": 1,
+     "spiega": "Si spende quota per avere velocità: rispetto all'aria si scende sempre. Si sale solo se l'aria sale."
+    },
+    {
+     "d": "Una vela con efficienza 8 da 300 m di quota, in aria calma, plana circa per:",
+     "r": [
+      "800 m",
+      "2,4 km",
+      "300 m",
+      "8 km"
+     ],
+     "ok": 1,
+     "spiega": "8 metri in orizzontale per ogni metro di quota: 300 × 8 = 2400 m."
+    },
+    {
+     "d": "In volo dritto e uniforme la risultante aerodinamica è:",
+     "r": [
+      "Più grande del peso",
+      "Più piccola del peso",
+      "Uguale e contraria al peso",
+      "Orizzontale"
+     ],
+     "ok": 2,
+     "spiega": "Se non fosse uguale e contraria al peso la vela accelererebbe o rallenterebbe."
+    },
+    {
+     "d": "La portanza è:",
+     "r": [
+      "La componente della risultante aerodinamica parallela al vento relativo",
+      "La componente perpendicolare al vento relativo",
+      "Il peso del pilota",
+      "La forza dell'acceleratore"
+     ],
+     "ok": 1,
+     "spiega": "Perpendicolare al vento relativo sostiene; parallela al vento relativo è la resistenza."
+    },
+    {
+     "d": "Che cos'è la corda alare?",
+     "r": [
+      "La linea tra bordo d'attacco e bordo d'uscita",
+      "Il cordino del freno",
+      "La distanza tra estradosso e intradosso",
+      "La linea a metà tra estradosso e intradosso"
+     ],
+     "ok": 0,
+     "spiega": "La corda è il segmento dritto tra i due bordi del profilo."
+    },
+    {
+     "d": "Secondo il teorema di Bernoulli, dove l'aria scorre più veloce:",
+     "r": [
+      "La pressione statica aumenta",
+      "La pressione statica diminuisce",
+      "La pressione non cambia",
+      "La densità aumenta"
+     ],
+     "ok": 1,
+     "spiega": "La somma di pressione statica e dinamica è costante: più velocità, meno pressione statica."
+    },
+    {
+     "d": "Da dove viene la parte maggiore della portanza di un profilo?",
+     "r": [
+      "Dalla pressione sull'intradosso",
+      "Dalla depressione sull'estradosso",
+      "Dal bordo d'uscita",
+      "Dai cordini"
+     ],
+     "ok": 1,
+     "spiega": "Circa due terzi dalla depressione sopra, un terzo dalla pressione sotto."
+    },
+    {
+     "d": "Se la velocità all'aria raddoppia, la portanza (a parità di altro):",
+     "r": [
+      "Raddoppia",
+      "Diventa quattro volte più grande",
+      "Resta uguale",
+      "Si dimezza"
+     ],
+     "ok": 1,
+     "spiega": "Nella formula la velocità è al quadrato."
+    },
+    {
+     "d": "Perché la pallina da golf ha le fossette?",
+     "r": [
+      "Per essere più leggera",
+      "Per rendere lo strato limite turbolento e ridurre la scia",
+      "Per aumentare l'attrito e rallentare",
+      "Per motivi estetici"
+     ],
+     "ok": 1,
+     "spiega": "Lo strato limite turbolento resta attaccato più a lungo: la scia è più piccola e la pallina va più lontano."
+    },
+    {
+     "d": "La resistenza indotta è maggiore:",
+     "r": [
+      "Alle alte velocità",
+      "Alle basse velocità e alte incidenze",
+      "Solo vicino al suolo",
+      "Con vele molto allungate"
+     ],
+     "ok": 1,
+     "spiega": "I vortici marginali sono più intensi quando la vela vola lenta, con grande differenza di pressione."
+    },
+    {
+     "d": "Con incidenza 11° e assetto 2°, l'angolo di planata è:",
+     "r": [
+      "13°",
+      "9°",
+      "5,5°",
+      "22°"
+     ],
+     "ok": 1,
+     "spiega": "Planata = incidenza − assetto = 11 − 2 = 9°."
+    },
+    {
+     "d": "Lo stallo dipende soprattutto:",
+     "r": [
+      "Dalla velocità al suolo",
+      "Dall'angolo d'incidenza",
+      "Dalla quota",
+      "Dal vento"
+     ],
+     "ok": 1,
+     "spiega": "Oltre l'incidenza critica i filetti si staccano. La velocità a cui succede cambia con il peso."
+    },
+    {
+     "d": "Sulla polare delle velocità, il punto più alto della curva è:",
+     "r": [
+      "La massima efficienza",
+      "La minima caduta",
+      "La massima velocità",
+      "Lo stallo"
+     ],
+     "ok": 1,
+     "spiega": "È il punto in cui scendi più lentamente."
+    },
+    {
+     "d": "Con forte vento contrario, per arrivare più lontano conviene:",
+     "r": [
+      "Frenare",
+      "Accelerare rispetto alla massima efficienza in aria calma",
+      "Volare alla minima caduta",
+      "Fare le orecchie"
+     ],
+     "ok": 1,
+     "spiega": "La massima efficienza rispetto al suolo si sposta verso le alte velocità."
+    },
+    {
+     "d": "In una termica debole, per salire meglio conviene volare:",
+     "r": [
+      "Veloci",
+      "Lenti, vicini alla minima caduta",
+      "Con l'acceleratore",
+      "In stallo"
+     ],
+     "ok": 1,
+     "spiega": "In ascendenza la massima efficienza rispetto al suolo si sposta verso le basse velocità."
+    },
+    {
+     "d": "Un pilota più pesante sulla stessa vela:",
+     "r": [
+      "Ha un'efficienza peggiore",
+      "Segue le stesse traiettorie, ma più veloce",
+      "Vola più lento",
+      "Non può stallare"
+     ],
+     "ok": 1,
+     "spiega": "L'efficienza non dipende dal peso; aumentano le velocità."
+    },
+    {
+     "d": "L'allungamento maggiore:",
+     "r": [
+      "Aumenta la resistenza indotta",
+      "Riduce la resistenza indotta ma rende la vela meno stabile",
+      "Non cambia nulla",
+      "Rende la vela più lenta"
+     ],
+     "ok": 1,
+     "spiega": "Più efficienza, ma anche meno tolleranza agli errori."
+    },
+    {
+     "d": "95 kg su una vela di 25 m² danno un carico alare di circa:",
+     "r": [
+      "2,6 kg/m²",
+      "3,8 kg/m²",
+      "9,5 kg/m²",
+      "25 kg/m²"
+     ],
+     "ok": 1,
+     "spiega": "95 / 25 = 3,8 kg/m²."
+    },
+    {
+     "d": "Con i freni molto tirati, dove stalla per prima la vela?",
+     "r": [
+      "Al centro",
+      "Alle estremità",
+      "Al bordo d'attacco centrale",
+      "Tutta insieme"
+     ],
+     "ok": 1,
+     "spiega": "Lo svergolamento si inverte e le estremità hanno incidenza maggiore."
+    },
+    {
+     "d": "Il rollio è una rotazione attorno:",
+     "r": [
+      "All'asse verticale",
+      "All'asse longitudinale",
+      "All'asse trasversale",
+      "Al pilota"
+     ],
+     "ok": 1,
+     "spiega": "Rollio: asse longitudinale. Imbardata: verticale. Beccheggio: trasversale."
+    },
+    {
+     "d": "Perché il parapendio ha una grande stabilità pendolare?",
+     "r": [
+      "Perché la vela è leggera",
+      "Perché il pilota, con quasi tutta la massa, è appeso molto sotto la vela",
+      "Per la forma del profilo",
+      "Per l'acceleratore"
+     ],
+     "ok": 1,
+     "spiega": "Baricentro basso e centro di spinta alto: come un pendolo."
+    },
+    {
+     "d": "Perché in turbolenza si vola con un po' di freno?",
+     "r": [
+      "Per andare più veloci",
+      "Per aumentare l'incidenza e tenere la vela più tesa",
+      "Per stallare",
+      "Per ridurre il carico alare"
+     ],
+     "ok": 1,
+     "spiega": "A incidenze basse la depressione sull'estradosso cala e le chiusure sono più facili."
+    }
+   ]
   }
  ]
 }

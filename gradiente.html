@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a2330">
+<title>Il gradiente in atterraggio · Libretto di volo</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a2330;--panel:#11324a;--line:#25506f;--text:#eaf2f8;--muted:#a6c0d4;--school:#b43128;--sky:#79b9e0;--wind:#ffffff;--warn:#ff6b5a;--ok:#7fd1a6;--amber:#f2c14e;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px;display:flex;flex-direction:column;gap:16px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:6px 12px 6px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.draft{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--school);border-radius:999px;padding:4px 10px;white-space:nowrap}
+header{display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);font-size:14px}
+h1{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;margin:0;text-wrap:balance}
+.lead{color:var(--muted);margin:4px 0 0;font-size:16px;line-height:1.4;max-width:60ch}
+.stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#2b5c99;touch-action:manipulation}
+canvas{display:block;width:100%;height:min(60vh,520px)}
+.readout{display:flex;align-items:center;gap:14px;padding:8px 14px;background:var(--panel);border-top:1px solid var(--line);flex-wrap:wrap}
+.readout div{display:flex;flex-direction:column;line-height:1.1}
+.readout span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.readout strong{font-family:var(--display);font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{margin-left:auto;font-family:var(--display);font-weight:700;font-size:15px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:rgba(127,209,166,.18);color:var(--ok)}.chip.mid{background:rgba(242,193,78,.18);color:var(--amber)}.chip.warn{background:rgba(255,107,90,.2);color:var(--warn)}
+.narr{background:var(--panel);border-top:1px solid var(--line);padding:12px 14px;min-height:72px;font-size:15px;line-height:1.35;display:flex;gap:10px;align-items:flex-start}
+.narr b{font-family:var(--display);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);white-space:nowrap;padding-top:2px}
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:14px}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl>label,.ctl>.lab{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px}
+.ctl output{font-family:var(--display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.ctl small{color:var(--muted);font-size:13px;line-height:1.3}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#7fb0d8,#eaf2f8)}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#7fb0d8,#eaf2f8)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ink);margin-top:-9px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:var(--body);font-weight:600;font-size:15px;color:var(--text);background:#1b3e5a;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--text);color:var(--ink)}
+button.primary{background:var(--school);color:#fff;border-color:var(--school);font-size:16px;padding:11px 18px}
+.floatbtn{position:absolute;right:10px;top:10px;font-size:14px;padding:8px 13px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+h2{font-family:var(--display);font-weight:700;font-size:24px;margin:0}
+ol.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;line-height:1.4;font-size:16px}
+ol.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:18px;width:30px;height:30px;border-radius:50%;background:var(--school);color:#fff;display:grid;place-items:center}
+ol.steps li strong{display:block;font-family:var(--display);font-size:19px;font-weight:700}
+.note{background:rgba(180,49,40,.16);border:1px solid rgba(180,49,40,.5);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;margin:0}
+footer{color:var(--muted);font-size:13px;line-height:1.4}
+@media (max-width:600px){main{gap:10px}h1{font-size:28px}.eyebrow{font-size:12px}.lead,.ctl small{display:none}canvas{height:40vh}
+  .narr{min-height:0;font-size:14px;padding:8px 12px}.controls{padding:10px 14px;gap:8px}.ctl{gap:2px}.ctl>label,.ctl>.lab{font-size:14px}.ctl output{font-size:19px}.readout strong{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="./#teoria-meteo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Studio</a>
+    <span class="draft">Bozza da rivedere</span>
+  </div>
+  <header>
+    <div class="eyebrow">Teoria · Meteorologia</div>
+    <h1>Il gradiente in atterraggio</h1>
+    <p class="lead">Vicino al suolo il vento rallenta. Scegli il vento e il terreno, poi fai il finale: guarda cosa succede alla velocità della vela negli ultimi metri.</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="cv" aria-label="Profilo del vento vicino al suolo e una vela in finale"></canvas>
+    <button class="primary floatbtn" id="go">Fai il finale</button>
+    <div class="readout">
+      <div><span>Vento a 10 m</span><strong id="o10">–</strong></div>
+      <div><span>Vento a 2 m</span><strong id="o2">–</strong></div>
+      <div><span>Velocità aria</span><strong id="oVa">–</strong></div>
+      <span class="chip ok" id="oChip">–</span>
+    </div>
+    <div class="narr" aria-live="polite"><b id="nk">Ora</b><span id="nt"></span></div>
+  </div>
+
+  <section class="controls" aria-label="Condizioni">
+    <div class="ctl">
+      <label for="u">Vento a 100 m <output id="vu"></output></label>
+      <input id="u" type="range" min="0" max="35" step="1" value="20">
+      <small>Il vento che c'è sopra l'atterraggio. Più è forte, più cala vicino al suolo.</small>
+    </div>
+    <div class="ctl">
+      <span class="lab">Terreno sopravento</span>
+      <div class="row" role="group" aria-label="Terreno" id="surf">
+        <button data-s="prato" aria-pressed="true">Prato aperto</button>
+        <button data-s="campi">Campi e siepi</button>
+        <button data-s="bosco">Bosco e case</button>
+      </div>
+      <small>Più il terreno è "ruvido", più frena l'aria e più forte è il gradiente.</small>
+    </div>
+    <div class="ctl">
+      <span class="lab">Nel finale tengo i freni</span>
+      <div class="row" role="group" aria-label="Freni" id="brk">
+        <button data-b="poco" aria-pressed="true">Poco tirati</button>
+        <button data-b="tanto">Molto tirati</button>
+      </div>
+      <small>Con i freni molto tirati la vela vola più lenta, più vicina allo stallo.</small>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2>Come funziona</h2>
+    <ol class="steps">
+      <li><div><strong>L'attrito frena l'aria</strong>Erba, siepi, alberi e case rallentano il vento negli strati più bassi. Più su l'aria scorre libera.</div></li>
+      <li><div><strong>Scendendo trovi meno vento</strong>In finale controvento passi da aria più veloce ad aria più lenta, proprio negli ultimi metri.</div></li>
+      <li><div><strong>La vela perde velocità per un momento</strong>Ha l'inerzia della velocità di prima: per qualche secondo vola più lenta rispetto all'aria, affonda e risponde meno ai comandi.</div></li>
+      <li><div><strong>Margine di velocità</strong>Se arrivi già lento, con i freni molto tirati, quel calo ti porta vicino allo stallo. Con i freni poco tirati il margine c'è.</div></li>
+    </ol>
+    <p class="note"><strong>Bozza.</strong> Questa pagina deve ancora essere controllata dagli istruttori della scuola. I numeri sono indicativi e servono solo a capire il fenomeno: in atterraggio vale quello che dice l'istruttore.</p>
+  </section>
+
+  <footer>Modello semplificato a scopo didattico. Testi e grafica: don Dario Acquaroli.</footer>
+</main>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const Z0 = { prato: 0.03, campi: 0.25, bosco: 1.0 };
+const TRIM = { poco: 34, tanto: 24 }, STALL = 21, SINK = { poco: 1.2, tanto: 1.4 }, LANDZ = 1.5;  // a 1,5 m si dà la richiamata
+const S = { u: 20, s: 'prato', b: 'poco' };
+let W = 0, H = 0, DPR = 1, GY = 0, TOP = 26, PX = 0;
+
+const wind = z => { const z0 = Z0[S.s]; const zz = Math.max(z, z0 * 1.6); return Math.max(0, S.u * Math.log(zz / z0) / Math.log(100 / z0)); };
+const zy = z => GY - (GY - TOP) * Math.sqrt(Math.max(0, z) / 100);
+
+function resize() {
+  const r = cv.getBoundingClientRect(); DPR = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); GY = H * 0.86; PX = Math.max(46, W * 0.1);
+}
+
+/* finale */
+let fin = null;
+function start() { fin = { z: 100, x: 1, lag: 0, prevU: wind(100), minVa: TRIM[S.b], done: 0 }; }
+
+let streaks = [];
+for (let i = 0; i < 46; i++) streaks.push({ z: Math.pow(Math.random(), 1.6) * 100, x: Math.random() });
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  /* cielo */
+  const g = ctx.createLinearGradient(0, 0, 0, GY);
+  g.addColorStop(0, '#2a5c98'); g.addColorStop(1, '#a9cfee');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  /* montagne lontane */
+  ctx.fillStyle = 'rgba(120,146,178,.6)'; ctx.beginPath(); ctx.moveTo(0, GY);
+  [[0, .62], [.18, .48], [.34, .58], [.52, .42], [.7, .55], [.86, .46], [1, .57]].forEach(([a, b]) => ctx.lineTo(W * a, H * b)); ctx.lineTo(W, GY); ctx.fill();
+  /* suolo */
+  ctx.fillStyle = '#4c7a45'; ctx.fillRect(0, GY, W, H - GY);
+  drawSurface();
+  /* righe di quota */
+  ctx.font = '600 11px Barlow, system-ui'; ctx.textAlign = 'right';
+  for (const z of [2, 5, 10, 20, 50, 100]) {
+    const y = zy(z);
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1; ctx.setLineDash([3, 5]);
+    ctx.beginPath(); ctx.moveTo(PX, y); ctx.lineTo(W, y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText(z + ' m', PX - 6, y + 4);
+  }
+  /* vento: scie che corrono da sinistra a destra */
+  for (const s of streaks) {
+    const v = wind(s.z); s.x += (reduce ? 0 : dt * (0.04 + v / 160));
+    if (s.x > 1.05) { s.x = -0.05; s.z = Math.pow(Math.random(), 1.6) * 100; }
+    const len = 6 + v * 2.2, x = PX + s.x * (W - PX), y = zy(s.z);
+    ctx.strokeStyle = `rgba(255,255,255,${0.15 + Math.min(.45, v / 50)})`; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(x - len, y); ctx.lineTo(x, y); ctx.stroke();
+  }
+  /* profilo: frecce */
+  const maxLen = Math.min(W * 0.42, 220);
+  ctx.strokeStyle = '#fff'; ctx.fillStyle = '#fff'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  const pts = [];
+  for (const z of [1, 2, 5, 10, 20, 50, 100]) {
+    const v = wind(z), y = zy(z), l = maxLen * v / 35;
+    pts.push([PX + 4 + l, y]);
+    if (l > 6) { ctx.beginPath(); ctx.moveTo(PX + 4, y); ctx.lineTo(PX + 4 + l, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(PX + 4 + l + 2, y); ctx.lineTo(PX + l - 6, y - 6); ctx.lineTo(PX + l - 6, y + 6); ctx.fill(); }
+    ctx.font = '700 12px Barlow, system-ui'; ctx.textAlign = 'left';
+    ctx.fillText(Math.round(v) + ' km/h', PX + 10 + Math.max(l, 0), y - 6);
+  }
+  ctx.strokeStyle = 'rgba(242,193,78,.9)'; ctx.lineWidth = 2; ctx.beginPath();
+  for (let z = 0.5; z <= 100; z *= 1.15) { const x = PX + 4 + maxLen * wind(z) / 35, y = zy(z); z === 0.5 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
+  /* asse */
+  ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(PX, GY); ctx.lineTo(PX, TOP); ctx.stroke();
+  /* manica a vento */
+  drawSock(W * 0.62, GY);
+  /* vela */
+  if (fin) stepFinal(dt); else drawGlider(W * 0.9, zy(100), 0, TRIM[S.b]);
+  requestAnimationFrame(frame);
+}
+
+function drawSurface() {
+  if (S.s === 'campi') { ctx.strokeStyle = '#2f5c36'; ctx.lineWidth = 5; for (let x = 10; x < W * 0.55; x += 48) { ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x, GY - 7); ctx.stroke(); } }
+  if (S.s === 'bosco') {
+    for (let x = 4; x < W * 0.5; x += 16) { ctx.fillStyle = (x / 16) % 2 ? '#27502f' : '#2f5c36'; ctx.beginPath(); ctx.ellipse(x + 8, GY - 9, 9, 13, 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#c9b8a0'; ctx.fillRect(W * 0.18, GY - 16, 22, 16); ctx.fillStyle = '#8a4b3a'; ctx.beginPath(); ctx.moveTo(W * 0.18 - 3, GY - 16); ctx.lineTo(W * 0.18 + 11, GY - 26); ctx.lineTo(W * 0.18 + 25, GY - 16); ctx.fill();
+  }
+  ctx.fillStyle = '#5f8f55'; ctx.fillRect(W * 0.55, GY, W * 0.45, H - GY);
+  ctx.font = '600 12px Barlow, system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.9)';
+  ctx.fillText({ prato: 'prato', campi: 'campi e siepi', bosco: 'bosco e case' }[S.s], W * 0.27, H - 8);
+  ctx.fillText('atterraggio', W * 0.77, H - 8);
+}
+function drawSock(x, gy) {
+  const v = wind(5), a = Math.min(1, v / 25);
+  ctx.strokeStyle = '#ddd'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy - 34); ctx.stroke();
+  const len = 26, ang = (1 - a) * 1.25;
+  ctx.save(); ctx.translate(x, gy - 32); ctx.rotate(ang);
+  ['#f26b3a', '#fff', '#f26b3a', '#fff'].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * len / 4, -5 + i * .8, len / 4, 10 - i * 1.6); });
+  ctx.restore();
+}
+function drawGlider(x, y, tilt, va) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+  ctx.strokeStyle = 'rgba(20,20,30,.85)'; ctx.lineWidth = .9;
+  ctx.beginPath(); ctx.moveTo(-14, -2); ctx.lineTo(0, 14); ctx.lineTo(14, -2); ctx.stroke();
+  ctx.fillStyle = va < STALL + 1 ? '#ff6b5a' : '#b43128';
+  ctx.beginPath(); ctx.moveTo(-17, -1); ctx.quadraticCurveTo(0, -14, 17, -1); ctx.quadraticCurveTo(0, -8, -17, -1); ctx.fill();
+  ctx.fillStyle = '#1b2232'; ctx.beginPath(); ctx.arc(0, 15, 3, 0, 7); ctx.fill();
+  ctx.restore();
+}
+function stepFinal(dt) {
+  const f = fin, trim = TRIM[S.b];
+  if (f.z > LANDZ) {
+    const sp = (reduce ? 3 : 1) * (f.z > 15 ? 9 : 2.5);   // in alto si scorre veloce, negli ultimi metri al rallentatore
+    f.z = Math.max(LANDZ, f.z - dt * SINK[S.b] * sp);
+    const u = wind(f.z); f.lag += (f.prevU - u); f.prevU = u;
+    f.lag *= Math.exp(-dt * sp / 2.5);               // la vela recupera la velocità in ~2,5 s
+  } else f.done += dt;
+  const va = Math.max(0, trim - f.lag);
+  f.minVa = Math.min(f.minVa, va);
+  const gs = Math.max(0, va - wind(f.z));
+  const prog = 1 - Math.sqrt(f.z / 100);
+  const x = W * 0.9 - prog * W * 0.18;
+  drawGlider(x, f.z <= LANDZ ? GY - 15 : zy(f.z), 0, va);
+  $('oVa').textContent = Math.round(va) + ' km/h';
+  if (f.z > 12) setN(Math.round(f.z) + ' m', 'Scendi controvento a ' + Math.round(va) + ' km/h rispetto all\'aria. Velocità sul suolo: ' + Math.round(gs) + ' km/h.');
+  else if (f.z > LANDZ) {
+    if (va < STALL + 1) setN('Attenzione', 'Il vento cala di colpo e la vela, già lenta, perde altra velocità: è vicina allo stallo, affonda e risponde poco.');
+    else setN(Math.round(f.z) + ' m', 'Negli ultimi metri il vento cala: la vela perde ' + Math.round(f.lag) + ' km/h per un momento. Con i freni poco tirati il margine c\'è.');
+  } else {
+    const loss = Math.round(trim - f.minVa);
+    if (f.minVa < STALL + 1) setN('Al suolo', 'Hai perso fino a ' + loss + ' km/h negli ultimi metri, arrivando già lento: ecco perché il finale si fa con i freni poco tirati e la frenata si dà solo per la richiamata.');
+    else setN('Al suolo', 'Negli ultimi metri la vela ha perso fino a ' + loss + ' km/h, ma avevi margine. Velocità sul suolo all\'atterraggio: ' + Math.round(Math.max(0, trim - wind(LANDZ))) + ' km/h.');
+    if (f.done > 6) { fin = null; ui(); }
+  }
+}
+const setN = (k, t) => { $('nk').textContent = k; $('nt').textContent = t; };
+
+function ui() {
+  $('vu').textContent = S.u + ' km/h';
+  const u10 = wind(10), u2 = wind(2), drop = u10 - u2;
+  $('o10').textContent = Math.round(u10) + ' km/h'; $('o2').textContent = Math.round(u2) + ' km/h';
+  $('oVa').textContent = TRIM[S.b] + ' km/h';
+  const c = $('oChip');
+  const risk = drop >= 6 || (S.b === 'tanto' && drop >= 3);
+  c.className = 'chip ' + (drop < 3 ? 'ok' : risk ? 'warn' : 'mid');
+  c.textContent = drop < 3 ? 'Gradiente debole' : drop < 6 ? 'Gradiente sensibile' : 'Gradiente forte';
+  if (!fin) setN('Ora', 'Tra 10 e 2 metri il vento passa da ' + Math.round(u10) + ' a ' + Math.round(u2) + ' km/h. ' + (S.s === 'bosco' ? 'Dietro bosco e case c\'è anche turbolenza: si atterra lontano, sopravento agli ostacoli.' : 'Premi «Fai il finale» per vedere che effetto ha sulla vela.'));
+}
+$('u').addEventListener('input', e => { S.u = +e.target.value; fin = null; ui(); });
+$('surf').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; S.s = b.dataset.s; $('surf').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fin = null; ui(); });
+$('brk').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; S.b = b.dataset.b; $('brk').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fin = null; ui(); });
+$('go').addEventListener('click', start);
+addEventListener('resize', resize);
+resize(); ui(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,13 +1,15 @@
 // Fa funzionare il libretto anche senza rete (per esempio in decollo).
 // Quando pubblichi una nuova versione dei file, aumenta il numero qui sotto.
-const VERSIONE = 'libretto-v3';
+const VERSIONE = 'libretto-v4';
 const FILE_APP = [
   './', 'index.html', 'config.js', 'manifest.webmanifest', 'privacy.html',
-  'logo.webp', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'
+  'logo.webp', 'logo-app.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+  // la teoria, così si studia anche senza rete
+  'teoria.json', 'teoria.js', 'gradiente.html', 'dinamica.html', 'cumulo.html'
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(FILE_APP)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSIONE).then(c => Promise.all(FILE_APP.map(f => c.add(f).catch(() => null)))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -28,7 +30,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       fetch(req, { cache: 'no-cache' })
         .then(r => { const copia = r.clone(); caches.open(VERSIONE).then(c => c.put(req, copia)); return r; })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html')))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())))
     );
     return;
   }
