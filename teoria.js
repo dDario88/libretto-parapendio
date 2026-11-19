@@ -1390,21 +1390,44 @@ W.nube=el=>{const id='w'+(++uid);
 };
 
 W.nubi=el=>{const id='w'+(++uid);
-  const N={Ci:['Cirri','alte','7000–12000 m','Filamentose e bianche, lunghe strisce spesso arricciate dal vento. Ghiaccio: possono annunciare una perturbazione.',10],Cc:['Cirrocumuli','alte','7000–12000 m','Piccoli fiocchi bianchi senza ombre, in lunghe file.',9.5],Cs:['Cirrostrati','alte','6000–10000 m','Velo sottile che sfuma i contorni del sole e della luna, spesso con un alone.',8],Ac:['Altocumuli','medie','2500–7000 m','Masse tondeggianti in gruppi o file: il «cielo a pecorelle».',5],As:['Altostrati','medie','2000–6000 m','Strato grigio-azzurro che vela il sole; si sostituisce al cirrostrato all’arrivo di una perturbazione.',4],Sc:['Stratocumuli','basse','0–2500 m','Grossi ammassi tondeggianti e grigi, raramente portano pioggia.',1.6],St:['Strati','basse','0–2500 m','Coltre grigia uniforme, come nebbia sollevata; può dare pioviggine.',.8],Cu:['Cumuli','sviluppo verticale','500–3000 m','Bianchi, contorni netti, base piatta: si formano nelle giornate di bel tempo sopra le termiche.',1.5],Cb:['Cumulonembi','sviluppo verticale','500–12000 m','Torre enorme con la cima a incudine: il temporale. Da evitare sempre.',6],Ns:['Nembostrati','sviluppo verticale','500–6000 m','Strato grigio scuro, spesso: pioggia o neve continue.',2.5]};
-  const w=frame(el,'',chips(id+'c',Object.keys(N).map(k=>[k,k+' '+N[k][0]]),'Cu'),true);let on='Cu';
-  const Y=km=>200-km*15;
-  const shape=(k,o)=>{const n=N[k],y=Y(n[4]),c=o?'#fff':'rgba(255,255,255,.45)',sw=o?2:0;const x={Ci:60,Cc:150,Cs:250,Ac:90,As:240,Sc:70,St:200,Cu:150,Cb:290,Ns:40}[k];
-    if(k==='Ci')return `<path d="M${x-30} ${y}q20 -10 40 -2t40 -6" stroke="${c}" stroke-width="3" fill="none"/>`;
-    if(k==='Cc'||k==='Ac')return [0,1,2,3,4].map(i=>`<circle cx="${x-24+i*12}" cy="${y+(i%2)*4}" r="${k==='Cc'?3:5}" fill="${c}"/>`).join('');
-    if(k==='Cs'||k==='As'||k==='St'||k==='Ns')return `<rect x="${x-40}" y="${y-5}" width="80" height="${k==='Ns'?30:10}" rx="5" fill="${k==='Ns'?(o?'#7f8c99':'rgba(127,140,153,.45)'):c}"/>`;
-    if(k==='Sc')return cloud(x,y,1.1,o?'#d7dde3':'rgba(215,221,227,.5)');
-    if(k==='Cu')return cloud(x,y,1.2,c);
-    if(k==='Cb')return `<path d="M${x-25} ${Y(.8)}V${Y(8)}H${x-45}L${x+50} ${Y(10)}L${x+30} ${Y(8)}H${x+25}V${Y(.8)}Z" fill="${o?'#eef2f6':'rgba(238,242,246,.45)'}"/>`;return ''};
-  const draw=()=>{let g=`<rect width="360" height="220" fill="#7fb0dc"/><rect y="200" width="360" height="20" fill="${GRASS}"/>`;
-    for(const km of[2,6,10])g+=`<line x1="0" y1="${Y(km)}" x2="360" y2="${Y(km)}" stroke="#fff" stroke-dasharray="2 5" opacity=".6"/>`+tl(4,Y(km)-3,km+' km','#fff');
-    Object.keys(N).forEach(k=>{if(k!==on)g+=shape(k,false)});g+=shape(on,true);
-    w.svg.innerHTML=g;const n=N[on];w.read.innerHTML=readRow([['Nube',n[0]+' ('+on+')',RED],['Famiglia',n[1]],['Quota',n[2]]])+def(n[3])};
-  wireChips(w,id+'c',v=>{on=v;draw()});draw();
+  const N={Ci:['Cirri','alte','7000–12000 m','Filamenti bianchi e sottili, come pennellate o «code di cavallo», spesso con un uncino in cima. Sono fatti di ghiaccio. Possono annunciare l’arrivo di una perturbazione.',[8,11]],
+   Cc:['Cirrocumuli','alte','7000–12000 m','Tanti piccoli fiocchi bianchi, senza ombre, disposti in file o a increspature, come la sabbia mossa dal mare.',[7,10]],
+   Cs:['Cirrostrati','alte','6000–10000 m','Un velo bianco sottile e uniforme che copre il cielo: il sole si vede ancora, spesso con un alone (cerchio luminoso) attorno.',[6,9]],
+   Ac:['Altocumuli','medie','2500–7000 m','Batuffoli tondeggianti più grandi dei cirrocumuli, con la parte sotto un po’ grigia, in gruppi o file: il «cielo a pecorelle».',[3,5.5]],
+   As:['Altostrati','medie','2000–6000 m','Strato grigio-azzurro uniforme. Il sole si vede pallido, come dietro un vetro smerigliato, e non fa ombre. Annuncia spesso la pioggia.',[2.5,5]],
+   Sc:['Stratocumuli','basse','500–2500 m','Grossi ammassi grigi e tondeggianti, spesso uniti in rotoli con spazi di cielo azzurro tra uno e l’altro. Raramente portano pioggia.',[.8,1.8]],
+   St:['Strati','basse','0–2000 m','Una coltre grigia uniforme e bassa, come nebbia sollevata dal suolo: nasconde le cime delle colline. Al massimo pioviggine.',[.9,1.9]],
+   Ns:['Nembostrati','spessore verticale','500–6000 m','Uno strato spesso e scuro, senza forma, che oscura il sole: pioggia o neve continue per ore.',[.6,4.5]],
+   Cu:['Cumuli','sviluppo verticale','500–3000 m','Nuvole bianche e gonfie a «cavolfiore», con contorni netti e base piatta e più scura. Sono le nubi delle termiche nelle giornate di bel tempo.',[1.2,2.8]],
+   Cb:['Cumulonembi','sviluppo verticale','500–12000 m','Un’enorme torre che arriva fino a 10–12 km, con la cima allargata a incudine, la base scura, pioggia, grandine e fulmini. È il temporale: va sempre evitato.',[.8,11]]};
+  const w=frame(el,'',chips(id+'c',Object.keys(N).map(k=>[k,N[k][0]]),'Cu'),true);let on='Cu';
+  const Y=km=>200-km*15.5,X0=64;
+  const puff=(x,y,r,grey=false)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#lv-${grey?'puffG':'puff'})"/>`;
+  if(!document.getElementById('lv-puff')){const d=document.querySelector('#lv-defs defs');if(d)d.insertAdjacentHTML('beforeend','<radialGradient id="lv-puff" cx=".42" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#f3f6f9"/><stop offset="1" stop-color="#c9d3dd"/></radialGradient><radialGradient id="lv-puffG" cx=".42" cy=".3" r=".75"><stop offset="0" stop-color="#e6eaee"/><stop offset=".7" stop-color="#bcc5ce"/><stop offset="1" stop-color="#8e99a5"/></radialGradient>')}
+  const rain=(x0,x1,y0,y1,t,c='#cfe0f0')=>{let g='';for(let k=0;k<26;k++){const x=x0+((k*37)%(x1-x0)),yy=y0+((t*70+k*23)%(y1-y0));g+=`<line x1="${x}" y1="${yy}" x2="${x-3}" y2="${yy+8}" stroke="${c}" stroke-width="1.3" opacity=".8"/>`}return g};
+  const draw_=(k,t)=>{let g='';
+    if(k==='Ci'){for(let i=0;i<9;i++){const x=76+i*31,y=Y(8.2+((i*7)%4)*.5);g+=`<path d="M${x} ${y}q30 -6 52 -20q6 -4 4 -9" fill="none" stroke="#fff" stroke-width="${2.4-(i%2)*.8}" stroke-linecap="round" opacity=".9"/><path d="M${x+6} ${y+5}q26 -4 40 -14" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/>`}}
+    if(k==='Cc'){for(let r=0;r<4;r++)for(let i=0;i<14;i++){const x=80+i*19+(r%2)*9+Math.sin(r+i)*2,y=Y(8)-r*10+Math.sin(i*.8)*3;g+=`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.2" fill="#fff" opacity=".95"/>`}}
+    if(k==='Cs'){g+=`<rect x="${X0}" y="${Y(9)}" width="${360-X0}" height="${Y(6)-Y(9)}" fill="#fff" opacity=".55"/>`+ART.sun(250,Y(7.4),9)+`<circle cx="250" cy="${Y(7.4)}" r="30" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/><circle cx="250" cy="${Y(7.4)}" r="33" fill="none" stroke="#f8d9b0" stroke-width="1.2" opacity=".7"/>`+tl(250,Y(7.4)+48,'alone','#fff','middle')}
+    if(k==='Ac'){for(let r=0;r<3;r++)for(let i=0;i<9;i++){const x=82+i*31+(r%2)*15,y=Y(4.8)+r*16;g+=puff(x,y,8.5)+puff(x+8,y+2,6.5)}}
+    if(k==='As'){g+=`<rect x="${X0}" y="${Y(5)}" width="${360-X0}" height="${Y(2.6)-Y(5)}" fill="#a9b8c8"/><circle cx="240" cy="${(Y(5)+Y(2.6))/2}" r="11" fill="#eef1f4" opacity=".75"/>`}
+    if(k==='Sc'){for(let i=0;i<6;i++){const x=88+i*48,y=Y(1.3);g+=puff(x-12,y,10,true)+puff(x+12,y+1,11,true)+puff(x,y-6,13,true)+`<rect x="${x-22}" y="${y+2}" width="44" height="9" rx="4" fill="#9aa5b1"/>`}}
+    if(k==='St'){g+=`<rect x="${X0}" y="${Y(1.9)}" width="${360-X0}" height="${Y(.55)-Y(1.9)}" fill="#aeb7c1" opacity=".93"/><rect x="${X0}" y="${Y(.55)}" width="${360-X0}" height="8" fill="#aeb7c1" opacity=".5"/><rect x="${X0}" y="${Y(1.9)}" width="${360-X0}" height="3" fill="#c9d0d7"/>`+tl(350,Y(1.9)-6,'le cime delle colline spariscono',NAVY,'end')}
+    if(k==='Ns'){g+=`<path d="M${X0} ${Y(4.5)}Q200 ${Y(4.8)} 360 ${Y(4.4)}V${Y(.6)}H${X0}Z" fill="url(#lv-cloudD)"/>`+rain(X0+6,354,Y(.6),200,t,'#9fb6cc')}
+    if(k==='Cu'){const cx=210,b=Y(1.2);g+=`<ellipse cx="${cx}" cy="${b+30}" rx="30" ry="40" fill="url(#lv-th)"/>`+[[-48,-12,15],[48,-12,14],[-30,-22,20],[30,-24,20],[-10,-36,24],[16,-40,22],[-2,-62,18],[22,-60,13],[-24,-52,13]].map(([dx,dy,r])=>puff(cx+dx,b+dy,r)).join('')+`<rect x="${cx-62}" y="${b-10}" width="124" height="10" rx="4" fill="#b5c0cb"/>`+tl(cx+70,b+4,'base piatta',NAVY)}
+    if(k==='Cb'){const cx=210,b=Y(.8),top=Y(10.6);g+=`<path d="M${cx-48} ${b}V${Y(3)}Q${cx-60} ${Y(6)} ${cx-36} ${Y(8.6)}Q${cx-80} ${Y(9.6)} ${cx-110} ${top+6}H${cx+130}Q${cx+80} ${Y(9.6)} ${cx+40} ${Y(8.6)}Q${cx+64} ${Y(6)} ${cx+50} ${Y(3)}V${b}Z" fill="url(#lv-cloud)"/><path d="M${cx-48} ${b}V${Y(2.2)}H${cx+50}V${b}Z" fill="#5d6f82"/>`+[...Array(9)].map((_,k)=>puff(cx-46+(k%2)*96,Y(2.4+k*.65),12+(k%3)*3)).join('')+puff(cx-30,Y(8.4),14)+puff(cx+26,Y(8.5),14)+`<path d="M${cx-48} ${Y(2.2)}Q${cx} ${Y(2.6)} ${cx+50} ${Y(2.2)}" stroke="#8b99a8" stroke-width="3" fill="none"/>`+rain(cx-44,cx+46,b,200,t,'#cfe0f0');if((t%3)<.2)g+=`<path d="M${cx+6} ${b}L${cx-6} ${b+22}H${cx+6}L${cx-8} ${b+48}" stroke="#fff3a0" stroke-width="3" fill="none"/>`;g+=[...Array(9)].map((_,k)=>puff(cx-96+k*26,top+6+Math.abs(k-4)*1.5,9)).join('')+tl(cx+132,top+26,'incudine',NAVY,'end')}
+    return g};
+  loop(el,(dt,t)=>{const n=N[on];let g=ART.sky(on==='Ns'?'grey':'day')+`<rect x="0" y="0" width="${X0}" height="220" fill="rgba(255,255,255,.75)"/>`;
+    const band=[[0,2,'basse'],[2,6,'medie'],[6,12,'alte']];
+    band.forEach(([a,b,nm],i)=>g+=`<rect x="${X0-6}" y="${Y(b)}" width="6" height="${Y(a)-Y(b)}" fill="${['#9fb2c1','#6f93b3','#3f6f9f'][i]}"/>`+tl(X0-10,(Y(a)+Y(b))/2+4,nm,NAVY,'end'));
+    for(const km of[2,6,10])g+=tl(X0-10,Y(km)+4,km+' km',MUTED,'end');
+    const [a,b]=n[4];g+=`<rect x="${X0-6}" y="${Y(b)}" width="6" height="${Y(a)-Y(b)}" fill="${RED}"/>`;
+    if(!(on==='Ns'||on==='As'||on==='Cs'||on==='St'))g+=ART.sun(330,26,9);
+    g+=`<path d="M${X0} 200L110 186L150 194L200 178L250 192L300 182L360 190V220H${X0}Z" fill="url(#lv-grassD)"/><rect x="${X0}" y="200" width="${360-X0}" height="20" fill="url(#lv-grass)"/>`;
+    g+=draw_(on,t);
+    
+    w.svg.innerHTML=g;w.read.innerHTML=readRow([['Nube',n[0]+' ('+on+')',RED],['Famiglia',n[1]],['Quota',n[2]]])+def(n[3])});
+  wireChips(w,id+'c',v=>{on=v});
 };
 
 W.cumulo=el=>{const id='w'+(++uid);
