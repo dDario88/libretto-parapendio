@@ -1619,6 +1619,2231 @@
      "spiega": "A incidenze basse la depressione sull'estradosso cala e le chiusure sono più facili."
     }
    ]
+  },
+  {
+   "id": "cap4",
+   "nome": "4 · Tecnica di pilotaggio 1",
+   "descrizione": "Dal pendio al prato: preparazione, decollo, volo, virate e atterraggio.",
+   "capitolo": 4,
+   "pagine": "52–81",
+   "stato": "pubblicato",
+   "revisore": "",
+   "parti": [
+    {
+     "id": "4a",
+     "nome": "4A · Prima di volare",
+     "pagine": "52–57"
+    },
+    {
+     "id": "4b",
+     "nome": "4B · Il decollo",
+     "pagine": "57–64"
+    },
+    {
+     "id": "4c",
+     "nome": "4C · In volo",
+     "pagine": "65–72"
+    },
+    {
+     "id": "4d",
+     "nome": "4D · L'atterraggio",
+     "pagine": "73–81"
+    }
+   ],
+   "schede": [
+    {
+     "id": "c4pendio",
+     "titolo": "Il pendio di decollo",
+     "pagine": "52–53",
+     "widget": "pendio",
+     "sezioni": [
+      {
+       "h": "Che cosa cerchiamo",
+       "p": "Il decollo ideale è un pendio erboso, pulito e regolare, rivolto verso il vento. Deve essere abbastanza inclinato da permettere alla vela di staccarsi dopo pochi passi, ma non così ripido da rendere difficile gonfiare, controllare la vela o fermarsi se qualcosa non va.\n\nPer i primi voli si sceglie una pendenza dolce e costante: errori di corsa o di gonfiaggio si correggono più facilmente e una caduta non ha conseguenze."
+      },
+      {
+       "h": "Davanti a te",
+       "p": "Lo spazio davanti al decollo deve essere libero: niente alberi, cavi, recinzioni o rocce sulla traiettoria che seguirai appena staccato. Serve anche spazio sufficiente per interrompere il decollo: se la vela non è a posto, ci si ferma, e bisogna poterlo fare in sicurezza."
+      },
+      {
+       "h": "Il vento in decollo",
+       "p": "Il vento deve arrivare frontale, risalendo il pendio. Un vento leggero aiuta, perché riduce la corsa; un vento forte rende il gonfiaggio difficile e può trascinare il pilota. Con vento alle spalle o molto laterale non si decolla."
+      }
+     ],
+     "involo": "Prima di stendere la vela guarda il pendio da fermo: immagina la corsa, il punto in cui ti stacchi e la traiettoria dei primi metri. Se vedi un ostacolo su quella linea, cambia punto.",
+     "ricorda": "Pendio pulito, regolare, controvento e con spazio per fermarsi. Per i primi voli: pendenza dolce e vento leggero.",
+     "parte": "4a"
+    },
+    {
+     "id": "c4campo",
+     "titolo": "La zona d'atterraggio",
+     "pagine": "53–54",
+     "widget": "campo",
+     "sezioni": [
+      {
+       "h": "Grande e libera",
+       "p": "L'atterraggio deve essere un prato ampio, pianeggiante e senza ostacoli. Più è grande, più margine hai per gli errori di valutazione, che all'inizio sono normali.\n\nAttorno al prato non devono esserci linee elettriche, alberi alti o costruzioni vicine: oltre a essere ostacoli, sottovento creano turbolenze e rotori."
+      },
+      {
+       "h": "I pericoli nascosti",
+       "p": "Le linee elettriche sono tra i rischi più seri: i cavi sono sottili, difficili da vedere dall'alto e spesso attraversano proprio i prati. Prima di volare in un posto nuovo si va a vedere l'atterraggio da terra e si individuano i tralicci.\n\nAnche un prato in pendenza va considerato: si atterra risalendo il pendio, mai scendendo."
+      },
+      {
+       "h": "La manica a vento",
+       "p": "Nell'atterraggio c'è sempre una manica a vento ben visibile: è il riferimento per capire direzione e intensità del vento negli ultimi metri e decidere da che parte atterrare."
+      }
+     ],
+     "involo": "Il giorno prima di un volo in un sito nuovo, cammina nel prato d'atterraggio: guarda dove sono i cavi, la manica, gli alberi, e da dove arriverai.",
+     "ricorda": "Atterraggio ampio, piano, senza cavi né ostacoli vicini, con una manica a vento visibile.",
+     "parte": "4a"
+    },
+    {
+     "id": "c4prepara",
+     "titolo": "Preparare la vela",
+     "pagine": "54–55",
+     "widget": "preparazione",
+     "sezioni": [
+      {
+       "h": "A ferro di cavallo",
+       "p": "La vela si stende sul terreno con l'estradosso verso il basso e il bordo d'attacco rivolto verso di te, aperta ad arco, a ferro di cavallo: il centro leggermente più lontano delle estremità. Così, quando la gonfi, il centro si carica per primo e la vela sale dritta e simmetrica."
+      },
+      {
+       "h": "Bordo d'attacco libero",
+       "p": "Le bocche dei cassoni devono essere aperte e libere, il tessuto senza pieghe. Si controlla che dentro non ci siano sassi, foglie o neve, che appesantiscono la vela e ne cambiano il comportamento."
+      },
+      {
+       "h": "Cordini e bretelle",
+       "p": "Si separano i cordini fila per fila, dalle A, quelle anteriori, alle D e ai freni: nessun nodo, nessun cordino passato sopra la vela, nessun ramo impigliato. Le bretelle devono essere dritte, non attorcigliate, con i moschettoni chiusi e le maniglie dei freni al loro posto."
+      }
+     ],
+     "involo": "Prendi l'abitudine di fare sempre la preparazione nello stesso ordine: vela, bocche, cordini dalle A ai freni, bretelle. L'ordine fisso aiuta a non dimenticare niente quando c'è fretta o emozione.",
+     "ricorda": "Vela ad arco, bocche libere, cordini separati dalle A ai freni, bretelle dritte.",
+     "parte": "4a"
+    },
+    {
+     "id": "c4imbrago",
+     "titolo": "L'imbrago e le sue regolazioni",
+     "pagine": "55",
+     "widget": "pettorale",
+     "sezioni": [
+      {
+       "h": "Un imbrago su misura",
+       "p": "L'imbrago va regolato prima di volare: cosciali, spallacci, inclinazione dello schienale e pettorale. Deve tenerti seduto comodo, con la schiena appoggiata, senza scivolare in avanti né restare sdraiato."
+      },
+      {
+       "h": "Il pettorale",
+       "p": "La cinghia del pettorale fissa la distanza tra i due moschettoni a cui sono agganciate le bretelle. Più è chiuso, più la vela è stabile e smorza i movimenti, ma risponde meno agli spostamenti di peso. Più è aperto, più la vela è reattiva e trasmette ogni movimento dell'aria.\n\nIl costruttore indica la distanza consigliata: per chi comincia si resta su quella, senza estremi."
+      },
+      {
+       "h": "Prima di agganciarsi",
+       "p": "Cosciali e pettorale chiusi, paracadute d'emergenza al suo posto con la maniglia libera. È il controllo più importante di tutti: un cosciale aperto può far scivolare il pilota fuori dall'imbrago."
+      }
+     ],
+     "involo": "Siediti nell'imbrago appeso a terra (a scuola c'è sempre un modo per farlo) e regola tutto con calma: in volo non si cambia nulla.",
+     "ricorda": "Pettorale chiuso: più stabile. Pettorale aperto: più reattiva. Cosciali e pettorale sempre chiusi.",
+     "parte": "4a"
+    },
+    {
+     "id": "c4impugna",
+     "titolo": "Impugnare bretelle e freni",
+     "pagine": "56–57",
+     "widget": "impugnatura",
+     "sezioni": [
+      {
+       "h": "I freni sempre in mano",
+       "p": "Le maniglie dei freni si prendono prima di tutto e non si lasciano più, dal gonfiaggio all'atterraggio. Si infila la mano nella maniglia senza avvolgere il cordino attorno al polso, così da poterlo lasciare in un attimo."
+      },
+      {
+       "h": "Decollo frontale",
+       "p": "Si danno le spalle alla vela. Con i freni in mano si prendono anche le bretelle anteriori, le A, tra pollice e indice. Le braccia sono aperte, leggermente indietro e in basso, per accompagnare la vela mentre sale senza tirarla verso terra.\n\nÈ la tecnica dei primi voli e di quando il vento è debole."
+      },
+      {
+       "h": "Decollo rovescio",
+       "p": "Si guarda la vela. Le bretelle sono incrociate: una mano tiene le A, l'altra controlla le bretelle posteriori o i freni. Si vede la vela mentre sale e si correggono subito i difetti; poi ci si gira, nel verso giusto per sciogliere l'incrocio. Si usa con vento sostenuto."
+      }
+     ],
+     "involo": "Prima del gonfiaggio ripeti a voce: «freni in mano, A in mano, da che parte mi giro». Sembra banale, ma in decollo la testa è piena di cose.",
+     "ricorda": "Maniglie dei freni sempre in mano. Frontale: spalle alla vela. Rovescio: guardi la vela, bretelle incrociate.",
+     "parte": "4a"
+    },
+    {
+     "id": "c4controlli",
+     "titolo": "I controlli prima del decollo",
+     "pagine": "57",
+     "widget": "checklist",
+     "sezioni": [
+      {
+       "h": "Cinque controlli, sempre",
+       "p": "Prima di ogni decollo, anche il centesimo, si fa una sequenza fissa di controlli. Non è burocrazia: la maggior parte degli incidenti in decollo nasce da una dimenticanza banale."
+      },
+      {
+       "h": "La sequenza",
+       "p": "• Pilota: casco allacciato, cosciali e pettorale chiusi, emergenza al suo posto.\n• Bretelle e cordini: dritti e liberi, moschettoni chiusi, freni in mano.\n• Vela: aperta ad arco, bordo d'attacco libero.\n• Vento: direzione e intensità adatte.\n• Spazio: davanti libero, nessuno in decollo o in volo nelle vicinanze."
+      },
+      {
+       "h": "Se qualcosa non va",
+       "p": "Se un controllo non è a posto ci si ferma, si sistema e si ricomincia la sequenza dall'inizio. Se durante il gonfiaggio qualcosa non convince, si interrompe: un decollo rinviato non è mai un errore."
+      }
+     ],
+     "involo": "Puoi usare la lista nella grafica direttamente in decollo: spunta i cinque punti uno alla volta prima di gonfiare.",
+     "ricorda": "Pilota, bretelle e cordini, vela, vento, spazio. Se uno solo non va: ci si ferma.",
+     "parte": "4a"
+    },
+    {
+     "id": "c4posizione",
+     "titolo": "Posizione e postura",
+     "pagine": "57–58",
+     "widget": "posizione",
+     "sezioni": [
+      {
+       "h": "Al centro della vela",
+       "p": "Il pilota si mette al centro della vela, sull'asse del cassone centrale, rivolto verso la direzione di decollo. La distanza giusta è quella in cui i cordini sono appena in tensione, senza toccare terra e senza tirare."
+      },
+      {
+       "h": "Troppo vicino o troppo lontano",
+       "p": "Se sei troppo vicino i cordini sono molli: la vela parte in modo disordinato e spesso storta. Se sei troppo lontano i cordini sono già tesi: al primo passo dai uno strattone e la vela si alza a scatti o si chiude."
+      },
+      {
+       "h": "La postura",
+       "p": "Busto leggermente inclinato in avanti, gambe pronte a spingere, sguardo in avanti. È la stessa postura di chi spinge un carrello: il corpo trasmette la spinta alla vela attraverso le bretelle."
+      }
+     ],
+     "involo": "Prima di partire fai un passo indietro e uno avanti finché senti i cordini appena tesi: quella è la tua posizione.",
+     "ricorda": "Al centro, cordini appena in tensione, busto in avanti, sguardo avanti.",
+     "parte": "4b"
+    },
+    {
+     "id": "c4gonfiaggio",
+     "titolo": "Il gonfiaggio",
+     "pagine": "58–59",
+     "widget": "gonfiaggio",
+     "sezioni": [
+      {
+       "h": "La vela si riempie",
+       "p": "Al primo passo deciso l'aria entra nelle bocche e i cassoni si gonfiano: la vela si stacca dal suolo partendo dal centro. In questa fase si accompagnano le bretelle A in avanti e verso l'alto, senza strattonare."
+      },
+      {
+       "h": "Da dietro a sopra la testa",
+       "p": "La vela compie un arco: parte distesa dietro di te e deve arrivare sopra la tua testa. In piano l'arco è di circa 90°. In pendenza la vela, stesa sul terreno a monte, parte già più in alto rispetto a te e il percorso è più breve: sale prima e più in fretta."
+      },
+      {
+       "h": "Lascia le A al momento giusto",
+       "p": "Quando la vela è quasi sopra la testa si lasciano le bretelle anteriori e si portano le mani, con i freni, in posizione di controllo. Se le tieni troppo a lungo, deformi il bordo d'attacco e rischi di far chiudere la vela davanti."
+      }
+     ],
+     "involo": "La spinta del gonfiaggio non viene dalle braccia ma dalle gambe e dal busto: braccia che accompagnano, corpo che spinge.",
+     "ricorda": "La vela sale descrivendo un arco: 90° in piano, meno in pendenza. Si lasciano le A quando è quasi sopra la testa.",
+     "parte": "4b"
+    },
+    {
+     "id": "c4correzioni",
+     "titolo": "Controllare e correggere la vela",
+     "pagine": "59–60",
+     "widget": "correzioni",
+     "sezioni": [
+      {
+       "h": "La fase di controllo",
+       "p": "Quando la vela è sopra la testa c'è un breve momento in cui la si controlla: si alza lo sguardo, si verifica che sia aperta, centrata e senza nodi. Se qualcosa non va si corregge; se non si riesce a correggere, si interrompe il decollo."
+      },
+      {
+       "h": "Le correzioni principali",
+       "p": "• Vela spostata da un lato: ci si sposta sotto la vela, verso quel lato, e si frena un poco dalla parte opposta.\n• Vela arretrata: si continua a spingere e a correre, non è ancora sopra di te.\n• Vela che ti supera: si frena in modo deciso ma dosato per fermarla sopra la testa.\n• Un cassone chiuso: piccola pompata sul freno del lato chiuso, mantenendo la direzione."
+      },
+      {
+       "h": "Prima ti sposti, poi freni",
+       "p": "La correzione più efficace è quasi sempre spostarsi sotto la vela, non tirare i freni. Il freno corregge, ma rallenta la vela; i piedi la rimettono al centro senza toglierle velocità."
+      }
+     ],
+     "involo": "Se dopo una correzione la vela non è ancora a posto, non decollare «sperando»: interrompi, ripiega con calma e riprova.",
+     "ricorda": "Si controlla sempre la vela prima di correre. Prima ci si sposta sotto la vela, poi si usano i freni.",
+     "parte": "4b"
+    },
+    {
+     "id": "c4corsa",
+     "titolo": "La corsa e il vento",
+     "pagine": "60–61",
+     "widget": "corsa",
+     "sezioni": [
+      {
+       "h": "Quanto bisogna correre",
+       "p": "Per sostenere il pilota la vela ha bisogno di una certa velocità rispetto all'aria. Quella velocità nasce dalla somma della tua corsa e del vento frontale: più vento c'è, meno devi correre."
+      },
+      {
+       "h": "Vento frontale e vento alle spalle",
+       "p": "Con vento frontale il vento ti regala una parte della velocità e bastano pochi passi. Senza vento devi correre tu per tutta la velocità necessaria. Con vento alle spalle il vento te ne toglie una parte e dovresti correre più veloce di quanto chiunque possa fare: per questo con vento alle spalle non si decolla."
+      },
+      {
+       "h": "Non smettere di correre",
+       "p": "L'errore più comune è smettere di correre quando ci si sente alleggeriti: la vela perde velocità all'aria e ti riappoggia a terra. Si corre finché i piedi non lasciano il suolo da soli, e anche un po' dopo."
+      }
+     ],
+     "involo": "In decollo guarda la manica e il viso: se senti l'aria in faccia, il vento ti aiuta; se non la senti o la senti sulla nuca, aspetta.",
+     "ricorda": "Velocità all'aria = corsa + vento frontale. Con vento alle spalle non si decolla. Si corre fino a staccarsi.",
+     "parte": "4b"
+    },
+    {
+     "id": "c4decvento",
+     "titolo": "Decollo con vento nullo e con vento sostenuto",
+     "pagine": "61–62",
+     "widget": "decvento",
+     "sezioni": [
+      {
+       "h": "Vento nullo",
+       "p": "Senza vento tutto il lavoro lo fanno le gambe. Si usa il decollo frontale: una partenza decisa per caricare la vela, una corsa lunga e continua. La vela sale più lentamente e c'è poco tempo per controllarla: la si guarda con un'occhiata senza fermarsi."
+      },
+      {
+       "h": "Vento sostenuto",
+       "p": "Con vento sostenuto la vela vuole salire da sola, e con forza. Si usa il decollo rovescio: guardando la vela si gonfia con dolcezza, spesso avanzando verso di lei per non essere trascinati, la si ferma sopra la testa con i freni, ci si gira e bastano pochi passi."
+      },
+      {
+       "h": "Il limite",
+       "p": "Oltre una certa intensità di vento il decollo diventa difficile da gestire anche per piloti esperti: la vela trascina, solleva prima del tempo o si sposta di lato. Per chi impara il limite lo fissano gli istruttori, e va rispettato."
+      }
+     ],
+     "involo": "Con vento sostenuto tieni sempre un occhio sulle bretelle posteriori: sono il «freno a mano» per sgonfiare la vela se ti trascina.",
+     "ricorda": "Vento nullo: frontale e corsa lunga. Vento sostenuto: rovescio, gonfiaggio dolce, pochi passi.",
+     "parte": "4b"
+    },
+    {
+     "id": "c4distacco",
+     "titolo": "Il distacco e la seduta",
+     "pagine": "62–63",
+     "widget": "distacco",
+     "sezioni": [
+      {
+       "h": "Il momento del distacco",
+       "p": "Quando la vela ha velocità sufficiente i piedi si alleggeriscono e lasciano il suolo. Una piccola frenata al momento giusto trasforma un po' di velocità in quota e rende il distacco più netto. Troppi freni, invece, rallentano la vela: perde portanza e ti riappoggia a terra o ti fa ricadere."
+      },
+      {
+       "h": "Non aggrapparti alle bretelle",
+       "p": "Al distacco è istintivo aggrapparsi alle bretelle: è un errore. Tirandole deformi la vela e non hai più i freni a disposizione. Le mani restano sui freni, alte e simmetriche."
+      },
+      {
+       "h": "Sedersi con calma",
+       "p": "Ci si siede nell'imbrago solo quando si è ben staccati e lontani dal suolo, con un movimento tranquillo. Sedersi troppo presto, con le gambe in avanti, significa non poter più correre se la vela ti riappoggia."
+      }
+     ],
+     "involo": "Dopo il distacco guarda lontano, verso l'obiettivo, e conta fino a tre prima di sederti: ti dà il tempo di allontanarti dal pendio.",
+     "ricorda": "Distacco: una piccola frenata, mai troppa. Mani sui freni, non sulle bretelle. Ci si siede solo quando si è lontani dal suolo.",
+     "parte": "4b"
+    },
+    {
+     "id": "c4errori",
+     "titolo": "Gli errori più comuni in decollo",
+     "pagine": "63–64",
+     "widget": "errori",
+     "sezioni": [
+      {
+       "h": "Errori di corsa",
+       "p": "• Guardare per terra: si perde la direzione e si rallenta.\n• Smettere di correre quando la vela sale: si perde velocità all'aria.\n• Correre di traverso: la vela si sposta e scappa di lato."
+      },
+      {
+       "h": "Errori di comando",
+       "p": "• Tirare le bretelle invece di usare i freni.\n• Frenare troppo durante la corsa: la vela rallenta e torna indietro.\n• Correzioni brusche, a scatti, invece che dosate."
+      },
+      {
+       "h": "Come si evitano",
+       "p": "Quasi tutti nascono dalla fretta o dalla tensione. Si evitano con la ripetizione: tanti gonfiaggi in campetto prima di ogni volo in quota, finché i gesti diventano automatici e lo sguardo resta libero di guardare avanti."
+      }
+     ],
+     "involo": "Fatti filmare durante i gonfiaggi in campetto: rivedendoti, molti errori diventano evidenti in un attimo.",
+     "ricorda": "Sguardo avanti, corsa continua nella direzione giusta, mani sui freni, correzioni dosate.",
+     "parte": "4b"
+    },
+    {
+     "id": "c4freni",
+     "titolo": "Sentire la velocità sui freni",
+     "pagine": "65",
+     "widget": "freni",
+     "sezioni": [
+      {
+       "h": "I freni regolano la velocità",
+       "p": "In volo dritto i freni sono il comando della velocità. A mani alte la vela vola alla sua velocità di trim, la più alta senza acceleratore. Abbassando i freni il bordo d'uscita si piega verso il basso, l'incidenza aumenta e la vela rallenta."
+      },
+      {
+       "h": "Quello che senti",
+       "p": "Il pilota impara a riconoscere la velocità con il corpo: l'aria sul viso e il rumore diminuiscono quando si frena; i freni diventano più duri; la vela sembra più «seduta» sopra la testa. A mani alte la vela è libera e leggera, con un po' di freno è più tesa e stabile."
+      },
+      {
+       "h": "Il limite verso il basso",
+       "p": "Se si continua ad abbassare i freni si arriva a velocità molto basse, dove la vela smette di volare: è lo stallo. Prima che succeda i freni diventano molto duri e il rumore dell'aria quasi sparisce: sono segnali che vanno conosciuti e rispettati."
+      }
+     ],
+     "involo": "In un volo tranquillo, in quota, prova a portare i freni a varie altezze e ascolta: rumore, pressione, sensazione sul viso. È così che si costruisce il «senso della velocità».",
+     "ricorda": "Mani alte: velocità di trim. Freni giù: più lenti, freni più duri, meno rumore. Troppo giù: stallo.",
+     "parte": "4c"
+    },
+    {
+     "id": "c4puntofisso",
+     "titolo": "Dove sto andando? Il punto fisso",
+     "pagine": "65–66",
+     "widget": "puntofisso",
+     "sezioni": [
+      {
+       "h": "Il trucco del punto fisso",
+       "p": "Per capire se arriverai in un certo punto, ad esempio l'inizio del prato, lo si guarda volando dritto a velocità costante e si osserva come si muove rispetto a un riferimento fisso del tuo campo visivo, come la punta dei piedi."
+      },
+      {
+       "h": "Come leggerlo",
+       "p": "• Se il punto sale verso l'orizzonte, non ci arrivi: atterrerai prima.\n• Se il punto scende, lo supererai: hai quota in più.\n• Se il punto resta fermo, ci arrivi esattamente."
+      },
+      {
+       "h": "Il vento cambia tutto",
+       "p": "Con vento frontale la planata rispetto al suolo si accorcia: un punto raggiungibile senza vento può diventare irraggiungibile. Con vento a favore si allunga. Per questo la stima va rifatta continuamente durante il volo."
+      }
+     ],
+     "involo": "Allenati in ogni volo: scegli un punto, fai la tua previsione e verifica. Dopo qualche volo diventa naturale.",
+     "ricorda": "Il punto sale: non ci arrivi. Scende: lo superi. Resta fermo: ci arrivi.",
+     "parte": "4c"
+    },
+    {
+     "id": "c4coni",
+     "titolo": "I coni di efficienza",
+     "pagine": "66–67",
+     "widget": "coni",
+     "sezioni": [
+      {
+       "h": "Un cono sotto di te",
+       "p": "Da una certa quota, senza ascendenze, puoi raggiungere tutti i punti che stanno dentro una specie di cono rovesciato con la punta in alto, su di te. Più sei alto, più il cono è largo; più è alta l'efficienza della vela, più è aperto."
+      },
+      {
+       "h": "Il vento lo sposta",
+       "p": "Il vento trascina il cono: controvento arrivi meno lontano, sottovento più lontano. Con vento forte un atterraggio che sta controvento può uscire dal cono anche se sembra vicino."
+      },
+      {
+       "h": "Ascendenze e discendenze",
+       "p": "In una discendenza scendi più in fretta e il cono si stringe; in un'ascendenza il cono si allarga, fino a che, se l'aria sale più in fretta di quanto scendi tu, guadagni quota. Il pilota tiene sempre l'atterraggio dentro il proprio cono, con un margine."
+      }
+     ],
+     "involo": "Una regola semplice: quando l'atterraggio comincia a sembrare «lontano», vacci. Tornare indietro da sottovento verso un atterraggio controvento è il caso peggiore.",
+     "ricorda": "Da ogni quota raggiungi un cono di punti. Il vento lo sposta, le discendenze lo stringono. Tieni sempre l'atterraggio dentro, con margine.",
+     "parte": "4c"
+    },
+    {
+     "id": "c4virata",
+     "titolo": "La virata",
+     "pagine": "68–69",
+     "widget": "virata",
+     "sezioni": [
+      {
+       "h": "Come si vira",
+       "p": "Si sceglie la direzione e l'ampiezza della virata e un riferimento a terra verso cui ci si vuole dirigere. Si sposta il peso da quella parte e si abbassa il freno dello stesso lato, quanto basta per cambiare traiettoria: più si tira, più la virata è stretta. Quando si è quasi sulla linea del riferimento si rilascia il comando, si torna al centro dell'imbrago e si ritrova la velocità di prima.\n\nIl freno si abbassa lungo il corpo o di poco in avanti, senza strattoni: allargando le braccia si perde sensibilità."
+      },
+      {
+       "h": "Perché la vela gira",
+       "p": "Abbassando il freno il bordo d'uscita di quel lato si abbassa: aumenta la superficie che si oppone all'aria e la resistenza, e quel lato rallenta. Con un lato più lento e uno più veloce la vela ruota su sé stessa e si inclina verso l'interno, mentre il pilota, per inerzia, tenderebbe ad andare dritto. Sono rotazioni attorno agli assi di imbardata e di rollio, poi anche di beccheggio."
+      },
+      {
+       "h": "Il peso apparente",
+       "p": "In virata al peso del pilota si aggiunge la forza centrifuga, che lo spinge verso l'esterno e fa inclinare la vela. La loro somma è il peso apparente: maggiore del peso vero. La vela deve sostenerlo, e per farlo deve volare più veloce e scende di più.\n\nCon un'inclinazione di 60° la vela sostiene 2 g, cioè il doppio del peso. Dato che il carico alare aumenta, in virata la vela stalla allo stesso angolo d'incidenza ma a una velocità più alta. Il lato che stalla per primo è quello interno, più lento e con il freno abbassato. Oltre i 4 g si può avere anche l'oscuramento della vista."
+      }
+     ],
+     "involo": "Prima di ogni virata guarda dalla parte in cui giri: lo spazio deve essere libero. Poi peso, freno, e rilascio dolce.",
+     "ricorda": "Peso e freno dalla stessa parte, rilascio dolce. In virata il peso apparente cresce (60° = 2 g): più velocità, più caduta, stallo a velocità più alta.",
+     "parte": "4c"
+    },
+    {
+     "id": "c4deriva",
+     "titolo": "Vento e traiettoria rispetto al suolo",
+     "pagine": "70",
+     "widget": "deriva",
+     "sezioni": [
+      {
+       "h": "La vela si muove nell'aria",
+       "p": "La vela vola sempre rispetto all'aria. Se l'aria si muove, cioè c'è vento, si porta dietro anche la vela, come un bambino che cammina sul corridoio di un treno in corsa: rispetto al treno va piano, rispetto ai binari va veloce."
+      },
+      {
+       "h": "Punta di qua, va di là",
+       "p": "Con vento laterale la vela punta in una direzione ma rispetto al suolo si sposta in un'altra: è la deriva. Per andare dritto verso un punto bisogna puntare un po' controvento, «correggendo» la deriva."
+      },
+      {
+       "h": "Velocità al suolo",
+       "p": "Controvento la velocità al suolo è la velocità all'aria meno il vento; a favore è la somma. Con vento forte, controvento si può addirittura restare fermi o andare indietro: un motivo in più per non allontanarsi mai sottovento dall'atterraggio."
+      }
+     ],
+     "involo": "Per vedere la deriva guarda il terreno sotto di te: se scorre di lato rispetto alla direzione in cui punta la vela, c'è vento laterale.",
+     "ricorda": "La vela vola nell'aria e il vento la trascina. Con vento laterale c'è deriva: si punta un po' controvento.",
+     "parte": "4c"
+    },
+    {
+     "id": "c4viravento",
+     "titolo": "La virata con il vento",
+     "pagine": "71–72",
+     "widget": "viravento",
+     "sezioni": [
+      {
+       "h": "Nell'aria è sempre uguale",
+       "p": "Rispetto all'aria una virata con lo stesso freno disegna sempre lo stesso cerchio. È rispetto al suolo che il vento cambia la forma: trascina il cerchio sottovento e lo trasforma in un ricciolo."
+      },
+      {
+       "h": "Contro e a favore",
+       "p": "Quando si vira verso il vento la velocità al suolo diminuisce e la curva, vista dal suolo, si stringe. Quando si vira mettendosi con il vento alle spalle la velocità al suolo aumenta e la curva si allarga: si percorre molto più terreno."
+      },
+      {
+       "h": "Vicino al suolo",
+       "p": "Vicino al suolo una virata con vento alle spalle porta via molto terreno e fa sembrare la vela «veloce»: la tentazione di frenare è forte, ma rispetto all'aria la velocità è la stessa. Frenare per paura in quel momento può avvicinarti pericolosamente allo stallo."
+      }
+     ],
+     "involo": "Quando giri con il vento alle spalle, giudica la velocità dalla pressione sui freni e dal rumore dell'aria, non dal terreno che scorre sotto di te.",
+     "ricorda": "Il vento non cambia la virata nell'aria, ma al suolo: contro vento si stringe, a favore si allarga.",
+     "parte": "4c"
+    },
+    {
+     "id": "c4manica",
+     "titolo": "Leggere l'atterraggio",
+     "pagine": "73",
+     "widget": "manica",
+     "sezioni": [
+      {
+       "h": "Si atterra controvento",
+       "p": "Si atterra sempre controvento: la velocità al suolo è la più bassa possibile e il contatto con il terreno è dolce. Con vento a favore si toccherebbe terra alla velocità all'aria più il vento."
+      },
+      {
+       "h": "La manica a vento",
+       "p": "La manica indica direzione e intensità. È sollevata verso il lato opposto a quello da cui arriva il vento: con vento debole pende appena; con vento medio è a metà; con vento forte è tesa e orizzontale. Osservandola si capisce anche se il vento è a raffiche o se ci sono turbolenze."
+      },
+      {
+       "h": "Inizio e fine del prato",
+       "p": "Prima di cominciare il circuito si individuano l'inizio e la fine del prato nella direzione del vento, e il punto in cui si vuole toccare terra: possibilmente nella prima metà, per avere margine."
+      }
+     ],
+     "involo": "Guarda la manica a ogni fase del circuito, non solo all'inizio: il vento al suolo può cambiare mentre scendi.",
+     "ricorda": "Si atterra controvento. La manica dà direzione e intensità. Si sceglie il punto di contatto nella prima metà del prato.",
+     "parte": "4d"
+    },
+    {
+     "id": "c4finestra",
+     "titolo": "La finestra",
+     "pagine": "73–74",
+     "widget": "finestra",
+     "sezioni": [
+      {
+       "h": "Che cos'è",
+       "p": "La finestra è la zona di quote e distanze da cui, planando dritto controvento, si arriva nel prato. Se sei sotto, non arrivi; se sei sopra, vai oltre la fine del prato. L'obiettivo del circuito d'atterraggio è entrare nella finestra al momento giusto."
+      },
+      {
+       "h": "Cosa la cambia",
+       "p": "La finestra dipende dall'efficienza della vela e dal vento. Con vento forte la planata rispetto al suolo si accorcia: la finestra diventa più ripida e bisogna essere più vicini al prato. Con vento debole la planata si allunga e la finestra si allontana.\n\nAnche la pendenza del prato conta: in salita si tocca terra prima del previsto, in discesa dopo."
+      },
+      {
+       "h": "Dentro la finestra",
+       "p": "Una volta entrati nella finestra si vola dritto controvento, mani alte o quasi, e non si fanno più virate strette vicino al suolo."
+      }
+     ],
+     "involo": "Nella grafica prova ad aumentare il vento: vedrai la zona verde avvicinarsi al prato. È per questo che con vento forte si fa un circuito più corto.",
+     "ricorda": "Finestra: da dove, planando dritto, arrivi nel prato. Il vento forte la rende più ripida e vicina.",
+     "parte": "4d"
+    },
+    {
+     "id": "c4attaccoC",
+     "titolo": "L'attacco a C",
+     "pagine": "74–77",
+     "widget": "attaccoC",
+     "sezioni": [
+      {
+       "h": "Le fasi",
+       "p": "L'attacco a C è il circuito classico, simile a quello degli aerei:\n• arrivo sulla linea d'attacco, di lato al prato, dove si perde la quota in eccesso con dei 360°;\n• sottovento: si vola parallelo al prato con il vento alle spalle;\n• base: una virata di 90° e un tratto perpendicolare al vento;\n• finale: l'ultima virata e il tratto dritto controvento fino a terra."
+      },
+      {
+       "h": "Destro o sinistro",
+       "p": "Il circuito può essere fatto con virate a destra o a sinistra, a seconda del prato, degli ostacoli e delle abitudini del sito. Nei posti frequentati tutti seguono lo stesso verso, così i piloti si inseguono senza incrociarsi."
+      },
+      {
+       "h": "Correggere quota",
+       "p": "Se sei alto puoi allungare il sottovento o fare delle esse prima della base; se sei basso accorci il circuito e anticipi la base. Le correzioni si fanno prima del finale: in finale si vola dritto. L'attacco a C è preferito quando l'atterraggio è frequentato, perché rende prevedibili le traiettorie di tutti."
+      }
+     ],
+     "involo": "Durante il sottovento guarda spesso la manica: il vento al suolo deve restare costante. Se cambia, cambia anche la tua base.",
+     "ricorda": "Linea d'attacco, sottovento, base, finale. Le correzioni di quota si fanno prima del finale.",
+     "parte": "4d"
+    },
+    {
+     "id": "c4finale",
+     "titolo": "Il finale e la richiamata",
+     "pagine": "77–78",
+     "widget": "finale",
+     "sezioni": [
+      {
+       "h": "Mani alte",
+       "p": "In finale si vola dritto, controvento, con le mani alte o quasi: la vela ha velocità, è reattiva e ha una riserva di energia per l'ultima manovra. Arrivare al suolo già lenti significa non avere più niente da «spendere»."
+      },
+      {
+       "h": "Frenare in modo progressivo",
+       "p": "A due o tre metri dal suolo si cominciano ad abbassare i freni in modo progressivo e simmetrico: la vela rallenta, la traiettoria si appiattisce e il pilota scende dolcemente, con le gambe pronte, in piedi, fuori dall'imbrago."
+      },
+      {
+       "h": "Affondare all'ultimo",
+       "p": "A circa mezzo metro dal terreno si affondano completamente i freni: è la richiamata. La vela rallenta del tutto e il pilota tocca terra quasi da fermo. Il tempo giusto si impara con l'esperienza: frenare troppo presto fa ricadere da un'altezza maggiore, troppo tardi fa toccare terra veloci."
+      }
+     ],
+     "involo": "Prepara le gambe prima: in finale esci dall'imbrago e mettiti in piedi. Atterrare seduti è uno degli errori più pericolosi per la schiena.",
+     "ricorda": "Finale a mani alte. A 2–3 m freni progressivi, a mezzo metro affondi. Si atterra in piedi.",
+     "parte": "4d"
+    },
+    {
+     "id": "c4otto",
+     "titolo": "L'attacco a 8 e a S",
+     "pagine": "78–80",
+     "widget": "otto",
+     "sezioni": [
+      {
+       "h": "L'attacco a 8",
+       "p": "È il più semplice e il più insegnato nei primi voli, perché permette di vedere sempre l'atterraggio. Si guarda la manica, si sceglie una linea d'attacco di lato al prato e si perde quota alternando virate a destra e a sinistra, girando sempre verso l'atterraggio, come un otto. Arrivati alla quota giusta si entra in finale."
+      },
+      {
+       "h": "Le regole",
+       "p": "• Non avanzare oltre la linea d'attacco: prendi un riferimento a terra, un albero, una strada, e ripassaci sopra.\n• Niente virate troppo strette: fanno perdere molta quota e la cabrata successiva rende difficile capire a che altezza sei.\n• Guarda spesso la manica: il vento al suolo deve restare costante.\n\nNon si fanno cerchi sulla linea perché, con il vento alle spalle, si perderebbe di vista l'atterraggio e si verrebbe portati lontano."
+      },
+      {
+       "h": "Con il vento",
+       "p": "• Vento intenso: la finestra è ampia ma la penetrazione è ridotta, non arretrare oltre l'inizio del prato.\n• Vento medio: linea leggermente arretrata, virate un po' più larghe; si può allargare l'ultima curva per entrare con calma.\n• Vento nullo: le virate al suolo sono larghe come in aria; stringile, oppure arretra la linea.\n\nL'attacco a S, variante dell'otto, si inizia più indietro avanzando un poco a ogni curva verso il prato: è utile con vento debole o nullo. Se ti senti alto stringi le esse, se ti senti basso allargale."
+      }
+     ],
+     "involo": "Attenzione all'asse: se scegli la linea degli otto troppo avanti, per arrivare nel prato dovrai fare una virata d'entrata troppo bassa.",
+     "ricorda": "Otto: virate alternate sempre verso l'atterraggio, senza avanzare. S: si avanza un poco a ogni curva. Mai virate strette vicino al suolo.",
+     "parte": "4d"
+    },
+    {
+     "id": "c4ripiega",
+     "titolo": "Ripiegare la vela",
+     "pagine": "80–81",
+     "widget": "ripiega",
+     "sezioni": [
+      {
+       "h": "I controlli",
+       "p": "Prima di riporre l'attrezzatura si controlla che il parapendio non abbia strappi, soprattutto sull'estradosso, ad esempio per i rovi; che i cordini non siano sfilacciati o tagliati; che i moschettoni che uniscono i cordini alle bretelle siano ben chiusi; che il cavo del freno non sia rovinato dallo sfregamento con la carrucola e sia legato alla maniglia con un nodo ben stretto."
+      },
+      {
+       "h": "La piegatura",
+       "p": "• Si distende la vela con l'estradosso verso il basso e si controlla che i cordini non abbiano nodi; si posano le bretelle all'altezza del cassone centrale.\n• Si ripiega portando le estremità verso il centro, sovrapponendo i cassoni, oppure cassone per cassone in due persone.\n• Si toglie l'aria rimasta partendo dal bordo d'uscita verso il bordo d'attacco.\n• Dal bordo d'uscita si ripiega in più parti fino alle dimensioni della sacca.\n\nLe easy bag, sacche leggere con cinghie che bloccano il bordo d'attacco, aiutano un rimessaggio ordinato."
+      },
+      {
+       "h": "Attenzione",
+       "p": "La vela non va lasciata al sole più del necessario: i raggi ultravioletti invecchiano il tessuto. Nessun rametto deve restare impigliato nei cordini; d'inverno si scuote via la neve; e si fa attenzione alle cavallette, che possono bucare il tessuto."
+      }
+     ],
+     "involo": "Piega sempre nello stesso modo: al prossimo decollo la vela si aprirà più ordinata e i cordini saranno già separati.",
+     "ricorda": "Prima i controlli, poi la piegatura dal bordo d'uscita. Poco sole, niente rametti né neve nella sacca.",
+     "parte": "4d"
+    }
+   ],
+   "domande": [
+    {
+     "d": "Quale pendio è più adatto ai primi voli?",
+     "r": [
+      "Ripido e corto",
+      "Dolce, regolare, controvento e con spazio per fermarsi",
+      "Qualsiasi pendio senza alberi",
+      "Uno con vento alle spalle"
+     ],
+     "ok": 1,
+     "spiega": "Una pendenza dolce e regolare permette di correggere gli errori e di fermarsi."
+    },
+    {
+     "d": "Perché le linee elettriche sono così pericolose in atterraggio?",
+     "r": [
+      "Perché attirano i fulmini",
+      "Perché sono sottili e difficili da vedere dall'alto",
+      "Perché creano termiche",
+      "Non sono pericolose"
+     ],
+     "ok": 1,
+     "spiega": "I cavi si vedono poco: vanno individuati da terra prima di volare."
+    },
+    {
+     "d": "Come si stende la vela prima del decollo?",
+     "r": [
+      "Piatta e dritta",
+      "Appallottolata",
+      "Ad arco, a ferro di cavallo, con il bordo d'attacco libero",
+      "Con l'estradosso in alto"
+     ],
+     "ok": 2,
+     "spiega": "Il centro si carica per primo e la vela sale dritta."
+    },
+    {
+     "d": "Chiudere il pettorale rende la vela:",
+     "r": [
+      "Più reattiva",
+      "Più stabile ma meno sensibile al peso",
+      "Più veloce",
+      "Più leggera"
+     ],
+     "ok": 1,
+     "spiega": "Un pettorale chiuso smorza i movimenti."
+    },
+    {
+     "d": "Quali sono i cinque controlli prima del decollo?",
+     "r": [
+      "Pilota, bretelle e cordini, vela, vento, spazio",
+      "Casco, guanti, scarpe, radio, telefono",
+      "Vela, sacca, imbrago, casco, variometro",
+      "Solo vento e spazio"
+     ],
+     "ok": 0,
+     "spiega": "Pilota, bretelle e cordini, vela, vento, spazio."
+    },
+    {
+     "d": "Sei troppo vicino alla vela al momento del gonfiaggio. Che cosa succede?",
+     "r": [
+      "Niente",
+      "I cordini sono molli e la vela sale in modo disordinato",
+      "La vela sale più in fretta",
+      "Decolli prima"
+     ],
+     "ok": 1,
+     "spiega": "La distanza giusta è con i cordini appena in tensione."
+    },
+    {
+     "d": "In pendenza, rispetto al piano, l'arco della vela durante il gonfiaggio è:",
+     "r": [
+      "Più lungo",
+      "Uguale",
+      "Più breve, perché la vela parte già più in alto",
+      "Inesistente"
+     ],
+     "ok": 2,
+     "spiega": "In piano circa 90°, in pendenza meno."
+    },
+    {
+     "d": "La vela si sposta a destra durante il gonfiaggio. Prima di tutto:",
+     "r": [
+      "Tiri il freno destro",
+      "Ti sposti sotto la vela, verso destra",
+      "Lasci tutto",
+      "Corri a sinistra"
+     ],
+     "ok": 1,
+     "spiega": "Prima ci si sposta sotto la vela, poi si dosa il freno opposto."
+    },
+    {
+     "d": "Serve una velocità all'aria di 25 km/h e c'è vento frontale di 10 km/h. Quanto devi correre?",
+     "r": [
+      "35 km/h",
+      "25 km/h",
+      "15 km/h",
+      "10 km/h"
+     ],
+     "ok": 2,
+     "spiega": "Corsa = 25 − 10 = 15 km/h."
+    },
+    {
+     "d": "Con vento sostenuto quale tecnica di decollo si usa di solito?",
+     "r": [
+      "Frontale con corsa lunga",
+      "Rovescio, con gonfiaggio dolce",
+      "Si decolla seduti",
+      "Nessuna"
+     ],
+     "ok": 1,
+     "spiega": "Guardando la vela la si controlla meglio mentre sale."
+    },
+    {
+     "d": "Al momento del distacco è corretto:",
+     "r": [
+      "Aggrapparsi alle bretelle",
+      "Frenare a fondo",
+      "Tenere le mani sui freni e dare solo una piccola frenata",
+      "Sedersi subito"
+     ],
+     "ok": 2,
+     "spiega": "Troppi freni fanno ricadere, le bretelle deformano la vela."
+    },
+    {
+     "d": "Abbassando i freni in volo dritto la vela:",
+     "r": [
+      "Accelera",
+      "Rallenta e i freni diventano più duri",
+      "Sale sempre",
+      "Vira"
+     ],
+     "ok": 1,
+     "spiega": "Più incidenza, meno velocità."
+    },
+    {
+     "d": "Guardando un punto a terra, lo vedi salire verso l'orizzonte. Significa che:",
+     "r": [
+      "Lo supererai",
+      "Ci arriverai esattamente",
+      "Non ci arriverai",
+      "Stai salendo"
+     ],
+     "ok": 2,
+     "spiega": "Se il punto sale, atterrerai prima."
+    },
+    {
+     "d": "Con vento frontale il cono di efficienza verso controvento:",
+     "r": [
+      "Si allunga",
+      "Si accorcia",
+      "Non cambia",
+      "Scompare"
+     ],
+     "ok": 1,
+     "spiega": "Il vento trascina il cono sottovento."
+    },
+    {
+     "d": "Con una virata inclinata di 60° la vela deve sostenere:",
+     "r": [
+      "La metà del peso",
+      "Lo stesso peso",
+      "Il doppio del peso (2 g)",
+      "Quattro volte il peso"
+     ],
+     "ok": 2,
+     "spiega": "1 / cos 60° = 2."
+    },
+    {
+     "d": "In virata, rispetto al volo dritto, la velocità di stallo:",
+     "r": [
+      "Diminuisce",
+      "Aumenta",
+      "Non cambia",
+      "Dipende solo dal vento"
+     ],
+     "ok": 1,
+     "spiega": "Il carico alare cresce: la vela stalla allo stesso angolo ma a velocità maggiore."
+    },
+    {
+     "d": "Perché la vela gira quando abbassi il freno destro?",
+     "r": [
+      "Il lato destro accelera",
+      "Il lato destro rallenta per l'aumento della resistenza",
+      "Il pilota spinge la vela",
+      "Il vento la spinge"
+     ],
+     "ok": 1,
+     "spiega": "Un lato più lento e uno più veloce fanno ruotare la vela."
+    },
+    {
+     "d": "Con vento alle spalle vicino al suolo il terreno scorre veloce. Cosa fai?",
+     "r": [
+      "Freni molto per rallentare",
+      "Giudichi la velocità dai freni e dal rumore dell'aria, non dal terreno",
+      "Acceleri",
+      "Chiudi gli occhi"
+     ],
+     "ok": 1,
+     "spiega": "Rispetto all'aria la velocità è la stessa: frenare per paura avvicina allo stallo."
+    },
+    {
+     "d": "Si atterra sempre:",
+     "r": [
+      "Con vento alle spalle",
+      "Controvento",
+      "Con vento laterale",
+      "Non importa"
+     ],
+     "ok": 1,
+     "spiega": "Controvento la velocità al suolo è minima."
+    },
+    {
+     "d": "Nell'attacco a C l'ordine delle fasi è:",
+     "r": [
+      "Finale, base, sottovento",
+      "Linea d'attacco, sottovento, base, finale",
+      "Base, finale, sottovento",
+      "Sottovento, finale, base"
+     ],
+     "ok": 1,
+     "spiega": "Come il circuito degli aerei."
+    },
+    {
+     "d": "Nell'attacco a 8 si deve:",
+     "r": [
+      "Avanzare a ogni otto",
+      "Fare cerchi sulla linea d'attacco",
+      "Restare sulla linea d'attacco girando sempre verso l'atterraggio",
+      "Fare virate molto strette"
+     ],
+     "ok": 2,
+     "spiega": "Così si vede sempre l'atterraggio e non si perde spazio."
+    },
+    {
+     "d": "In finale, a che altezza si affondano i freni?",
+     "r": [
+      "A 20 m",
+      "A 5 m",
+      "A circa mezzo metro",
+      "Dopo aver toccato terra"
+     ],
+     "ok": 2,
+     "spiega": "A 2–3 m si inizia a frenare, a mezzo metro si affonda."
+    },
+    {
+     "d": "Perché non bisogna lasciare la vela al sole più del necessario?",
+     "r": [
+      "Si scalda troppo",
+      "I raggi ultravioletti invecchiano il tessuto",
+      "Cambia colore e basta",
+      "Attira le cavallette"
+     ],
+     "ok": 1,
+     "spiega": "Gli UV invecchiano precocemente il tessuto."
+    }
+   ]
+  },
+  {
+   "id": "cap5",
+   "nome": "5 · Meteorologia",
+   "descrizione": "Aria, gradienti, termiche, nubi, vento, fronti e tempo: leggere il cielo per volare sicuri.",
+   "capitolo": 5,
+   "pagine": "82–127",
+   "stato": "pubblicato",
+   "revisore": "",
+   "parti": [
+    {
+     "id": "5a",
+     "nome": "5A · L'aria",
+     "pagine": "82–87"
+    },
+    {
+     "id": "5b",
+     "nome": "5B · Gradienti e stabilità",
+     "pagine": "87–95"
+    },
+    {
+     "id": "5c",
+     "nome": "5C · Le ascendenze",
+     "pagine": "96–99"
+    },
+    {
+     "id": "5d",
+     "nome": "5D · Le nubi",
+     "pagine": "99–107"
+    },
+    {
+     "id": "5e",
+     "nome": "5E · Il vento",
+     "pagine": "107–120"
+    },
+    {
+     "id": "5f",
+     "nome": "5F · Masse d'aria e tempo",
+     "pagine": "120–127"
+    }
+   ],
+   "schede": [
+    {
+     "id": "c5atmosfera",
+     "titolo": "Gli strati dell'atmosfera",
+     "pagine": "82",
+     "widget": "atmosfera",
+     "sezioni": [
+      {
+       "h": "Un involucro a strati",
+       "p": "L'atmosfera è l'involucro di gas che circonda la Terra. Si divide in strati con caratteristiche diverse, distinti soprattutto da come cambia la temperatura salendo."
+      },
+      {
+       "h": "La troposfera",
+       "p": "È lo strato a contatto con il suolo e quello in cui voliamo. Contiene quasi tutto il vapore acqueo: qui si formano le nubi, i venti e i fenomeni meteorologici. Il suo limite superiore va da circa 8000 m ai poli a 16000 m all'equatore e si alza con l'alta pressione, si abbassa con la bassa. Salendo la temperatura cala in media di 6,5 °C ogni mille metri."
+      },
+      {
+       "h": "Più in alto",
+       "p": "Oltre la tropopausa, uno strato a temperatura costante, c'è la stratosfera: la temperatura torna a salire fino a circa 50000 m. Poi la mesosfera, dove scende di nuovo, e oltre gli 80000 m la termosfera, dove risale e si formano le aurore boreali."
+      }
+     ],
+     "involo": "Tutto quello che conta per il volo libero succede nei primi chilometri della troposfera: è lì che nascono termiche, nubi e venti.",
+     "ricorda": "Voliamo nella troposfera, dove c'è il vapore acqueo e nasce il meteo. Salendo la temperatura cala in media di 6,5 °C ogni 1000 m.",
+     "parte": "5a"
+    },
+    {
+     "id": "c5pressione",
+     "titolo": "La pressione atmosferica",
+     "pagine": "83",
+     "widget": "pressquota",
+     "sezioni": [
+      {
+       "h": "Il peso dell'aria",
+       "p": "La pressione atmosferica è il peso della colonna d'aria che sta sopra una superficie. È la pressione che tiene gonfio un palloncino e che agisce su tutto ciò che si trova sulla Terra, anche sul nostro corpo."
+      },
+      {
+       "h": "Come si misura",
+       "p": "Si misura con il barometro. Torricelli la misurò con un tubo pieno di mercurio capovolto in una vaschetta: il mercurio scende finché il suo peso eguaglia la pressione dell'aria esterna. Per questo si parla di millimetri di mercurio; oggi si usano gli ettopascal (hPa), che equivalgono ai vecchi millibar. In condizioni standard, al livello del mare, la pressione è di 1013,25 hPa."
+      },
+      {
+       "h": "Pressione e quota",
+       "p": "La pressione cambia continuamente sulla superficie terrestre, con le stagioni, i cicloni e gli anticicloni, e genera i venti. Per noi conta soprattutto come cambia con la quota: salendo la colonna d'aria sopra di noi è più corta e la pressione diminuisce. A circa 5500 m è la metà di quella al mare. È il gradiente barico verticale."
+      }
+     ],
+     "involo": "L'altimetro del tuo strumento misura proprio la pressione e la trasforma in quota: per questo va regolato prima del volo.",
+     "ricorda": "La pressione è il peso dell'aria sopra di noi: 1013 hPa al mare, circa la metà a 5500 m.",
+     "parte": "5a"
+    },
+    {
+     "id": "c5calore",
+     "titolo": "Temperatura e calore",
+     "pagine": "84–85",
+     "widget": "calore",
+     "sezioni": [
+      {
+       "h": "Temperatura non è calore",
+       "p": "La temperatura misura lo stato termico di un corpo; il caldo e il freddo sono sensazioni soggettive. Noi usiamo i gradi Celsius: 0 °C è il ghiaccio che fonde, 100 °C l'acqua che bolle. Quando un corpo riceve calore, senza cambiare stato, la sua temperatura aumenta."
+      },
+      {
+       "h": "Quattro modi di passare",
+       "p": "• Irraggiamento: il sole scalda il suolo con le sue onde. Circa il 70% dell'energia è assorbita dalla Terra, il resto è riflesso. L'aria attraversata dai raggi quasi non si scalda. Sabbia, asfalto e rocce si scaldano molto; l'acqua poco.\n• Conduzione: per contatto tra corpi a temperature diverse. L'aria è un pessimo conduttore: si scalda solo nello strato che tocca il suolo.\n• Convezione: masse d'aria scaldate salgono e portano il calore in alto.\n• Avvezione: masse d'aria si spostano in orizzontale e portano il calore altrove."
+      },
+      {
+       "h": "Giorno e notte",
+       "p": "Durante il giorno il suolo riceve più energia di quanta ne emette e si scalda; dopo il tramonto la cede e si raffredda. Anche l'inclinazione dei raggi conta: d'estate il sole è più alto e scalda di più, anche se è più lontano."
+      }
+     ],
+     "involo": "È per questo che le termiche nascono dal suolo e non dall'aria: il sole scalda il terreno, e il terreno scalda l'aria che lo tocca.",
+     "ricorda": "Il sole scalda il suolo (irraggiamento), il suolo scalda l'aria a contatto (conduzione), l'aria calda sale (convezione) o si sposta (avvezione).",
+     "parte": "5a"
+    },
+    {
+     "id": "c5umidita",
+     "titolo": "L'umidità",
+     "pagine": "85–87",
+     "widget": "umidita",
+     "sezioni": [
+      {
+       "h": "Vapore invisibile",
+       "p": "L'umidità è la quantità di acqua presente nell'aria sotto forma di vapore. Il vapore è un gas incolore e inodore: non si vede. Quello che vediamo, le nuvole, la nebbia, il fiato d'inverno, è già acqua allo stato liquido, in goccioline sospese."
+      },
+      {
+       "h": "Tre definizioni",
+       "p": "• Umidità specifica: grammi di vapore in un chilogrammo di aria umida.\n• Umidità assoluta: grammi di vapore in un metro cubo di aria umida.\n• Umidità relativa: il rapporto tra il vapore contenuto e il massimo che quell'aria, a quella temperatura e pressione, potrebbe contenere."
+      },
+      {
+       "h": "Il massimo dipende dalla temperatura",
+       "p": "L'aria non può contenere vapore all'infinito. Più è fredda, meno ne contiene: a 1000 hPa un chilo d'aria contiene al massimo circa 1,8 g di vapore a −10 °C, 3,8 g a 0 °C, 7,8 g a 10 °C e 28 g a 30 °C. Se raffreddi un'aria con 3,8 g di vapore, la sua umidità relativa sale: 13,6% a 30 °C, 48,7% a 10 °C, 100% a 0 °C. Al 100% l'aria è satura e il vapore in eccesso diventa acqua.\n\nPer questo il vetro freddo di una finestra si appanna: l'aria a contatto si raffredda e il vapore condensa. E per questo in sauna, aria molto calda ma secca, si sopportano temperature che nel bagno turco, saturo, sarebbero insopportabili."
+      }
+     ],
+     "involo": "Le nubi si formano proprio così: una bolla d'aria che sale si raffredda, la sua umidità relativa cresce fino al 100% e il vapore condensa.",
+     "ricorda": "Umidità relativa = vapore contenuto / vapore massimo. Raffreddando l'aria sale fino al 100%: satura, condensa.",
+     "parte": "5a"
+    },
+    {
+     "id": "c5gradtermico",
+     "titolo": "Il gradiente termico verticale",
+     "pagine": "87–88",
+     "widget": "gradtermico",
+     "sezioni": [
+      {
+       "h": "Dall'asfalto in su",
+       "p": "D'estate, avvicinando la mano all'asfalto, si sente un forte calore; sollevandola di qualche decina di centimetri il caldo diminuisce molto. La variazione della temperatura con la quota si chiama gradiente termico verticale: è fortissimo nei primi metri dal suolo e più graduale salendo."
+      },
+      {
+       "h": "Perché l'aria si raffredda salendo",
+       "p": "Il terreno si scalda per irraggiamento, l'aria per conduzione, solo dove tocca il suolo. Essendo un cattivo conduttore, non riesce a trasmettere il calore agli strati più alti: allontanandosi dalla fonte di calore la temperatura cala."
+      },
+      {
+       "h": "Un valore che cambia",
+       "p": "Tra la superficie e il limite della troposfera, a circa 10000 m, ci sono in media 65 °C di differenza: il gradiente medio è di 0,65 °C ogni 100 m. Ma è una media: nel corso della giornata e con il tempo può valere 0,5, 1 o 1,2 °C ogni 100 m, oppure invertirsi, con la temperatura che aumenta salendo. È l'inversione termica."
+      }
+     ],
+     "involo": "Il gradiente termico verticale è il dato che decide se la giornata sarà termica o tranquilla: lo vedremo nelle prossime schede.",
+     "ricorda": "Gradiente termico verticale: quanto cala la temperatura salendo. In media 0,65 °C ogni 100 m, ma cambia molto.",
+     "parte": "5b"
+    },
+    {
+     "id": "c5adiabatico",
+     "titolo": "Il gradiente adiabatico secco",
+     "pagine": "88–89",
+     "widget": "adiabatico",
+     "sezioni": [
+      {
+       "h": "Una bolla che sale",
+       "p": "Quando una massa d'aria sale incontra pressioni sempre minori: si espande e, espandendosi, si raffredda. Se scende, viene compressa e si scalda. Avviene senza scambiare calore con l'aria intorno, perché l'aria è un cattivo conduttore e il movimento è rapido: è una trasformazione adiabatica."
+      },
+      {
+       "h": "Un grado ogni cento metri",
+       "p": "Finché l'aria non è satura, cioè con umidità relativa sotto il 100%, il raffreddamento vale 1 °C ogni 100 m di salita: è il gradiente adiabatico secco. Scendendo, la stessa massa si scalda di 1 °C ogni 100 m."
+      },
+      {
+       "h": "La scala e l'ascensore",
+       "p": "Il gradiente termico verticale è come salire una scala infinita fermandosi ogni 100 m a misurare la temperatura dell'aria ferma: valori diversi a seconda delle condizioni. Il gradiente adiabatico secco è come salire in ascensore dentro la bolla: misuri la bolla stessa, e cala sempre di 1 °C ogni 100 m."
+      }
+     ],
+     "involo": "Confrontare i due gradienti, quello dell'aria intorno e quello della bolla, è la chiave per capire se una termica salirà poco o molto.",
+     "ricorda": "Una bolla non satura che sale si raffredda di 1 °C ogni 100 m (adiabatico secco); scendendo si scalda allo stesso modo.",
+     "parte": "5b"
+    },
+    {
+     "id": "c5bolla",
+     "titolo": "Nasce una bolla",
+     "pagine": "89–90",
+     "widget": "bolla",
+     "sezioni": [
+      {
+       "h": "Terreni diversi",
+       "p": "Il suolo si scalda per irraggiamento, ma non tutti i terreni allo stesso modo. Un prato si scalda meno di una strada o di una spiaggia; rocce e asfalto assorbono i raggi e diventano molto più caldi di boschi, prati o acqua, dove una parte del calore si spende per far evaporare l'acqua."
+      },
+      {
+       "h": "L'aria si stacca",
+       "p": "L'aria a contatto con le rocce si scalda di più: diventa più leggera, perché meno densa, e si dilata. Quando ha raccolto abbastanza energia si stacca dal suolo e comincia a salire: è una bolla. Il suo posto viene preso dall'aria più fredda del prato, che a sua volta comincia a scaldarsi."
+      },
+      {
+       "h": "Mattina e mezzogiorno",
+       "p": "Nelle prime ore la differenza tra i terreni è piccola: la bolla si stacca solo quando è diventata grande e sale lentamente. Con il passare delle ore le rocce si scaldano molto più del prato: le bolle si staccano più piccole, più veloci e più frequenti."
+      }
+     ],
+     "involo": "Quando, d'estate, sopra l'asfalto o le rocce vedi l'aria «tremolare», stai vedendo aria più calda e meno densa che sta per staccarsi.",
+     "ricorda": "Terreni diversi si scaldano in modo diverso. L'aria sul terreno più caldo si stacca in bolle: grandi e lente al mattino, piccole e veloci più tardi.",
+     "parte": "5b"
+    },
+    {
+     "id": "c5stato",
+     "titolo": "Il diagramma di stato",
+     "pagine": "90–92",
+     "widget": "stato:base",
+     "sezioni": [
+      {
+       "h": "Due rette su un grafico",
+       "p": "Per capire fin dove salirà una bolla si usa il diagramma di stato: sull'asse verticale la quota, su quello orizzontale la temperatura. La bolla, che si raffredda di 1 °C ogni 100 m, è una retta inclinata; l'aria intorno, con il suo gradiente termico verticale, è un'altra retta, più o meno inclinata."
+      },
+      {
+       "h": "Finché è più calda, sale",
+       "p": "La velocità di salita dipende dalla differenza di temperatura tra la bolla e l'aria intorno. Finché la bolla è più calda continua a salire; quando le temperature si eguagliano raggiunge la quota di equilibrio termico e si ferma."
+      },
+      {
+       "h": "Ore 10 e ore 12",
+       "p": "• Ore 10, tarda primavera: la bolla si stacca a 20 °C, l'aria è a 18 °C e si raffredda di 0,5 °C ogni 100 m. La differenza diminuisce salendo: a 400 m le temperature sono uguali e la bolla si ferma. È una situazione stabile.\n• Ore 12: il gradiente è di 1,2 °C nei primi 300 m, 1 °C fino a 500 m e 0,2 °C oltre. Nei primi 300 m la differenza cresce e la bolla accelera (instabilità); tra 300 e 500 m resta costante (indifferenza); oltre diminuisce (stabilità), fino all'equilibrio a poco più di 800 m."
+      }
+     ],
+     "involo": "Nella grafica scegli «Prova tu» e cambia il gradiente: sotto 1 °C ogni 100 m la bolla prima o poi si ferma; sopra, continua a salire.",
+     "ricorda": "La bolla sale finché è più calda dell'aria intorno. Si ferma alla quota di equilibrio, dove le due rette si incrociano.",
+     "parte": "5b"
+    },
+    {
+     "id": "c5stabilita",
+     "titolo": "Stabilità, instabilità, indifferenza",
+     "pagine": "91–95",
+     "widget": "stabilita",
+     "sezioni": [
+      {
+       "h": "Il confronto decisivo",
+       "p": "Tutto dipende dal gradiente termico verticale dell'aria intorno, confrontato con quello adiabatico secco della bolla, 1 °C ogni 100 m:\n• sotto 1 °C ogni 100 m: stabilità. La bolla si raffredda più dell'aria intorno, rallenta e si ferma.\n• sopra 1 °C ogni 100 m: instabilità. La bolla si raffredda meno dell'aria intorno e accelera.\n• uguale a 1 °C ogni 100 m: indifferenza. La bolla resta dove si trova."
+      },
+      {
+       "h": "Come una pallina",
+       "p": "È come una pallina: in fondo a una conca, se la sposti torna al suo posto (stabile); in cima a un dosso, se la sposti rotola via (instabile); su un piano resta dove la metti (indifferente)."
+      },
+      {
+       "h": "Con il vento sul pendio",
+       "p": "Lo stesso vale per l'aria spinta dal vento contro una collina. Se c'è stabilità la massa che sale scopre di essere più fredda e pesante dell'aria intorno e scende di nuovo. Se c'è indifferenza resta alla quota raggiunta. Se c'è instabilità, più calda e leggera, continua a salire sempre più veloce. Nella realtà il gradiente nei primi metri dal suolo è molto più forte e cambia da luogo a luogo, ma il principio resta questo."
+      }
+     ],
+     "involo": "Una giornata stabile è tranquilla e adatta ai primi voli; una giornata instabile regala termiche forti ma anche turbolenza.",
+     "ricorda": "Gradiente < 1 °C/100 m: stabile. > 1 °C/100 m: instabile. = 1 °C/100 m: indifferente.",
+     "parte": "5b"
+    },
+    {
+     "id": "c5stratolimite",
+     "titolo": "Suolo uniforme e strato limite",
+     "pagine": "93–94",
+     "widget": "stratolimite",
+     "sezioni": [
+      {
+       "h": "Quando il suolo è tutto uguale",
+       "p": "Su grandi distese di prati o pianure uniformi mancano le differenze di temperatura che fanno staccare le bolle. L'aria si scalda per conduzione negli strati vicini al suolo: d'estate, a pochi centimetri da terra, si possono superare i 60 °C, ma già a mezzo metro la temperatura è molto più bassa."
+      },
+      {
+       "h": "Lo strato limite termico",
+       "p": "Questo strato d'aria calda incollato al terreno si chiama strato limite termico. Avrebbe la forza per salire, ma non c'è aria più pesante attorno a spingerlo e sopra c'è aria più fredda: resta intrappolato, come un palloncino d'elio tenuto fermo da una mano."
+      },
+      {
+       "h": "Il vento e il trampolino",
+       "p": "Servono due fattori: il vento, che sposta lo strato, e un ostacolo, una fila d'alberi, una collinetta o un gruppo di case, che fa da trampolino e lo costringe a staccarsi. Con vento debole si formano bolle periodiche a ridosso dell'ostacolo; con sole forte una corrente quasi continua. Se però il vento è troppo forte, oltre i 25 km/h, l'aria non ha il tempo di scaldarsi e scorre via senza formare termiche."
+      }
+     ],
+     "involo": "In pianura cerca le termiche sottovento a un bosco, a una collina o a un paese: sono i trampolini dello strato caldo.",
+     "ricorda": "Su suolo uniforme l'aria calda resta incollata a terra. Il vento la spinge contro un ostacolo che la fa staccare.",
+     "parte": "5b"
+    },
+    {
+     "id": "c5termica",
+     "titolo": "La termica",
+     "pagine": "96",
+     "widget": "termica",
+     "sezioni": [
+      {
+       "h": "Una colonna d'aria che sale",
+       "p": "Con l'aumento del sole le bolle si susseguono una dopo l'altra fino a formare una vera colonna d'aria ascendente: la termica. La si può immaginare come un cilindro d'aria calda largo da qualche decina a qualche centinaio di metri."
+      },
+      {
+       "h": "Il core e i bordi",
+       "p": "L'ascendenza più forte è al centro, nel core; verso i bordi diminuisce e si trasforma in turbolenza o addirittura in discendenza, dove l'aria che scende sostituisce quella che sale. Spesso la termica ruota su sé stessa, «avvitandosi» nell'aria, ma il verso non è definito."
+      },
+      {
+       "h": "Quanto sale",
+       "p": "Alle nostre latitudini, in condizioni normali, una termica sale a 3–5 metri al secondo. Può arrivare a 6–8 m/s su zone aride e pendii esposti, e superare i 12 m/s sotto le nuvole temporalesche. Nelle ore calde i dust devil, piccoli vortici di polvere, mostrano la termica: in decollo possono scompigliare vele e maniche a vento e indicano turbolenza."
+      }
+     ],
+     "involo": "Quando entri in una termica senti prima i bordi turbolenti, poi una spinta decisa: è il core. Lì si gira.",
+     "ricorda": "La termica è una colonna d'aria calda: forte al centro, turbolenta o discendente ai bordi. Normalmente 3–5 m/s.",
+     "parte": "5c"
+    },
+    {
+     "id": "c5segnali",
+     "titolo": "Riconoscere una termica",
+     "pagine": "97",
+     "widget": "segnali",
+     "sezioni": [
+      {
+       "h": "La natura ci aiuta",
+       "p": "L'aria non si vede, ma la natura offre molti segnali. Falchi e rondini sono particolarmente interessati alle termiche: i falchi le sfruttano per veleggiare e cacciare; dove le rondini si addensano numerose volando su e giù, quasi certamente una corrente trascina con sé moscerini e insetti."
+      },
+      {
+       "h": "Altri segnali",
+       "p": "• Il vento al suolo che converge da più direzioni verso un punto: lì c'è l'innesco di una termica.\n• Cumuli in formazione, con base piatta e contorni netti, che si gonfiano: sotto c'è una termica.\n• Foglie secche o erba che incontri in volo: sono state strappate dal suolo dalla corrente in cui stai salendo."
+      },
+      {
+       "h": "Il terreno",
+       "p": "Anche il terreno aiuta: sabbia o rocce circondate da alberi, pendii assolati, una chiazza d'erba circondata dalla neve. Conta meno la temperatura raggiunta che la differenza tra terreni vicini."
+      }
+     ],
+     "involo": "In volo guarda sempre gli uccelli e gli altri piloti: una vela che sale è il segnale più affidabile che c'è.",
+     "ricorda": "Rondini, falchi, cumuli, foglie in volo, vento convergente, terreni contrastati: sono i segnali di una termica.",
+     "parte": "5c"
+    },
+    {
+     "id": "c5ciclo",
+     "titolo": "Il ciclo termico",
+     "pagine": "96–97",
+     "widget": "ciclo",
+     "sezioni": [
+      {
+       "h": "Le termiche vanno a cicli",
+       "p": "Spesso la termica non è continua: la colonna d'aria ha delle interruzioni. Ogni massa d'aria ascendente ha un inizio, un corpo e una fine, e prima del ciclo successivo passa qualche minuto."
+      },
+      {
+       "h": "Si vede in decollo",
+       "p": "Il ciclo si nota bene sui pendii di decollo: la manica a vento, che indicava una debole ascendenza, si solleva per una corrente più intensa che dura per un po', poi torna a calare."
+      },
+      {
+       "h": "Come usarlo",
+       "p": "Conviene decollare all'inizio di un ciclo, quando la corrente si rinforza, per essere portati subito in alto. Decollare alla fine, quando cala, significa spesso trovarsi in aria senza ascendenza, o in discendenza."
+      }
+     ],
+     "involo": "In decollo osserva qualche ciclo prima di gonfiare: capirai quanto dura la pausa e quanto il corpo della termica.",
+     "ricorda": "Le termiche arrivano a cicli: inizio, corpo, fine e pausa. Si decolla all'inizio del ciclo.",
+     "parte": "5c"
+    },
+    {
+     "id": "c5termodin",
+     "titolo": "Dinamica e termodinamica",
+     "pagine": "97–98",
+     "widget": "termodin",
+     "sezioni": [
+      {
+       "h": "La dinamica di pendio",
+       "p": "Quando il vento incontra un rilievo deve aggirarlo o sormontarlo. La parte che risale il pendio crea un'ascendenza dinamica, la cui forza dipende dall'intensità del vento, dalla pendenza e dalla forma del monte. Il parapendio può sfruttarla volando avanti e indietro lungo il pendio."
+      },
+      {
+       "h": "La termodinamica",
+       "p": "Spesso al vento si aggiunge il sole: l'aria calda a contatto con il versante assolato, le termiche che nascono alla base del rilievo e il vento che le spinge contro il pendio. È la termodinamica, un'ascendenza nata dalla somma dei due fattori."
+      },
+      {
+       "h": "Bolle o colonne",
+       "p": "A seconda della stabilità dell'aria la termodinamica si presenta come bolle o come colonne, e può superare o meno la vetta. Se il pendio ha forti discontinuità, la corrente si può staccare dal rilievo e continuare a salire per conto suo, mentre altra aria segue il pendio; tra le due ci possono essere discendenze o turbolenze."
+      }
+     ],
+     "involo": "Nella dinamica resta sempre davanti al pendio, sopravvento, e non scendere mai dietro la cresta: lì l'aria scende.",
+     "ricorda": "Dinamica: il vento risale il pendio. Termodinamica: vento e sole insieme. Si vola sopravvento, mai dietro la cresta.",
+     "parte": "5c"
+    },
+    {
+     "id": "c5sottovento",
+     "titolo": "Termiche di sottovento",
+     "pagine": "98–99",
+     "widget": "sottovento",
+     "sezioni": [
+      {
+       "h": "Dietro il monte",
+       "p": "Normalmente, quando un pendio è investito dal vento, la parte sottovento è soggetta a rotori e non è volabile. Ma se il vento è debole e il pendio sottovento è assolato, si possono creare termiche che permettono il decollo e il proseguimento del volo."
+      },
+      {
+       "h": "Facili, poi turbolente",
+       "p": "Queste termiche sono spesso intense e facili da sfruttare, ma quando arrivano vicino alla sommità del monte incontrano il vento meteo e i suoi vortici: diventano molto turbolente e il loro sfruttamento è difficile, a volte impossibile."
+      },
+      {
+       "h": "Il caso dell'onda",
+       "p": "Se il vento genera un moto ondulatorio, la discesa dell'onda può arrivare sul pendio sopravvento della valle successiva, dove ti aspetteresti ascendenza: lì ci sarà discendenza. Sul pendio sottovento, invece, può nascere una termica. Bisogna stare lontani dal pendio, soprattutto vicino alla cima, per evitare chiusure vicino al terreno."
+      }
+     ],
+     "involo": "Volare sottovento è materia per piloti esperti: per chi impara, il pendio sottovento in una giornata con vento meteo è semplicemente da evitare.",
+     "ricorda": "Con vento debole e sole, sottovento possono nascere termiche: forti e facili in basso, turbolente vicino alla cima.",
+     "parte": "5c"
+    },
+    {
+     "id": "c5nube",
+     "titolo": "Come nasce una nube",
+     "pagine": "99",
+     "widget": "nube",
+     "sezioni": [
+      {
+       "h": "La bolla diventa satura",
+       "p": "Una bolla d'aria calda si stacca dal suolo e sale, raffreddandosi di 1 °C ogni 100 m. Il vapore contenuto resta lo stesso, ma la quantità massima che l'aria può contenere diminuisce con la temperatura: l'umidità relativa sale."
+      },
+      {
+       "h": "Il punto di rugiada",
+       "p": "Se la bolla prosegue la salita, prima o poi l'umidità relativa arriva al 100%: l'aria è satura. La temperatura a cui succede si chiama punto di rugiada. Da lì in poi ogni ulteriore raffreddamento trasforma il vapore in eccesso in minuscole goccioline: nasce il cumulo."
+      },
+      {
+       "h": "La base piatta",
+       "p": "Tutte le bolle di una zona raggiungono il punto di rugiada più o meno alla stessa quota: per questo i cumuli hanno la base piatta e alla stessa altezza. In condizioni di instabilità la bolla continua a salire e la nube si sviluppa in verticale insieme a lei."
+      }
+     ],
+     "involo": "Una regola pratica per stimare la base dei cumuli: circa 125 m per ogni grado di differenza tra temperatura al suolo e temperatura di rugiada. È una stima, non una misura.",
+     "ricorda": "La bolla sale, si raffredda, arriva al punto di rugiada: il vapore condensa e nasce il cumulo, con la base piatta.",
+     "parte": "5d"
+    },
+    {
+     "id": "c5saturo",
+     "titolo": "Il gradiente adiabatico saturo",
+     "pagine": "100–101",
+     "widget": "stato:saturo",
+     "sezioni": [
+      {
+       "h": "Il calore latente",
+       "p": "Per far bollire l'acqua bisogna darle calore; quando il vapore torna liquido, lo stesso calore viene restituito. È il calore latente di condensazione. Dentro la nube il vapore che condensa cede calore alla bolla."
+      },
+      {
+       "h": "Meno di un grado",
+       "p": "Dentro la nube la bolla continua a raffreddarsi salendo, ma in parte si riscalda con il calore latente: il raffreddamento è minore. È il gradiente adiabatico saturo, che vale tra 0,5 e 0,8 °C ogni 100 m. Non è costante: è più basso quando fa caldo e l'aria contiene molto vapore, più alto quando fa freddo."
+      },
+      {
+       "h": "Instabilità selettiva",
+       "p": "Dato che dentro la nube la bolla si raffredda meno, la differenza con l'aria intorno può aumentare: la bolla accelera. L'atmosfera può essere stabile per la bolla secca e instabile per quella satura: si dice selettivamente instabile. All'interno della nube la massa d'aria sale con più vigore, e per questo sotto certe nubi in forte sviluppo le termiche diventano particolarmente intense."
+      }
+     ],
+     "involo": "Nella grafica sposta la quota del punto di rugiada: sopra la base della nube la retta della bolla si piega e la bolla accelera.",
+     "ricorda": "Dentro la nube la bolla si raffredda meno (0,5–0,8 °C ogni 100 m): può accelerare. Attenzione alle termiche sotto nubi in sviluppo.",
+     "parte": "5d"
+    },
+    {
+     "id": "c5nubi",
+     "titolo": "I generi di nubi",
+     "pagine": "102–105",
+     "widget": "nubi",
+     "sezioni": [
+      {
+       "h": "Dieci generi",
+       "p": "Si distinguono dieci generi di nubi, in base alla quota e alla forma.\n• Per quota: nubi basse (0–3000 m), medie (2000–6000 m), alte (da 5000 m al limite della troposfera) e a sviluppo verticale, che possono occupare tutti e tre i livelli.\n• Per forma, il suffisso: cumulo se fatte di ammassi e protuberanze; strato se sono coltri; cirro se filamentose."
+      },
+      {
+       "h": "Alte e medie",
+       "p": "• Cirri: spennellate bianche di ghiaccio, possono annunciare una perturbazione.\n• Cirrostrati: velo sottile con l'alone attorno al sole.\n• Cirrocumuli: piccoli fiocchi bianchi in file.\n• Altocumuli: il «cielo a pecorelle».\n• Altostrati: strato grigio-azzurro che vela il sole, all'arrivo di una perturbazione."
+      },
+      {
+       "h": "Basse e verticali",
+       "p": "• Strati: nebbia sospesa in quota, a volte pioviggine.\n• Stratocumuli: ammassi grigi tondeggianti, raramente pioggia.\n• Nembostrati: spessi e scuri, pioggia o neve continue.\n• Cumuli e cumulonembi: le nubi a sviluppo verticale, legate alle termiche.\n\nLe nubi stratificate, alte, medie o basse, non generano correnti ascensionali e non sono interessanti per il volo libero."
+      }
+     ],
+     "involo": "Prima di ogni volo alza gli occhi e prova a dare un nome alle nubi che vedi: è il primo bollettino meteo, ed è gratis.",
+     "ricorda": "Basse, medie, alte e a sviluppo verticale; cumulo, strato, cirro. Per il volo contano cumuli e cumulonembi.",
+     "parte": "5d"
+    },
+    {
+     "id": "c5cumulo",
+     "titolo": "La vita del cumulo",
+     "pagine": "105",
+     "widget": "cumulo",
+     "sezioni": [
+      {
+       "h": "Il cumulo del bel tempo",
+       "p": "Il cumulo ha contorni netti, protuberanze a cavolfiore, colore bianco e base piatta, che diventa più scura con lo sviluppo. Si forma nelle giornate di bel tempo, spesso a ridosso dei rilievi, quando le masse d'aria ascendenti raggiungono il punto di rugiada."
+      },
+      {
+       "h": "Le fasi",
+       "p": "• Cumulus humilis: appena nato, piccolo e bianco; le termiche sono ancora deboli.\n• Cumulus mediocris: debole sviluppo verticale e protuberanze più marcate, senza precipitazioni.\n• Cumulus congestus: base piatta, scura ed estesa, forti protuberanze che si gonfiano. Può dare precipitazioni.\n• Dissolvimento: la forma si rovescia, vertice in basso e base in alto, contorni sfrangiati."
+      },
+      {
+       "h": "Leggere il cumulo",
+       "p": "Il cumulo vive grazie alla termica sottostante: osservarlo dice in che fase si trova e se conviene andarci sotto o cercarne un altro. In crescita ha forma triangolare con la base in basso e contorni netti; dal basso lo vedi allargarsi, di lato vedi le protuberanze gonfiarsi. Sotto un congestus la termica può essere molto intensa e diventare più forte avvicinandosi alla base: si resta ai margini laterali, lontano dalla base e dalla zona centrale."
+      }
+     ],
+     "involo": "Non salire mai fino alla base di un cumulo in forte crescita: dentro la nube non vedi niente e l'ascendenza può diventare più forte di quanto riesci a contrastare.",
+     "ricorda": "Humilis, mediocris, congestus, dissolvimento. Sotto un cumulo in crescita c'è una termica; sotto un congestus si resta lontani dalla base.",
+     "parte": "5d"
+    },
+    {
+     "id": "c5cumulonembo",
+     "titolo": "Il cumulonembo",
+     "pagine": "106–107",
+     "widget": "cumulonembo",
+     "sezioni": [
+      {
+       "h": "La nube del temporale",
+       "p": "Il cumulonembo ha un enorme sviluppo verticale, a forma di torre: bianco lucente sui lati illuminati dal sole, grigio scuro alla base, con la cima a incudine fatta di cristalli di ghiaccio. È la nube del temporale, associata a forte instabilità."
+      },
+      {
+       "h": "Le fasi",
+       "p": "• Formazione: dal cumulo congesto, grosse bolle salgono all'interno fino a 30 m/s; attorno nasce una corrente di compenso che scende.\n• Maturità: ghiaccio e grandine si ingrossano e cadono, con correnti discendenti violente accanto a quelle ascendenti; la cima si carica positivamente e la base negativamente, generando fulmini improvvisi.\n• Dissolvimento: la discendenza si estende a tutta la nube, le precipitazioni diminuiscono e la pioggia può evaporare prima del suolo, la virga, creando discendenze fredde e violente."
+      },
+      {
+       "h": "Sotto il temporale",
+       "p": "Con vento, nella parte sopravvento le precipitazioni sono intense, poi arriva la grandine con forti discendenze; nella parte sottovento l'ascendenza continua anche per il fronte d'aria fredda che si incunea sotto l'aria calda. Persino gli aerei evitano i cumulonembi: un parapendio verrebbe risucchiato nella nube, con conseguenze quasi sempre fatali."
+      }
+     ],
+     "involo": "Durante il volo continua a «leggere il cielo». Ai primi segni di un cumulo che degenera in cumulonembo, allontanati e atterra: non aspettare.",
+     "ricorda": "Il cumulonembo è il temporale: ascendenze e discendenze violente, grandine, fulmini. Va evitato sempre, e si atterra ai primi segni.",
+     "parte": "5d"
+    },
+    {
+     "id": "c5sottocumulo",
+     "titolo": "Dove cercare l'ascendenza sotto il cumulo",
+     "pagine": "107",
+     "widget": "sottocumulo",
+     "sezioni": [
+      {
+       "h": "Non proprio sotto",
+       "p": "Un cielo con cumuli è un buon segno: indica instabilità e termiche. Ma la termica non si trova esattamente sotto il centro della nube: è un po' spostata, a seconda della posizione del sole, della direzione e dell'intensità del vento."
+      },
+      {
+       "h": "Tre regole",
+       "p": "• Quando il vento arriva dalla stessa parte del sole, l'ascendenza va cercata sopravvento alla nube.\n• Quando sole e vento arrivano da direzioni diverse, va cercata sopravvento lungo la bisettrice dell'angolo tra la direzione del vento e la linea che va dalla nube al sole.\n• Quando sole e vento sono opposti, va cercata al centro della nube."
+      },
+      {
+       "h": "Regole, non certezze",
+       "p": "Sono indicazioni generali ma utili: il punto esatto lo trovi con il variometro e con l'osservazione degli altri piloti e degli uccelli."
+      }
+     ],
+     "involo": "Avvicinandoti a un cumulo, puntalo dal lato sopravvento: se trovi la termica, sei già nella posizione giusta per non essere portato sotto la nube.",
+     "ricorda": "Sole e vento dalla stessa parte: sopravvento. Da direzioni diverse: lungo la bisettrice. Opposti: al centro.",
+     "parte": "5d"
+    },
+    {
+     "id": "c5rosa",
+     "titolo": "Il vento e la rosa dei venti",
+     "pagine": "107–108",
+     "widget": "rosa",
+     "sezioni": [
+      {
+       "h": "Che cos'è il vento",
+       "p": "Il vento è un movimento d'aria orizzontale generato da differenze di pressione. Il suolo si scalda in modo non uniforme e l'aria a contatto diventa più o meno densa: si formano zone di alta e di bassa pressione, e l'aria si muove dalle alte verso le basse per ristabilire l'equilibrio."
+      },
+      {
+       "h": "Da dove viene",
+       "p": "Il vento si indica con la direzione da cui proviene e con la velocità. Per la direzione si usano i gradi della bussola: nord 0° (o 360°), est 90°, sud 180°, ovest 270°. Un vento da nord-est è da 45°, uno da sud sud-ovest da circa 200°."
+      },
+      {
+       "h": "I nomi dei venti",
+       "p": "La rosa dei venti, ideata guardando da Malta, dà un nome a ogni settore: tramontana da nord, grecale da nord-est, levante da est, scirocco da sud-est, mezzogiorno da sud, libeccio da sud-ovest, ponente da ovest, maestrale da nord-ovest. Un trucco: la parola «grescilima», in senso orario, ricorda grecale, scirocco, libeccio e maestrale."
+      }
+     ],
+     "involo": "Attenzione all'abitudine: un «vento da nord» viene da nord e va verso sud. Le previsioni indicano sempre da dove arriva.",
+     "ricorda": "Il vento va dall'alta alla bassa pressione. Si indica con la direzione da cui proviene e con la velocità.",
+     "parte": "5e"
+    },
+    {
+     "id": "c5misura",
+     "titolo": "Misurare e indicare il vento",
+     "pagine": "108–109",
+     "widget": "misura",
+     "sezioni": [
+      {
+       "h": "Le unità",
+       "p": "La velocità del vento si misura in metri al secondo (usati soprattutto dai piloti), in chilometri orari o in nodi: un nodo vale 1,85 km/h. Per passare da m/s a km/h si moltiplica per 3,6."
+      },
+      {
+       "h": "Sulle carte",
+       "p": "Sulle carte meteo il vento è una freccia orientata nel verso in cui soffia, con dei segni sulla coda che ne indicano l'intensità: un tratto lungo vale 10 nodi, un tratto corto 5, un triangolo 50."
+      },
+      {
+       "h": "La manica a vento",
+       "p": "Sul campo si usa la manica a vento, bianca e rossa per essere visibile su qualsiasi terreno. È sollevata verso il lato opposto a quello da cui arriva il vento: con vento debole si muove appena, con vento più intenso si alza fino a diventare quasi parallela al suolo. Osservandola si capiscono anche rotori, turbolenze e i cicli delle termiche in decollo."
+      }
+     ],
+     "involo": "Abituati a guardare la manica e a stimare il vento prima di leggere l'anemometro: poi confronta. È un ottimo allenamento.",
+     "ricorda": "1 nodo = 1,85 km/h; m/s × 3,6 = km/h. Sulle carte: tratto lungo 10 nodi, corto 5, triangolo 50.",
+     "parte": "5e"
+    },
+    {
+     "id": "c5isobare",
+     "titolo": "Isobare e vento meteo",
+     "pagine": "109, 127",
+     "widget": "isobare",
+     "sezioni": [
+      {
+       "h": "Le isobare",
+       "p": "Le zone a pressione diversa si disegnano con le isobare: linee che uniscono i punti con la stessa pressione, riportata al livello del mare, di solito a 5 hPa l'una dall'altra. Sono le curve che vediamo sulle carte del tempo."
+      },
+      {
+       "h": "Perché il vento non va dritto",
+       "p": "Verrebbe da pensare che il vento soffi perpendicolare alle isobare, dall'alta verso la bassa pressione. Ma interviene una forza dovuta alla rotazione terrestre, la forza di Coriolis, che lo devia verso destra: in quota il vento finisce per scorrere quasi parallelo alle isobare."
+      },
+      {
+       "h": "Direzione e intensità",
+       "p": "Attorno a un ciclone il vento ruota in senso antiorario, attorno a un anticiclone in senso orario. L'intensità dipende soprattutto dalla distanza tra le isobare: più sono vicine, più il vento è forte. Guardando una carta si può quindi dedurre il vento che soffierà in una zona."
+      }
+     ],
+     "involo": "Quando sulla carta del tempo le isobare sopra le Alpi sono fitte, aspettati vento forte in quota: giornata da terra.",
+     "ricorda": "Isobare vicine: vento forte. Il vento gira antiorario attorno al ciclone, orario attorno all'anticiclone.",
+     "parte": "5e"
+    },
+    {
+     "id": "c5coriolis",
+     "titolo": "La forza di Coriolis",
+     "pagine": "109–111",
+     "widget": "coriolis",
+     "sezioni": [
+      {
+       "h": "La giostra",
+       "p": "Sulle vecchie giostre a piattaforma, chi provava a spostarsi dal centro verso il bordo sentiva una forza che lo spingeva di lato. Il centro gira lentamente, il bordo velocemente: andando verso l'esterno incontri punti sempre più veloci e la tua inerzia si oppone, facendoti restare indietro rispetto al verso di rotazione."
+      },
+      {
+       "h": "Sulla Terra",
+       "p": "La Terra fa lo stesso: i punti vicino ai poli si muovono lentamente, quelli all'equatore velocemente. Un corpo che si muove sulla Terra con una direzione diversa da quella dei paralleli subisce una deviazione: verso destra nell'emisfero boreale, verso sinistra in quello australe. Solo muovendosi lungo i paralleli non si subisce deviazione."
+      },
+      {
+       "h": "Vento geostrofico e di gradiente",
+       "p": "Il vento calcolato tenendo conto delle differenze di pressione e della forza di Coriolis si chiama geostrofico. Quello effettivamente misurato, che risente anche delle forze centrifughe dei vortici attorno a cicloni e anticicloni, si chiama vento di gradiente o vento meteo. Nel lavandino che si svuota l'acqua arriva da ogni direzione, viene deviata a destra e forma un vortice: un comportamento simile a quello dell'aria attorno a un ciclone."
+      }
+     ],
+     "involo": "Vicino al suolo l'attrito con monti e valli cambia il vento: a 1000 m dal suolo è in media fino a due volte più forte e ruotato di 30–40° verso destra rispetto a quello misurato a terra.",
+     "ricorda": "Coriolis devia i movimenti verso destra nel nostro emisfero. Al suolo l'attrito rallenta il vento e ne cambia la direzione.",
+     "parte": "5e"
+    },
+    {
+     "id": "c5scala",
+     "titolo": "Si può volare? La scala del vento",
+     "pagine": "111",
+     "widget": "scala",
+     "sezioni": [
+      {
+       "h": "La scala Beaufort",
+       "p": "La forza del vento si classifica in 13 gradi, da 0 (calma, il fumo sale verticale) a 12 (uragano). Ogni grado ha un intervallo di velocità e dei segni riconoscibili nell'ambiente: foglie che si agitano, bandiere che sventolano, rami che oscillano."
+      },
+      {
+       "h": "Le categorie per il parapendio",
+       "p": "• Gradi 0–1 (fino a 5 km/h): vento debole.\n• Gradi 2–3 (6–19 km/h): vento medio.\n• Grado 4 (20–28 km/h): vento forte.\n• Grado 5 (29–38 km/h): attenzione.\n• Dal grado 6 (oltre 38 km/h): non volare."
+      },
+      {
+       "h": "Al suolo e in quota",
+       "p": "Il vento misurato al decollo non è quello che troverai in quota, che di solito è più forte. E per un allievo i limiti sono più bassi di quelli di un pilota esperto: li fissano gli istruttori."
+      }
+     ],
+     "involo": "Impara a riconoscere il vento dai segni: rami che oscillano vuol dire almeno 20 km/h. Se lo vedi dal parcheggio, probabilmente in decollo è di più.",
+     "ricorda": "Fino a 19 km/h vento debole o medio; 20–28 forte; 29–38 attenzione; oltre: non si vola.",
+     "parte": "5e"
+    },
+    {
+     "id": "c5brezzevalle",
+     "titolo": "Le brezze di valle e di pendio",
+     "pagine": "112",
+     "widget": "brezzevalle",
+     "sezioni": [
+      {
+       "h": "Di giorno",
+       "p": "In una valle i pendii ricevono il sole con un'inclinazione che li scalda molto: l'aria a contatto si scalda e risale i costoni, mentre al centro della valle scende aria più fresca a sostituirla. Si crea un flusso ciclico: corrente ascendente lungo il rilievo esposto e discendente al centro."
+      },
+      {
+       "h": "Di notte e con un solo versante",
+       "p": "Se un versante è al sole e l'altro no, il ciclo coinvolge tutta la valle: sale da un lato e scende dall'altro. Di notte i pendii si raffreddano più in fretta, l'aria a contatto diventa pesante e scivola verso il fondovalle: il ciclo si inverte. Di giorno si formano spesso cumuli sopra le vette; di notte banchi di nebbia nelle valli."
+      },
+      {
+       "h": "Il vento di fondovalle",
+       "p": "Una conseguenza delle brezze di pendio è il vento di fondovalle: di giorno sale dalla pianura verso i monti, di notte inverte il verso. È un fenomeno locale, fino a 200–300 m dal suolo, con direzione spesso diversa dal vento in quota, e può raggiungere velocità notevoli. Nelle strettoie aumenta di intensità e può diventare pericoloso."
+      }
+     ],
+     "involo": "Nelle valli alpine la brezza di valle si rinforza nel primo pomeriggio: un atterraggio tranquillo alle 11 può essere ventoso alle 15.",
+     "ricorda": "Di giorno l'aria risale i pendi al sole e il vento di valle sale verso i monti; di notte tutto si inverte.",
+     "parte": "5e"
+    },
+    {
+     "id": "c5brezzemare",
+     "titolo": "Le brezze di mare",
+     "pagine": "112–113",
+     "widget": "brezzemare",
+     "sezioni": [
+      {
+       "h": "Di giorno: brezza di mare",
+       "p": "Le brezze di mare nascono dal diverso riscaldamento tra terra e mare. Di giorno la terra si scalda più velocemente del mare: l'aria più calda e rarefatta sopra la terra sale e richiama dal mare aria più fredda e compatta."
+      },
+      {
+       "h": "Di notte: brezza di terra",
+       "p": "Di notte la terra si raffredda più velocemente del mare e il movimento si inverte: l'aria più fresca della terra scivola verso il mare."
+      },
+      {
+       "h": "Chiedere a chi ci vive",
+       "p": "A chi vola in posti nuovi si consiglia di chiedere agli abitanti del luogo informazioni sui venti e sull'evoluzione del tempo. Le previsioni dei montanari, basate su segnali come la provenienza di un vento o la presenza di nubi su una certa montagna, sono spesso esatte e non vanno sottovalutate."
+      }
+     ],
+     "involo": "Al mare la brezza si rinforza durante il giorno: è la stessa logica della brezza di valle, solo con il mare al posto della pianura.",
+     "ricorda": "Di giorno brezza di mare (dal mare verso terra), di notte brezza di terra (da terra verso il mare).",
+     "parte": "5e"
+    },
+    {
+     "id": "c5rotori",
+     "titolo": "Turbolenze e rotori",
+     "pagine": "113–115",
+     "widget": "rotori",
+     "sezioni": [
+      {
+       "h": "Che cos'è la turbolenza",
+       "p": "La turbolenza è un movimento d'aria improvviso, con variazioni di direzione e intensità disordinate e non sempre prevedibili. Si trova sottovento ai monti e agli ostacoli, ma anche in cielo aperto vicino alle termiche. Una delle cause è l'attrito dell'aria con il terreno: incontrando alberi, case o barriere l'aria deve sormontarli o aggirarli e assume un moto caotico."
+      },
+      {
+       "h": "L'esempio del torrente",
+       "p": "L'aria non si vede, ma l'acqua di un torrente sì. Un sasso grande viene aggirato: l'acqua sale un poco davanti, poi dietro forma vortici di schiuma bianca. Le foglie che passano lontane continuano a scendere; quelle che lo aggirano accelerano; quelle che finiscono dietro girano in tondo intrappolate. Un ostacolo basso viene scavalcato, con un rimescolamento a valle seguito da ondulazioni che si smorzano."
+      },
+      {
+       "h": "Sulla montagna",
+       "p": "Con l'aria succede qualcosa di simile:\n• davanti all'ostacolo si genera una corrente ascendente;\n• sulla sommità o di lato la velocità aumenta per effetto Venturi;\n• dietro si generano una corrente discendente e dei vortici, i rotori, che dipendono dalla forma dell'ostacolo e dalla velocità del vento.\n\nI vortici hanno asse orizzontale se l'aria ha scavalcato l'ostacolo, verticale se lo ha aggirato."
+      }
+     ],
+     "involo": "In atterraggio guarda bene cosa c'è sopravvento al prato: alberi, case e collinette creano rotori proprio dove fai il finale. Una chiusura vicino al suolo è pericolosa.",
+     "ricorda": "Sopravvento l'aria sale, sulla cima accelera, sottovento scende e forma rotori. Più vento, rotori più forti.",
+     "parte": "5e"
+    },
+    {
+     "id": "c5ostacolo",
+     "titolo": "Forma dell'ostacolo e stabilità",
+     "pagine": "115–116",
+     "widget": "ostacolo",
+     "sezioni": [
+      {
+       "h": "La forma conta",
+       "p": "Se il monte ha un profilo simile a un'ala posta nel verso del vento, con la salita lunga circa una volta e mezza l'altezza e la discesa lunga circa tre volte l'altezza, non ci saranno rotori e si potrà volare anche sottovento. Un corpo affusolato lascia una scia piccola. Se invece il profilo sottovento è ripido, a gradini o con sporgenze, i rotori sono sicuri."
+      },
+      {
+       "h": "La stabilità conta",
+       "p": "Con aria stabile l'aria resta aderente al terreno e tende ad aggirare l'ostacolo: vento più forte sui fianchi e vortici sottovento, ad asse verticale se il profilo è roccioso e ripido, orizzontale se ci sono gradini o avvallamenti. Con aria instabile all'aggiramento si aggiunge una corrente che sormonta il monte: il vento sui fianchi diminuisce e sottovento si formano vortici soprattutto ad asse orizzontale."
+      },
+      {
+       "h": "Catene e valli",
+       "p": "Su una catena di vette e colli, con aria stabile il vento passa soprattutto dai colli, dove accelera molto, e le cime tendono a essere aggirate. Con aria instabile il vento sale anche sulle vette e i vortici si trovano soprattutto dietro le sommità, a volte sopra la quota della cima. Quando il vento investe una valle, raffiche e rotori sono paralleli ai pendii se il vento segue la valle, paralleli alla valle se arriva con angoli superiori a 45°."
+      }
+     ],
+     "involo": "Su un passo o un colle con vento stabile aspettati un'accelerazione forte: è un effetto Venturi, e dietro c'è turbolenza.",
+     "ricorda": "Profilo dolce: pochi rotori. Profilo ripido: rotori sicuri. Aria stabile aggira, aria instabile scavalca.",
+     "parte": "5e"
+    },
+    {
+     "id": "c5gradvento",
+     "titolo": "Il gradiente del vento",
+     "pagine": "116–118",
+     "widget": "gradvento",
+     "sezioni": [
+      {
+       "h": "Il vento rallenta vicino al suolo",
+       "p": "L'aria ha una certa viscosità e scorrendo sul terreno crea attrito: gli strati più bassi rallentano, e la velocità cresce man mano che ci si allontana dal suolo. Questa variazione nei primi 30–40 m si chiama gradiente del vento. In un prato ventoso senti la brezza sul viso, ma abbassando la mano a pochi centimetri dall'erba non senti quasi niente."
+      },
+      {
+       "h": "L'esempio del ventilatore",
+       "p": "Immagina di volare a 35 km/h nel getto di un gigantesco ventilatore che soffia a 35 km/h: rispetto al suolo sei fermo. Se il ventilatore si spegne all'improvviso, per restare in volo dovresti passare subito a 35 km/h rispetto al suolo. Non è possibile: la forza che ti fa accelerare, la trazione, è piccola e la tua inerzia si oppone. Per un momento il vento relativo cala, la vela perde sostegno e scendi più in fretta, finché non hai recuperato velocità."
+      },
+      {
+       "h": "Entrando nel gradiente",
+       "p": "Scendendo verso l'atterraggio incontri un vento via via più debole: la vela deve continuamente accelerare rispetto al suolo, ma per l'inerzia non ci riesce del tutto e il vento relativo diminuisce. Se arrivi con una buona riserva di velocità non succede nulla di grave. Se ti avvicini al suolo volando lentamente, un ulteriore calo di velocità aumenta l'angolo d'incidenza e ti può portare pericolosamente vicino allo stallo."
+      }
+     ],
+     "involo": "Due consigli: avvicinati al suolo sempre con una buona riserva di velocità e, se il gradiente è molto marcato, puoi arrivare con una direzione leggermente diversa da quella del vento, così ne subisci solo la componente frontale.",
+     "ricorda": "Vicino al suolo il vento cala. Per l'inerzia la vela perde velocità all'aria: si atterra sempre con riserva di velocità.",
+     "parte": "5e"
+    },
+    {
+     "id": "c5viragrad",
+     "titolo": "Virate in gradiente e vicino al pendio",
+     "pagine": "118–119",
+     "widget": "viragrad",
+     "sezioni": [
+      {
+       "h": "La semiala bassa",
+       "p": "In virata la vela ha bisogno di più velocità per sostenere il peso apparente, e la velocità di stallo aumenta. Nel gradiente, la parte della vela più bassa, cioè quella interna alla virata, riceve meno vento: ed è proprio quella già più lenta, perché frenata, e con un angolo d'incidenza maggiore."
+      },
+      {
+       "h": "Lo stallo d'ala",
+       "p": "Una virata stretta vicino al suolo nel gradiente può far stallare la semiala interna, magari con la chiusura della semiala. Non è colpa di fattori esterni: la morale è che non si fanno virate strette vicino al suolo quando c'è gradiente del vento."
+      },
+      {
+       "h": "Vicino al pendio",
+       "p": "Il gradiente c'è anche a ridosso di un monte, dove l'aria che sale rallenta per l'attrito. Su un pendio dolce si sente poco, ma vicino a una parete rocciosa o a un costone ripido la semiala rivolta al pendio riceve meno vento e l'altra no: le forze diverse possono far virare la vela verso il pendio. Si evita mantenendo una distanza di sicurezza e una buona velocità."
+      }
+     ],
+     "involo": "Vicino al pendio tieni sempre il pendio da un lato solo e la via di fuga dall'altro: se la vela tende a girare verso la roccia, hai lo spazio per correggere.",
+     "ricorda": "Nel gradiente la semiala bassa è più lenta: niente virate strette vicino al suolo. Vicino al pendio: distanza e velocità.",
+     "parte": "5e"
+    },
+    {
+     "id": "c5shear",
+     "titolo": "Wind shear e restituzione",
+     "pagine": "119–120",
+     "widget": "shear",
+     "sezioni": [
+      {
+       "h": "Wind shear",
+       "p": "Il wind shear è un forte cambiamento di intensità e direzione del vento, dovuto allo scorrere di masse d'aria con caratteristiche diverse: per esempio quelle separate da un'inversione, che si incontrano guadagnando quota in una termica o in una termica di sottovento. Nella zona di separazione c'è turbolenza, tanto più forte quanto più le masse sono diverse."
+      },
+      {
+       "h": "Discendenze che si allargano",
+       "p": "Il wind shear può essere dovuto anche a forti discendenze che, toccando il terreno, si allargano in ogni direzione, come l'acqua di una cascata. Al suolo arrivano variazioni di vento improvvise e intense, pericolose per qualsiasi mezzo aereo. Si trova spesso sotto le nubi temporalesche, a volte con precipitazioni."
+      },
+      {
+       "h": "La restituzione",
+       "p": "Durante il giorno i terreni immagazzinano il calore ricevuto e lo trasmettono in profondità. Al calare del sole il suolo cede parte di quel calore all'aria che lo sovrasta: si crea una corrente ascendente molto debole ma molto estesa. Non si sfrutta come una termica, ma si nota che il tasso di caduta diminuisce e la planata serale si allunga. È tipica di fine estate e autunno."
+      }
+     ],
+     "involo": "I voli serali «nel burro», con aria liscia e planate lunghissime, sono spesso merito della restituzione.",
+     "ricorda": "Wind shear: brusco cambio di vento tra masse d'aria diverse o sotto le discendenze. Restituzione: debole ascendenza serale estesa.",
+     "parte": "5e"
+    },
+    {
+     "id": "c5inversione",
+     "titolo": "L'inversione termica",
+     "pagine": "120",
+     "widget": "stato:inversione",
+     "sezioni": [
+      {
+       "h": "La temperatura che sale",
+       "p": "Di solito la temperatura diminuisce con la quota, ma spesso c'è un'eccezione: uno strato, di spessore variabile, in cui la temperatura aumenta salendo. È l'inversione. In quota separa due masse d'aria e limita le ascendenze sotto di sé, a meno che non ci siano masse d'aria ascendenti particolarmente potenti."
+      },
+      {
+       "h": "Termiche schiacciate",
+       "p": "Una massa d'aria che sale lungo il pendio, arrivata all'inversione, tende a «schiacciarsi»; superata l'inversione si riallarga e riprende a salire adeguandosi alle nuove condizioni. Al suolo l'inversione è frequente nelle mattine serene: il terreno, raffreddatosi di notte, raffredda l'aria a contatto. Può causare banchi di nebbia."
+      },
+      {
+       "h": "Aria «sporca» sotto, limpida sopra",
+       "p": "L'inversione si riconosce da una linea immaginaria: sotto, aria più umida e compatta, «sporca», con poca visibilità; sopra, aria più secca e limpida. È spesso associata ad alta pressione e stabilità: condizioni buone per i primi voli, ma deludenti per chi vuole restare in aria. Se l'inversione è bassa conviene volare più in alto, fuori dalla sua linea."
+      }
+     ],
+     "involo": "Se dal decollo vedi la pianura coperta da una cappa grigia con un limite netto, quella è l'inversione: le termiche si fermeranno lì.",
+     "ricorda": "Nell'inversione la temperatura sale con la quota: blocca le termiche. Sotto aria sporca, sopra limpida.",
+     "parte": "5f"
+    },
+    {
+     "id": "c5foehn",
+     "titolo": "Stau e foehn",
+     "pagine": "120–121",
+     "widget": "foehn",
+     "sezioni": [
+      {
+       "h": "Una massa d'aria scavalca i monti",
+       "p": "Una massa d'aria stabile, con una certa umidità e temperatura, arriva contro una catena montuosa e non potendola aggirare la sormonta. Salendo si raffredda prima secondo il gradiente adiabatico secco; se raggiunge il punto di rugiada, secondo quello saturo. Si formano nubi e precipitazioni che le tolgono parte della sua umidità."
+      },
+      {
+       "h": "La discesa",
+       "p": "Scendendo sull'altro versante la massa d'aria si scalda: prima secondo il gradiente saturo, ma presto, dato che ha perso umidità, secondo quello secco, di 1 °C ogni 100 m. Alla base del monte arriva molto più calda e secca di quanto fosse sull'altro versante. Nell'esempio del libro: 20 °C da un lato, 22,5 °C dall'altro."
+      },
+      {
+       "h": "I due nomi",
+       "p": "• Lo Stau è il fenomeno sopravvento alla barriera, con nubi e precipitazioni: un vento freddo e umido.\n• Il Foehn è il fenomeno sottovento: un vento caldo e secco, spesso forte e raffichato."
+      }
+     ],
+     "involo": "Con il foehn il cielo a nord delle Alpi può essere limpidissimo e invitante, ma il vento in quota è forte e turbolento: è una giornata da terra.",
+     "ricorda": "Stau: sopravvento, nubi e pioggia, freddo e umido. Foehn: sottovento, caldo, secco e spesso forte.",
+     "parte": "5f"
+    },
+    {
+     "id": "c5fronti",
+     "titolo": "I fronti",
+     "pagine": "121–124",
+     "widget": "fronti",
+     "sezioni": [
+      {
+       "h": "Masse d'aria che non si mescolano",
+       "p": "Il sole scalda in modo diverso le zone della Terra: nascono masse d'aria più calde e più fredde, a pressioni diverse, che si muovono generando i grandi venti e cicloni e anticicloni. Come due fiumi di colore diverso che scorrono nello stesso letto senza mescolarsi, due masse d'aria diverse mantengono la loro identità: la superficie che le separa si chiama superficie di discontinuità, e la sua intersezione con il terreno è il fronte."
+      },
+      {
+       "h": "Fronte caldo",
+       "p": "Quando una massa d'aria calda si sposta verso una fredda, sale lentamente sopra di essa. Ha pendenza e velocità minori del fronte freddo. Le nubi sono soprattutto stratificate e si estendono da qualche decina a un centinaio di chilometri davanti al fronte; le piogge sono meno intense ma più prolungate. Sulle carte è una linea con semicerchi rossi."
+      },
+      {
+       "h": "Fronte freddo",
+       "p": "Quando una massa d'aria fredda si sposta verso una calda, si incunea sotto e la solleva rapidamente, con una pendenza media di 1 su 50. L'aria calda si raffredda, arriva alla temperatura di rugiada e forma nubi a sviluppo verticale: con instabilità cumulonembi, rovesci e temporali; altrimenti nembostrati. Sulle carte è una linea con triangoli blu."
+      }
+     ],
+     "involo": "Sulla carta del tempo semicerchi rossi vogliono dire peggioramento lento e lungo; triangoli blu un passaggio rapido e violento, poi spesso il sereno.",
+     "ricorda": "Fronte caldo: aria calda sopra la fredda, nubi a strati, piogge lunghe. Fronte freddo: aria fredda sotto la calda, temporali.",
+     "parte": "5f"
+    },
+    {
+     "id": "c5ciclone",
+     "titolo": "Il ciclone",
+     "pagine": "122–126",
+     "widget": "ciclone",
+     "sezioni": [
+      {
+       "h": "Nascita",
+       "p": "Il fronte polare separa l'aria fredda del nord da quella temperata. A volte comincia a ondulare: lembi d'aria calda si spostano verso nord e lingue d'aria fredda verso sud. L'aria calda sale sulla fredda, la fredda si incunea sotto: la pressione diminuisce e, con l'aiuto della forza di Coriolis, si genera una rotazione. Nasce un ciclone, spesso seguito da altri, che da noi si muovono in genere da nord-ovest verso sud-est."
+      },
+      {
+       "h": "Vita",
+       "p": "Al centro, nell'occhio del ciclone, la pressione è minima e aumenta allontanandosi: sulla carta il ciclone è un insieme di isobare concentriche attorno a una B (bassa) o L. Come in una conca, l'aria tende a confluire verso il centro, ma Coriolis la devia a destra e la fa ruotare in senso antiorario. Più le isobare sono vicine, più forte è il vento."
+      },
+      {
+       "h": "Morte",
+       "p": "Ai fronti caldo e freddo ben distinti si sostituisce gradualmente un fronte occluso. Il passaggio sulla terra attenua le differenze tra le masse d'aria, il fronte si dissolve lasciando qualche banco di nubi, e le masse residue tornano a far parte di quelle più grandi: la fascia temperata e il fronte polare."
+      }
+     ],
+     "involo": "I cicloni tropicali sono molto più piccoli e violenti dei nostri: 200–400 km di diametro contro 1000–2000, con venti che superano i 100 nodi.",
+     "ricorda": "Ciclone: bassa pressione al centro, vento antiorario. Nasce da un'ondulazione del fronte polare e muore con l'occlusione.",
+     "parte": "5f"
+    },
+    {
+     "id": "c5perturbazione",
+     "titolo": "Una perturbazione che passa",
+     "pagine": "124–125",
+     "widget": "perturbazione",
+     "sezioni": [
+      {
+       "h": "Si avvicina il fronte caldo",
+       "p": "Immagina un ciclone a ovest-nord-ovest che si muove verso est. La giornata è bella, senza vento se non le brezze. Poi la temperatura comincia a salire, compaiono i primi cirri e la pressione cala: il fronte caldo è a circa mille chilometri. Ai cirri seguono cirrostrati e altostrati; il vento arriva da sud sud-ovest. Le nubi si ispessiscono in strati e nembostrati, la visibilità cala e cominciano le precipitazioni."
+      },
+      {
+       "h": "Il settore caldo",
+       "p": "Il fronte caldo passa lentamente e lascia spazio al settore caldo: la pressione cala più lentamente o resta costante, il vento gira e arriva da ovest. Il cielo è coperto da nubi stratificate, ma non a sviluppo verticale, perché non c'è sollevamento di aria."
+      },
+      {
+       "h": "Il fronte freddo e il cielo di coda",
+       "p": "Arriva il fronte freddo: la temperatura cala, il vento gira da nord-ovest e ci sono intense precipitazioni dalle nubi a sviluppo verticale. Poi la perturbazione si allontana ed entriamo nel cielo di coda: aria secca, visibilità ottima, instabilità alta per il riscaldamento dal suolo dell'aria fredda. Si formano cumuli e, passati gli ultimi fenomeni del fronte freddo, si trovano ottime condizioni per volare."
+      }
+     ],
+     "involo": "Il giorno dopo il passaggio di un fronte freddo è spesso una giornata splendida per volare, ma aspetta che vento e rovesci si siano davvero calmati.",
+     "ricorda": "Cirri → strati → pioggia (fronte caldo) → settore caldo → temporali (fronte freddo) → cielo di coda, ottimo per volare.",
+     "parte": "5f"
+    },
+    {
+     "id": "c5occluso",
+     "titolo": "Il fronte occluso",
+     "pagine": "125",
+     "widget": "occluso",
+     "sezioni": [
+      {
+       "h": "Due fronti che si raggiungono",
+       "p": "Il fronte freddo è più veloce di quello caldo. Nel continuo inseguimento, tipico del ciclone, a partire dal centro i due fronti si raggiungono e si uniscono, dando origine a un unico fronte: il fronte occluso, o occlusione. Sulla carta è una linea con triangoli e semicerchi alternati."
+      },
+      {
+       "h": "Due tipi",
+       "p": "• A carattere di fronte freddo: l'aria che segue il fronte freddo è più fredda di quella che precede il fronte caldo, e si incunea sotto.\n• A carattere di fronte caldo: l'aria che segue il fronte freddo è meno fredda di quella che precede il fronte caldo, e le scorre sopra."
+      },
+      {
+       "h": "Che tempo porta",
+       "p": "Nell'occlusione ci sono in realtà due fronti: uno al suolo, caldo o freddo secondo il carattere, e uno in quota, opposto. Le precipitazioni sono la somma dei due fronti, con un'estensione diversa della zona temporalesca. Il vento cambia bruscamente direzione e la visibilità tende a essere scarsa."
+      }
+     ],
+     "involo": "Sulla carta, un'occlusione che arriva sulle Alpi significa di solito tempo variabile e grigio: non è il giorno giusto per i primi voli in quota.",
+     "ricorda": "Il fronte freddo raggiunge il caldo: occlusione. A carattere freddo o caldo secondo la temperatura delle masse d'aria.",
+     "parte": "5f"
+    },
+    {
+     "id": "c5anticiclone",
+     "titolo": "L'anticiclone",
+     "pagine": "126",
+     "widget": "anticiclone",
+     "sezioni": [
+      {
+       "h": "Alta pressione al centro",
+       "p": "Nell'anticiclone la pressione è massima al centro e diminuisce verso l'esterno; sulle carte è indicato con una H o una A. L'aria si sposta dal centro verso l'esterno con un movimento discendente e, per la forza di Coriolis, ruota in senso orario."
+      },
+      {
+       "h": "Subsidenza",
+       "p": "La discesa dell'aria richiama aria dagli strati più alti e forma un'inversione detta da subsidenza, tra i 2000 e i 4000 m. D'inverno, senza nubi, il suolo si raffredda molto di notte: si forma un'inversione al suolo e nubi stratificate o nebbie che possono restare per tutto il giorno, con giornate grigie e fredde nelle valli e in pianura, mentre in montagna splende il sole."
+      },
+      {
+       "h": "Due tipi",
+       "p": "Esistono due tipi di anticiclone. Quello termico è dovuto ad aria fredda e pesante vicino al suolo: la pressione alta non si avverte in quota, oltre i 3000–4000 m quasi non esiste. Quello dinamico porta stabilità e bel tempo per parecchi giorni, come l'anticiclone delle Azzorre, che resiste a lungo alle perturbazioni da ovest e nord-ovest. L'alta pressione si associa a stabilità e venti deboli o nulli: tempo ottimo per volare in alta montagna."
+      }
+     ],
+     "involo": "D'inverno, con l'anticiclone, sali in quota: sopra la nebbia della valle spesso trovi sole, aria limpida e voli tranquilli.",
+     "ricorda": "Anticiclone: alta pressione, aria che scende, rotazione oraria. Bel tempo e stabilità; d'inverno nebbie in valle.",
+     "parte": "5f"
+    },
+    {
+     "id": "c5onde",
+     "titolo": "Le onde",
+     "pagine": "127",
+     "widget": "onde",
+     "sezioni": [
+      {
+       "h": "Come nasce un'onda",
+       "p": "L'onda è un fenomeno particolare che si crea quando una massa d'aria stabile arriva, con una velocità di almeno 20 km/h, contro una catena montuosa con il versante sottovento piuttosto ripido. L'aria supera l'ostacolo, scende sottovento ma, cercando l'equilibrio, genera un movimento sinusoidale: l'onda."
+      },
+      {
+       "h": "Lunghezza, ampiezza, lenticolari",
+       "p": "L'onda si descrive con la lunghezza, cioè la distanza tra due creste, e l'ampiezza, la differenza di quota tra depressione e cresta. Sulla cresta si forma spesso una nube dalla forma aerodinamica, la lenticolare. Sotto, vicino al suolo, c'è un movimento caotico rotatorio ad asse orizzontale, a volte segnalato da una nube che ricalca la forma del rotore. Sopravvento alla catena c'è spesso uno Stau, sottovento il Foehn."
+      },
+      {
+       "h": "Per il parapendio",
+       "p": "Le ascendenze in onda sono spesso molto intense, ma a causa dei forti venti e delle turbolenze associate il volo in parapendio in queste condizioni è da considerarsi assolutamente a rischio."
+      }
+     ],
+     "involo": "Nubi lenticolari ferme sopra le montagne, come dischi volanti, sono un segnale chiaro: vento forte in quota. Il parapendio resta in sacca.",
+     "ricorda": "Vento stabile oltre 20 km/h contro una catena ripida: onda, lenticolari, rotori sotto. Col parapendio si resta a terra.",
+     "parte": "5f"
+    }
+   ],
+   "domande": [
+    {
+     "d": "In quale strato dell'atmosfera voliamo e nasce il meteo?",
+     "r": [
+      "Stratosfera",
+      "Troposfera",
+      "Mesosfera",
+      "Termosfera"
+     ],
+     "ok": 1,
+     "spiega": "La troposfera contiene quasi tutto il vapore acqueo."
+    },
+    {
+     "d": "Qual è la pressione standard al livello del mare?",
+     "r": [
+      "760 hPa",
+      "1013 hPa",
+      "500 hPa",
+      "1100 hPa"
+     ],
+     "ok": 1,
+     "spiega": "1013,25 hPa, pari a 760 mmHg."
+    },
+    {
+     "d": "A circa che quota la pressione è la metà di quella al mare?",
+     "r": [
+      "1000 m",
+      "2500 m",
+      "5500 m",
+      "11000 m"
+     ],
+     "ok": 2,
+     "spiega": "Circa 5500 m."
+    },
+    {
+     "d": "Come si scalda l'aria a contatto con il suolo?",
+     "r": [
+      "Per irraggiamento diretto del sole",
+      "Per conduzione dal suolo",
+      "Per avvezione",
+      "Non si scalda"
+     ],
+     "ok": 1,
+     "spiega": "Il sole scalda il suolo, il suolo l'aria che lo tocca."
+    },
+    {
+     "d": "Se raffreddi una massa d'aria senza togliere vapore, l'umidità relativa:",
+     "r": [
+      "Diminuisce",
+      "Resta uguale",
+      "Aumenta",
+      "Si annulla"
+     ],
+     "ok": 2,
+     "spiega": "Diminuisce il vapore massimo contenibile."
+    },
+    {
+     "d": "Il gradiente adiabatico secco vale:",
+     "r": [
+      "0,65 °C ogni 100 m",
+      "1 °C ogni 100 m",
+      "0,5 °C ogni 100 m",
+      "2 °C ogni 100 m"
+     ],
+     "ok": 1,
+     "spiega": "Una bolla non satura si raffredda di 1 °C ogni 100 m."
+    },
+    {
+     "d": "Il gradiente termico verticale medio della troposfera è circa:",
+     "r": [
+      "0,65 °C ogni 100 m",
+      "1 °C ogni 100 m",
+      "3 °C ogni 100 m",
+      "Zero"
+     ],
+     "ok": 0,
+     "spiega": "In media 0,65 °C, ma cambia molto con le condizioni."
+    },
+    {
+     "d": "Una bolla continua a salire finché:",
+     "r": [
+      "È più fredda dell'aria intorno",
+      "È più calda dell'aria intorno",
+      "Non incontra una nube",
+      "Il vento la spinge"
+     ],
+     "ok": 1,
+     "spiega": "Si ferma quando le temperature si eguagliano."
+    },
+    {
+     "d": "Con un gradiente termico di 1,3 °C ogni 100 m l'atmosfera è:",
+     "r": [
+      "Stabile",
+      "Indifferente",
+      "Instabile",
+      "Satura"
+     ],
+     "ok": 2,
+     "spiega": "Sopra 1 °C ogni 100 m la bolla resta più calda: instabilità."
+    },
+    {
+     "d": "A mezzogiorno, rispetto al mattino, le bolle che si staccano dalle rocce sono:",
+     "r": [
+      "Più grandi e lente",
+      "Più piccole, veloci e frequenti",
+      "Inesistenti",
+      "Uguali"
+     ],
+     "ok": 1,
+     "spiega": "La differenza di temperatura tra i terreni è maggiore."
+    },
+    {
+     "d": "Dove si trova l'ascendenza più forte in una termica?",
+     "r": [
+      "Ai bordi",
+      "Al centro (core)",
+      "Sopra la nube",
+      "Sottovento"
+     ],
+     "ok": 1,
+     "spiega": "Ai bordi c'è turbolenza o discendenza."
+    },
+    {
+     "d": "Quale di questi NON è un segnale di termica?",
+     "r": [
+      "Rondini che si addensano",
+      "Un cumulo in formazione",
+      "Una nube stratificata uniforme",
+      "Foglie secche che salgono"
+     ],
+     "ok": 2,
+     "spiega": "Le nubi stratificate non generano correnti ascensionali."
+    },
+    {
+     "d": "La dinamica di pendio dipende da:",
+     "r": [
+      "Solo dal sole",
+      "Intensità del vento, pendenza e forma del monte",
+      "Dall'umidità",
+      "Dall'ora del giorno"
+     ],
+     "ok": 1,
+     "spiega": "Il vento è costretto a risalire il pendio."
+    },
+    {
+     "d": "La base dei cumuli è piatta perché:",
+     "r": [
+      "Il vento la taglia",
+      "Le bolle raggiungono il punto di rugiada più o meno alla stessa quota",
+      "C'è sempre un'inversione",
+      "Il sole la illumina così"
+     ],
+     "ok": 1,
+     "spiega": "Sotto quella quota il vapore resta invisibile."
+    },
+    {
+     "d": "Dentro la nube la bolla si raffredda:",
+     "r": [
+      "Di più, circa 2 °C ogni 100 m",
+      "Di meno, 0,5–0,8 °C ogni 100 m",
+      "Allo stesso modo",
+      "Non si raffredda"
+     ],
+     "ok": 1,
+     "spiega": "Il calore latente di condensazione la riscalda in parte."
+    },
+    {
+     "d": "Il «cielo a pecorelle» sono:",
+     "r": [
+      "Cirri",
+      "Altocumuli",
+      "Strati",
+      "Cumulonembi"
+     ],
+     "ok": 1,
+     "spiega": "Masse tondeggianti in gruppi o file."
+    },
+    {
+     "d": "Un cumulo con la forma rovesciata e i contorni sfrangiati è:",
+     "r": [
+      "In formazione",
+      "In dissolvimento",
+      "Un congestus",
+      "Un temporale"
+     ],
+     "ok": 1,
+     "spiega": "La termica non lo alimenta più."
+    },
+    {
+     "d": "Il cumulonembo:",
+     "r": [
+      "Si sfrutta con prudenza",
+      "Va evitato sempre",
+      "È buono per i primi voli",
+      "Non dà fulmini"
+     ],
+     "ok": 1,
+     "spiega": "Ascendenze e discendenze violente, grandine e fulmini."
+    },
+    {
+     "d": "Sole e vento arrivano dalla stessa parte. Dove cerchi la termica sotto il cumulo?",
+     "r": [
+      "Sottovento",
+      "Sopravvento alla nube",
+      "Al centro",
+      "Non c'è"
+     ],
+     "ok": 1,
+     "spiega": "È la prima delle tre regole."
+    },
+    {
+     "d": "Un vento «da nord-ovest» si chiama:",
+     "r": [
+      "Scirocco",
+      "Libeccio",
+      "Maestrale",
+      "Grecale"
+     ],
+     "ok": 2,
+     "spiega": "Maestrale, 315°."
+    },
+    {
+     "d": "Un nodo vale circa:",
+     "r": [
+      "1 km/h",
+      "1,85 km/h",
+      "3,6 km/h",
+      "10 km/h"
+     ],
+     "ok": 1,
+     "spiega": "1 nodo = 1,85 km/h."
+    },
+    {
+     "d": "Attorno a un ciclone, nel nostro emisfero, il vento ruota:",
+     "r": [
+      "In senso orario",
+      "In senso antiorario",
+      "Non ruota",
+      "A caso"
+     ],
+     "ok": 1,
+     "spiega": "La forza di Coriolis devia verso destra."
+    },
+    {
+     "d": "Isobare molto vicine sulla carta indicano:",
+     "r": [
+      "Vento debole",
+      "Vento forte",
+      "Pioggia sicura",
+      "Alta pressione"
+     ],
+     "ok": 1,
+     "spiega": "Grande differenza di pressione in poco spazio."
+    },
+    {
+     "d": "Secondo la scala del libro, a 30 km/h di vento per il parapendio siamo in categoria:",
+     "r": [
+      "Debole",
+      "Medio",
+      "Attenzione",
+      "Calma"
+     ],
+     "ok": 2,
+     "spiega": "Grado 5, 29–38 km/h: attenzione."
+    },
+    {
+     "d": "Di giorno, in una valle, il vento di fondovalle va:",
+     "r": [
+      "Dai monti verso la pianura",
+      "Dalla pianura verso i monti",
+      "Non c'è",
+      "Sempre da nord"
+     ],
+     "ok": 1,
+     "spiega": "Di notte inverte il verso."
+    },
+    {
+     "d": "Di giorno, al mare, la brezza soffia:",
+     "r": [
+      "Da terra verso il mare",
+      "Dal mare verso terra",
+      "Parallela alla costa",
+      "Non c'è"
+     ],
+     "ok": 1,
+     "spiega": "La terra si scalda più del mare e richiama aria dal mare."
+    },
+    {
+     "d": "Dove si formano i rotori?",
+     "r": [
+      "Sopravvento all'ostacolo",
+      "Sottovento all'ostacolo",
+      "Solo sopra le nubi",
+      "Solo in pianura"
+     ],
+     "ok": 1,
+     "spiega": "Dietro l'ostacolo l'aria scende e forma vortici."
+    },
+    {
+     "d": "Entrando nel gradiente del vento in atterraggio, la vela:",
+     "r": [
+      "Accelera all'aria",
+      "Perde un po' di velocità all'aria per l'inerzia",
+      "Sale",
+      "Non cambia nulla"
+     ],
+     "ok": 1,
+     "spiega": "Per questo si arriva sempre con riserva di velocità."
+    },
+    {
+     "d": "Perché non si fanno virate strette vicino al suolo nel gradiente?",
+     "r": [
+      "Si consuma troppo",
+      "La semiala bassa, più lenta, riceve meno vento e può stallare",
+      "La vela accelera troppo",
+      "Si sale troppo"
+     ],
+     "ok": 1,
+     "spiega": "Si rischia lo stallo d'ala."
+    },
+    {
+     "d": "Un'inversione termica in quota:",
+     "r": [
+      "Rinforza le termiche",
+      "Blocca le termiche sotto di sé",
+      "Porta temporali",
+      "Non ha effetti"
+     ],
+     "ok": 1,
+     "spiega": "La bolla si trova più fredda dell'aria sopra l'inversione."
+    },
+    {
+     "d": "Il foehn è un vento:",
+     "r": [
+      "Freddo e umido sopravvento",
+      "Caldo e secco sottovento",
+      "Di mare",
+      "Di valle notturno"
+     ],
+     "ok": 1,
+     "spiega": "Lo Stau è sopravvento, il Foehn sottovento."
+    },
+    {
+     "d": "Sulle carte, una linea con triangoli blu indica:",
+     "r": [
+      "Fronte caldo",
+      "Fronte freddo",
+      "Fronte occluso",
+      "Isobara"
+     ],
+     "ok": 1,
+     "spiega": "Il fronte caldo ha semicerchi rossi."
+    },
+    {
+     "d": "Dopo il passaggio del fronte freddo, nel cielo di coda:",
+     "r": [
+      "Pioggia continua",
+      "Aria limpida, cumuli, spesso ottime condizioni",
+      "Nebbia",
+      "Calma piatta e nubi stratificate"
+     ],
+     "ok": 1,
+     "spiega": "Instabilità per riscaldamento dal basso dell'aria fredda."
+    },
+    {
+     "d": "Nubi lenticolari ferme sopra le montagne indicano:",
+     "r": [
+      "Aria calma",
+      "Onda e vento forte in quota",
+      "Termiche deboli",
+      "Nebbia in arrivo"
+     ],
+     "ok": 1,
+     "spiega": "Col parapendio è volo a rischio."
+    }
+   ]
   }
  ]
 }
