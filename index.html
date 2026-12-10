@@ -642,28 +642,89 @@ function fmtDate(iso){if(!iso)return'';const[y,m,d]=iso.split('-');return +d+' '
 
 /* ---------- IGC ---------- */
 function hav(a,b){const R=6371,r=x=>x*Math.PI/180;const dLa=r(b.lat-a.lat),dLo=r(b.lon-a.lon);const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
-function parseIGC(text){
-  let date=null;const pts=[];let add=0,prev=-1;
-  for(const l of text.split(/\r?\n/)){
-    if(l.startsWith('HFDTE')){const m=l.slice(5).match(/(\d{2})(\d{2})(\d{2})/);if(m)date='20'+m[3]+'-'+m[2]+'-'+m[1]}
-    else if(l[0]==='B'&&l.length>=35){
-      let t=+l.substr(1,2)*3600+ +l.substr(3,2)*60+ +l.substr(5,2);
-      if(prev>=0&&t+add<prev)add+=86400;t+=add;prev=t;
-      let lat=+l.substr(7,2)+ +l.substr(9,5)/60000;if(l[14]==='S')lat=-lat;
-      let lon=+l.substr(15,3)+ +l.substr(18,5)/60000;if(l[23]==='W')lon=-lon;
-      const pa=+l.substr(25,5),ga=+l.substr(30,5);
-      if(!isNaN(lat)&&!isNaN(lon))pts.push({t,lat,lon,alt:ga||pa});
-    }
+/* legge le tracce di qualsiasi app: IGC (XCTrack, Flyskyhy, vario), GPX, KML */
+function trackPoints(text,name=''){
+  const ext=(name.split('.').pop()||'').toLowerCase(),T=text.trimStart();
+  const pts=[];let date=null;
+  if(ext==='igc'||/^A[A-Z0-9]{3}/.test(T)||/\nB\d{6}\d{7}[NS]/.test(text)){
+    let add=0,prev=-1;
+    for(const l of text.split(/\r?\n/)){
+      if(l.startsWith('HFDTE')){const m=l.slice(5).match(/(\d{2})(\d{2})(\d{2})/);if(m)date='20'+m[3]+'-'+m[2]+'-'+m[1]}
+      else if(l[0]==='B'&&l.length>=35){
+        let t=+l.substr(1,2)*3600+ +l.substr(3,2)*60+ +l.substr(5,2);
+        if(prev>=0&&t+add<prev)add+=86400;t+=add;prev=t;
+        let lat=+l.substr(7,2)+ +l.substr(9,5)/60000;if(l[14]==='S')lat=-lat;
+        let lon=+l.substr(15,3)+ +l.substr(18,5)/60000;if(l[23]==='W')lon=-lon;
+        const pa=+l.substr(25,5),ga=+l.substr(30,5);
+        if(!isNaN(lat)&&!isNaN(lon)&&(lat||lon))pts.push({t,lat,lon,alt:ga||pa});
+      }}
+    return {pts,date,fmt:'IGC'};
   }
-  if(pts.length<2)throw new Error('Il file non contiene punti di traccia leggibili.');
-  const a=pts[0],z=pts[pts.length-1];
-  let max=-1e9,far=0;
-  for(const p of pts){if(p.alt>max)max=p.alt;const d=hav(a,p);if(d>far)far=d}
-  const step=Math.max(1,Math.floor(pts.length/120));const prof=[];for(let i=0;i<pts.length;i+=step)prof.push(pts[i].alt);
-  return {data:date||today(),t0:a.t,t1:z.t,durata:Math.round((z.t-a.t)/60),quotaMax:max,quotaDecollo:a.alt,quotaAtterraggio:z.alt,
-    distanza:Math.round(far*10)/10,decLat:+a.lat.toFixed(5),decLon:+a.lon.toFixed(5),profilo:prof};
+  const xml=new DOMParser().parseFromString(text,'application/xml');
+  if(xml.querySelector('parsererror'))throw new Error('Il file non è una traccia leggibile. Usa un file .igc, .gpx o .kml.');
+  const secOf=iso=>{const d=new Date(iso);if(isNaN(d))return null;if(!date)date=d.toISOString().slice(0,10);const d0=Date.parse(date+'T00:00:00Z');return Math.round((d-d0)/1000)};
+  const tp=[...xml.getElementsByTagName('trkpt'),...xml.getElementsByTagName('rtept')];
+  if(tp.length){for(const p of tp){const lat=+p.getAttribute('lat'),lon=+p.getAttribute('lon');const e=p.getElementsByTagName('ele')[0],ti=p.getElementsByTagName('time')[0];
+      pts.push({t:ti?secOf(ti.textContent.trim()):null,lat,lon,alt:e?Math.round(+e.textContent):0})}
+    return {pts,date,fmt:'GPX'}}
+  const whens=[...xml.getElementsByTagName('when')],coords=[...xml.getElementsByTagNameNS('*','coord')];
+  if(coords.length){coords.forEach((c,i)=>{const [lon,lat,alt]=c.textContent.trim().split(/\s+/).map(Number);pts.push({t:whens[i]?secOf(whens[i].textContent.trim()):null,lat,lon,alt:Math.round(alt||0)})});return {pts,date,fmt:'KML'}}
+  const ls=[...xml.getElementsByTagName('coordinates')].sort((x,y)=>y.textContent.length-x.textContent.length)[0];
+  if(ls){for(const c of ls.textContent.trim().split(/\s+/)){const [lon,lat,alt]=c.split(',').map(Number);if(!isNaN(lat))pts.push({t:null,lat,lon,alt:Math.round(alt||0)})}return {pts,date,fmt:'KML'}}
+  return {pts,date,fmt:''};
 }
-function guessSite(lat,lon){let best=null,bd=1.5;for(const f of flights){if(f.decLat==null)continue;const d=hav({lat,lon},{lat:f.decLat,lon:f.decLon});if(d<bd){bd=d;best=f}}return best?best.sito:''}
+function parseTrack(text,name=''){
+  const {pts:raw,date,fmt}=trackPoints(text,name);
+  const pts=raw.filter(p=>isFinite(p.lat)&&isFinite(p.lon));
+  if(pts.length<2)throw new Error('Il file non contiene punti di traccia leggibili.');
+  const timed=pts.every(p=>p.t!=null);
+  /* decollo e atterraggio veri: si salta il tempo a terra prima e dopo il volo */
+  let i0=0,i1=pts.length-1;
+  if(timed&&pts.length>30){
+    const mov=i=>{let j=i;while(j<pts.length-1&&pts[j].t-pts[i].t<20)j++;const dt=pts[j].t-pts[i].t;if(dt<=0)return false;
+      const v=hav(pts[i],pts[j])*3600/dt,vz=Math.abs(pts[j].alt-pts[i].alt)/dt;return v>14||vz>1.5};
+    const held=i=>{const t0=pts[i].t;for(let k=i;k<pts.length&&pts[k].t-t0<40;k+=1)if(!mov(k))return false;return true};
+    let a=pts.findIndex((p,i)=>mov(i)&&held(i));if(a<0)a=0;
+    let z=pts.length-1;while(z>a&&!mov(z))z--;
+    if(z-a>5){i0=Math.max(0,a-1);i1=Math.min(pts.length-1,z+1)}
+  }
+  const fl=pts.slice(i0,i1+1),A=fl[0],Z=fl[fl.length-1];
+  let max=-1e9,min=1e9,far=0,len=0,vmax=0,climb=0;
+  for(let i=0;i<fl.length;i++){const p=fl[i];if(p.alt>max)max=p.alt;if(p.alt<min)min=p.alt;const d=hav(A,p);if(d>far)far=d;if(i)len+=hav(fl[i-1],p);
+    if(timed){let j=i;while(j<fl.length-1&&fl[j].t-p.t<20)j++;const dt=fl[j].t-p.t;if(dt>=10){const v=hav(p,fl[j])*3600/dt,vz=(fl[j].alt-p.alt)/dt;if(v>vmax&&v<140)vmax=v;if(vz>climb&&vz<15)climb=vz}}}
+  const step=Math.max(1,Math.floor(fl.length/120));const prof=[];for(let i=0;i<fl.length;i+=step)prof.push(fl[i].alt);
+  const st2=Math.max(1,Math.floor(fl.length/160));const tr=[];for(let i=0;i<fl.length;i+=st2)tr.push([+fl[i].lat.toFixed(5),+fl[i].lon.toFixed(5)]);tr.push([+Z.lat.toFixed(5),+Z.lon.toFixed(5)]);
+  const hasAlt=max>0;
+  return {fmt,data:date||today(),timed,t0:A.t,t1:Z.t,durata:timed?Math.round((Z.t-A.t)/60):null,
+    quotaMax:hasAlt?max:null,quotaDecollo:hasAlt?A.alt:null,quotaAtterraggio:hasAlt?Z.alt:null,dislivello:hasAlt?max-min:null,
+    distanza:Math.round(far*10)/10,lunghezza:Math.round(len*10)/10,velMax:timed?Math.round(vmax):null,salitaMax:timed?Math.round(climb*10)/10:null,
+    decLat:+A.lat.toFixed(5),decLon:+A.lon.toFixed(5),attLat:+Z.lat.toFixed(5),attLon:+Z.lon.toFixed(5),profilo:hasAlt?prof:null,traccia:tr,
+    scartati:Math.round(((i0?pts[i0].t-pts[0].t:0)+(i1<pts.length-1?pts[pts.length-1].t-pts[i1].t:0))/60)||0};
+}
+const parseIGC=t=>parseTrack(t,'x.igc');
+/* sito più vicino: prima tra i siti salvati, poi tra i voli passati */
+function guessSite(lat,lon,ruolo='decollo'){
+  let best='',bd=ruolo==='decollo'?1.5:1.2;
+  for(const s of siti()){if(s.lat==null||(ruolo&&s.ruolo&&s.ruolo!==ruolo&&s.ruolo!=='entrambi'))continue;const d=hav({lat,lon},{lat:+s.lat,lon:+s.lon});if(d<bd){bd=d;best=s.nome}}
+  if(best)return best;
+  for(const f of flights){const la=ruolo==='decollo'?f.decLat:f.attLat,lo=ruolo==='decollo'?f.decLon:f.attLon;if(la==null)continue;const d=hav({lat,lon},{lat:la,lon:lo});const n=ruolo==='decollo'?f.sito:f.atterraggio;if(d<bd&&n){bd=d;best=n}}
+  return best;
+}
+function trackSvg(tr){
+  if(!tr||tr.length<2)return '';
+  const la0=tr.reduce((s,p)=>s+p[0],0)/tr.length,k=Math.cos(la0*Math.PI/180);
+  const xs=tr.map(p=>p[1]*k),ys=tr.map(p=>p[0]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const W=300,H=180,pad=14,sc=Math.min((W-2*pad)/((x1-x0)||1e-6),(H-2*pad)/((y1-y0)||1e-6));
+  const X=x=>pad+(x-x0)*sc+((W-2*pad)-(x1-x0)*sc)/2,Y=y=>H-pad-(y-y0)*sc-((H-2*pad)-(y1-y0)*sc)/2;
+  const d=tr.map((p,i)=>(i?'L':'M')+X(p[1]*k).toFixed(1)+' '+Y(p[0]).toFixed(1)).join(' ');
+  const km=(x1-x0)*111.32,bar=[.1,.2,.5,1,2,5,10,20,50].find(v=>v>=km/4)||km/4,bw=bar/111.32*sc;
+  const a=tr[0],z=tr[tr.length-1];
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Traccia del volo vista dall'alto" style="width:100%;height:auto;display:block;background:var(--olive-soft);border-radius:12px">
+    <path d="${d}" fill="none" stroke="var(--olive)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${X(a[1]*k)}" cy="${Y(a[0])}" r="5" fill="#22804f" stroke="#fff" stroke-width="1.5"/><circle cx="${X(z[1]*k)}" cy="${Y(z[0])}" r="5" fill="#b43128" stroke="#fff" stroke-width="1.5"/>
+    <line x1="${W-pad-bw}" y1="${H-8}" x2="${W-pad}" y2="${H-8}" stroke="var(--ink)" stroke-width="2"/><text x="${W-pad}" y="${H-12}" text-anchor="end" font-size="10" fill="var(--ink)">${bar<1?bar*1000+' m':bar+' km'}</text>
+    </svg><p class="hint" style="margin:6px 0 0"><span style="color:#22804f">●</span> decollo · <span style="color:#b43128">●</span> atterraggio · nord in alto</p>`;
+}
 
 /* ---------- orari e durata ---------- */
 function toMin(t){if(!t)return null;const[h,m]=t.split(':');return (+h)*60+(+m)}
@@ -727,7 +788,7 @@ function renderLibretto(){
   if(CONFIGURED&&(!auth||!auth.email))h+=`<div class="card gcard"><strong>Salva il libretto nel tuo Google Drive</strong><p>Ritrovi voli e diario su ogni dispositivo. I dati vanno in una cartella privata del tuo Drive: nessun altro li vede.</p><button class="btn gbtn" data-login>${GLOGO} Accedi con Google</button></div>`;
   if(!all.length){
     h+=`<div class="card empty"><svg class="art" viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 26C38 2 82 2 110 26"/><path d="M10 26C38 14 82 14 110 26"/><path d="M30 12.5v9M50 7.5v8M70 7.5v8M90 12.5v9"/><path d="M16 24L60 62L104 24M42 18L60 62L78 18"/><circle cx="60" cy="64" r="4" fill="currentColor"/></svg>
-      <strong>Il libretto è pronto</strong><p>Registra la prima uscita: un campetto o un volo. Per i voli puoi caricare la traccia .igc della tua app.</p>
+      <strong>Il libretto è pronto</strong><p>Registra la prima uscita: un campetto o un volo. Per i voli puoi caricare la traccia della tua app (Flyskyhy, XCTrack, il vario…).</p>
       <div class="row"><button class="btn amber" data-new="camp">${IC.ground} Campetto</button><button class="btn primary" data-new="volo">${IC.wing} Volo</button></div></div>`;
   }else{
     h+=cammCta();
@@ -974,7 +1035,7 @@ function askDelete(what,onYes,onNo){
 function chooseKind(){
   openSheet('Nuova uscita',`<div class="picks">
     <button class="card pick camp" data-new="camp"><span class="vicon">${IC.ground}</span><span><strong>Campetto</strong><small>Gonfiaggi, esercizi a terra, consigli dell'istruttore, diario</small></span></button>
-    <button class="card pick" data-new="volo"><span class="vicon">${IC.wing}</span><span><strong>Volo</strong><small>Traccia .igc, decollo, quote e durata, diario del volo</small></span></button></div>`);
+    <button class="card pick" data-new="volo"><span class="vicon">${IC.wing}</span><span><strong>Volo</strong><small>Traccia del volo (.igc, .gpx, .kml), decollo, quote e durata, diario del volo</small></span></button></div>`);
 }
 const DIARIO=[['bene','Cosa è andato bene'],['imparato','Cosa ho imparato'],['migliorare','Cosa posso migliorare'],['resta','Cosa resta dentro di me'],['progredire','Come posso progredire']];
 const SCALA=[[1,'Per niente'],[2,'Poco'],[3,'Abbastanza'],[4,'Molto'],[5,'Del tutto']];
@@ -1062,7 +1123,9 @@ function showFlight(id){
    <div class="meta"><span class="chip-t">${esc(f.tipo||'Volo')}</span>${f.esempio?'<span class="chip-t ex">Esempio</span>':''}<span>${fmtDate(f.data)}${f.inizio?' · '+esc(f.inizio)+(f.fine?'–'+esc(f.fine):''):''}</span></div>
    <div class="tiles"><div><b>${fmtDur(f.durata)}</b><span>Durata</span></div><div><b>${f.quotaMax!=null?esc(f.quotaMax)+' m':'—'}</b><span>Quota max</span></div><div><b>${f.distanza!=null?esc(f.distanza)+' km':'—'}</b><span>Distanza</span></div></div>
    ${prof}
-   ${kv([['Atterraggio',f.atterraggio],['Vela',velaName(f)],['Condizioni',f.vento],['Quota decollo',f.quotaDecollo!=null?f.quotaDecollo+' m':'']])}
+   ${f.traccia?`<div class="card profile"><span class="lbl">La traccia${f.lunghezza?' · '+esc(f.lunghezza)+' km percorsi':''}</span>${trackSvg(f.traccia)}</div>`:''}
+   ${kv([['Atterraggio',f.atterraggio],['Vela',velaName(f)],['Condizioni',f.vento],['Quota decollo',f.quotaDecollo!=null?f.quotaDecollo+' m':''],['Dislivello',f.dislivello!=null?f.dislivello+' m':''],['Salita massima',f.salitaMax?'+'+String(f.salitaMax).replace('.',',')+' m/s':''],['Velocità massima',f.velMax?f.velMax+' km/h':'']])}
+   ${/^https?:\/\//.test(f.xcontest||'')?`<a class="btn ghost" href="${esc(f.xcontest)}" target="_blank" rel="noopener">Apri il volo su ${/xcontest/i.test(f.xcontest)?'XContest':'web'} ↗</a>`:''}
    ${f.note?`<div><span class="lbl">Note tecniche</span><p style="margin:4px 0 0;white-space:pre-wrap">${esc(f.note)}</p></div>`:''}
    ${istrView(f)}
    ${diaryView(f,'Dove ho sentito paura o tensione')}`,
@@ -1073,8 +1136,8 @@ function showFlight(id){
 function editFlight(f){
   const isNew=!f;f=f?{...f}:{data:today(),tipo:'Volo con istruttore'};
   openSheet(isNew?'Nuovo volo':'Modifica volo',`<form id="ff" class="picks" style="gap:14px">${isNew?istrReminder():''}
-    <label class="drop" for="igc" id="drop"><span class="vicon">${IC.file}</span><span><strong>Carica la traccia .igc</strong><small id="igc-msg">Da XCTrack, Flyskyhy o dal vario: data, durata, quote e distanza si compilano da sole.</small></span></label>
-    <input type="file" id="igc" accept=".igc,.IGC,text/plain" hidden>
+    <label class="drop" for="igc" id="drop"><span class="vicon">${IC.file}</span><span><strong>${f.traccia||f.profilo?'Sostituisci la traccia':'Carica la traccia del volo'}</strong><small id="igc-msg">File .igc, .gpx o .kml da Flyskyhy, XCTrack, il vario o un'altra app: data, orari, quote e distanza si compilano da soli.</small></span></label>
+    <input type="file" id="igc" hidden>
     <div class="card fs"><p class="fs-title">Quando e dove</p>
       <div class="grid2"><div class="field"><label for="f-data">Data</label><input type="date" id="f-data" value="${esc(f.data)}" required></div>
         <div class="field"><label for="f-tipo">Tipo</label><select id="f-tipo">${TIPI.map(t=>`<option ${t===f.tipo?'selected':''}>${t}</option>`).join('')}</select></div></div>
@@ -1087,6 +1150,7 @@ function editFlight(f){
     <div class="card fs"><p class="fs-title">Vela e condizioni</p>
       ${velaSelect('f-vela',f)}
       <div class="field"><label for="f-vento">Condizioni</label><input id="f-vento" value="${esc(f.vento)}" placeholder="es. brezza da sud, 10 km/h"></div>
+      <div class="field"><label for="f-xc">Link al volo su XContest (o altro sito)</label><input id="f-xc" inputmode="url" autocapitalize="off" autocorrect="off" value="${esc(f.xcontest)}" placeholder="incolla l'indirizzo del volo"></div>
       <div class="field"><label for="f-note">Note tecniche</label><textarea id="f-note" placeholder="Decollo, virate, avvicinamento, atterraggio">${esc(f.note)}</textarea></div>
       <div class="field"><label for="f-istr">Cosa mi ha detto l'istruttore</label><textarea id="f-istr" placeholder="Correzioni, cose da ripetere">${esc(f.istruttore)}</textarea></div></div>
     ${diaryForm(f,false)}
@@ -1094,16 +1158,21 @@ function editFlight(f){
   let umore=f.umore||'',extra={};
   $('#cancel').onclick=()=>isNew?closeSheet():showFlight(f.id);
   wireMood(()=>umore,v=>umore=v);wireComfort(f);wireDur('f-dur',f.durata);wireSiteHint('f-sito');
-  $('#igc').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const r=parseIGC(await file.text());
-    extra={quotaDecollo:r.quotaDecollo,quotaAtterraggio:r.quotaAtterraggio,decLat:r.decLat,decLon:r.decLon,profilo:r.profilo};
-    $('#f-data').value=r.data;setTimes('f-dur',localHM(r.data,r.t0),localHM(r.data,r.t1));$('#f-qmax').value=r.quotaMax;$('#f-dist').value=r.distanza;
-    if(!$('#f-sito').value){const s=guessSite(r.decLat,r.decLon);if(s)$('#f-sito').value=s}
-    $('#drop').classList.add('ok');$('#igc-msg').textContent=`Letto: ${fmtDur(r.durata)} di volo, decollo a ${r.quotaDecollo} m, quota massima ${r.quotaMax} m.`;
-  }catch(err){$('#igc-msg').textContent=err.message||'Non riesco a leggere il file. Controlla che sia un .igc.'}};
+  $('#igc').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{
+    if(file.size>15e6)throw new Error('Il file è troppo grande per essere una traccia di volo.');
+    const r=parseTrack(await file.text(),file.name);
+    extra={quotaDecollo:r.quotaDecollo,quotaAtterraggio:r.quotaAtterraggio,decLat:r.decLat,decLon:r.decLon,attLat:r.attLat,attLon:r.attLon,profilo:r.profilo,traccia:r.traccia,
+      dislivello:r.dislivello,lunghezza:r.lunghezza,velMax:r.velMax,salitaMax:r.salitaMax,fileTraccia:file.name};
+    $('#f-data').value=r.data;if(r.timed)setTimes('f-dur',localHM(r.data,r.t0),localHM(r.data,r.t1));if(r.quotaMax!=null)$('#f-qmax').value=r.quotaMax;$('#f-dist').value=r.distanza;
+    if(!$('#f-sito').value){const s=guessSite(r.decLat,r.decLon,'decollo');if(s){$('#f-sito').value=s;$('#f-sito').dispatchEvent(new Event('input'))}}
+    if(!$('#f-att').value){const s=guessSite(r.attLat,r.attLon,'atterraggio');if(s)$('#f-att').value=s}
+    $('#drop').classList.add('ok');
+    $('#igc-msg').textContent=`Letto (${r.fmt}): `+[r.durata!=null?fmtDur(r.durata)+' di volo':'',r.quotaDecollo!=null?'decollo a '+r.quotaDecollo+' m':'',r.quotaMax!=null?'quota massima '+r.quotaMax+' m':'',r.distanza+' km dal decollo'].filter(Boolean).join(', ')+'.'+(r.scartati?` Ho tolto ${r.scartati} min a terra prima o dopo il volo.`:'')+(r.timed?'':' Il file non ha gli orari: inseriscili a mano.');
+  }catch(err){$('#igc-msg').textContent=err.message||'Non riesco a leggere il file. Usa un file .igc, .gpx o .kml.'}};
   $('#ff').onsubmit=async e=>{e.preventDefault();
     const num=id=>{const v=$(id).value;return v===''?null:+v};
     const doc={...f,...extra,data:$('#f-data').value,tipo:$('#f-tipo').value,sito:$('#f-sito').value.trim(),atterraggio:$('#f-att').value.trim(),
-      ...readTimes('f-dur',f.durata),quotaMax:num('#f-qmax'),distanza:num('#f-dist'),...readVela('f-vela'),vento:$('#f-vento').value.trim(),
+      ...readTimes('f-dur',f.durata),quotaMax:num('#f-qmax'),distanza:num('#f-dist'),...readVela('f-vela'),vento:$('#f-vento').value.trim(),xcontest:$('#f-xc').value.trim(),
       note:$('#f-note').value.trim(),istruttore:$('#f-istr').value.trim(),...readDiary(f,umore)};
     delete doc.esempio;const id=doc.id||('v'+Date.now());delete doc.id;doc.creato=doc.creato||Date.now();
     await saveDoc('voli',id,doc);showFlight(id);toast('Volo salvato')};
