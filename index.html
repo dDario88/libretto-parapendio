@@ -163,7 +163,7 @@ button.card{width:100%;text-align:left;cursor:pointer;color:var(--ink);font:inhe
 
 /* barra in basso */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--paper);border-top:1px solid var(--line);padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabbar-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabbar-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}.tabbar button{font-size:.68rem;white-space:nowrap;padding-left:0;padding-right:0}.tabbar button .pillbg{width:46px}
 .tabbar button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;color:var(--muted);cursor:pointer;font:600 .74rem var(--f-label);letter-spacing:.08em;text-transform:uppercase}
 .tabbar button .pillbg{display:grid;place-items:center;width:52px;height:30px;border-radius:99px}
 .tabbar button[aria-selected="true"]{color:var(--olive)}
@@ -540,6 +540,25 @@ textarea{min-height:88px;resize:vertical;font-family:var(--f-diary);line-height:
   .toast{bottom:32px;left:calc(50% + 150px)}
   .cf-view .radar,.cf-radar .radar{max-width:440px;margin-inline:auto}
 }
+.meteo-cta{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--olive);background:var(--olive-soft);cursor:pointer}.meteo-cta small{display:block;color:var(--muted)}
+.mtab-wrap{overflow-x:auto;padding:10px;flex:none;min-height:min-content}.mtab{border-collapse:collapse;font-size:12px;min-width:100%}.mtab th,.mtab td{padding:5px 4px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+.mtab tbody th{text-align:left;color:var(--muted);font-weight:600;position:sticky;left:0;background:var(--paper)}.mtab thead th{font-size:13px;border-radius:6px}.mtab thead th.g{background:#d5efdf}.mtab thead th.y{background:#f8e7b8}.mtab thead th.r{background:#f6d2cf}.mtab thead th:first-child{background:var(--paper);position:sticky;left:0;z-index:2;text-align:left;color:var(--muted);font-size:12px;border-radius:0}.mtab tbody th{z-index:2;box-shadow:6px 0 6px -5px rgba(16,40,61,.25)}.mtab thead th:first-child{box-shadow:6px 0 6px -5px rgba(16,40,61,.25)}.mdet summary .lbl small{font-weight:400;color:var(--muted)}
+.mtab td b{display:block;font-size:13px}.mtab td small{display:block;color:var(--muted);font-size:10px}.warr{width:15px;height:15px;display:block;margin:0 auto 1px;color:var(--olive)}.acc.scarso{color:#b43128}.acc.medio{color:#c98a00}.acc.buono{color:#22804f}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.mbtns .btn{flex:1 1 160px}.mlist{list-style:none;padding:0;margin:6px 0 0}.mlist li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.mlist small{color:var(--muted)}.mlist em{color:var(--muted);font-size:13px}.mlist b{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;text-align:right;font-size:13px}.mlist li>span{min-width:0}.mlist .warr{margin:0}
+.pge .row{margin-top:10px;flex-wrap:wrap}
+.mverd{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--paper)}.mverd p{margin:2px 0 0;color:var(--muted);font-size:14px}.mverd strong{font-size:18px}
+.mdot{flex:none;width:16px;height:16px;border-radius:50%;margin-top:4px;background:var(--muted)}.mverd.g .mdot{background:#22804f}.mverd.y .mdot{background:#e0a400}.mverd.r .mdot{background:#b43128}
+.mverd.g{background:#e6f5ec}.mverd.y{background:#fdf3d8}.mverd.r{background:#fbe4e2}
+.mhero{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}.rose{width:150px;height:150px}.mnow{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted);min-width:0}
+.mnow .big{font-size:34px;line-height:1;color:var(--ink)}.mnow .big small{font-size:14px;color:var(--muted)}.mnow b{color:var(--ink)}
+.tag{align-self:flex-start;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}.tag.ok{background:#d5efdf;color:#1d6b43}.tag.no{background:#f6d2cf;color:#9a2a22}
+.obs{display:block;border-left:3px solid #c98a00;padding-left:7px;margin-top:4px}.obs small{display:block}
+.rose-l{grid-column:1/-1;margin:0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.rose-l i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}.rose-l .g{background:#7cc49a}.rose-l .b{background:#1d6fb8}.rose-l .o{background:#c98a00}
+.dchart{width:100%;height:auto;display:block}.legend{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 0;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:16px;height:3px;margin-right:5px;vertical-align:3px;border-radius:2px}.legend i.dash{background:repeating-linear-gradient(90deg,#1d6fb8 0 5px,transparent 5px 9px)}.legend i.dot{background:repeating-linear-gradient(90deg,#10283d 0 2px,transparent 2px 6px)}
+.mtab thead th[data-h]{cursor:pointer}.mtab thead th.sel{outline:2.5px solid var(--ink);outline-offset:-2px}.sky{width:24px;height:22px;display:block;margin:0 auto}
+.mtab td.pr{background:linear-gradient(0deg,rgba(180,49,40,calc(var(--p)*.006)),rgba(180,49,40,calc(var(--p)*.006)));font-weight:600}
+.mdet summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}.mdet summary::-webkit-details-marker{display:none}.mdet summary>span:last-child{font-size:14px}.mdet summary::after{content:'Mostra di più';font-size:12px;color:var(--olive);font-weight:600}.mdet[open] summary::after{content:'Mostra meno'}.mdet>p{margin:8px 0 0}
+.mlinks{margin-top:2px}.mlinks a.chip{text-decoration:none}
 </style>
 </head>
 <body>
@@ -565,6 +584,7 @@ textarea{min-height:88px;resize:vertical;font-family:var(--f-diary);line-height:
   <p class="status" id="status" hidden></p>
   <section class="view" id="v-libretto"></section>
   <section class="view" id="v-vele" hidden></section>
+  <section class="view" id="v-meteo" hidden></section>
   <section class="view" id="v-scadenze" hidden></section>
   <section class="view" id="v-checklist" hidden></section>
   <section class="view" id="v-tessera" hidden></section>
@@ -578,6 +598,7 @@ textarea{min-height:88px;resize:vertical;font-family:var(--f-diary);line-height:
   <div class="tabbar-in" role="tablist">
     <button role="tab" id="tab-libretto" data-tab="libretto" aria-selected="true"><span class="pillbg"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/></svg></span>Libretto</button>
     <button role="tab" id="tab-vele" data-tab="vele" aria-selected="false"><span class="pillbg"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 10c5.5-6.5 13.5-6.5 19 0"/><path d="M2.5 10c5.5-3 13.5-3 19 0"/><path d="M4.5 9.2L12 20l7.5-10.8M9 7.5L12 20l3-12.5"/></svg></span>Vele e siti</button>
+    <button role="tab" id="tab-meteo" data-tab="meteo" aria-selected="false"><span class="pillbg"><svg class="i" viewBox="0 0 24 24"><path d="M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span>Meteo</button>
     <button role="tab" id="tab-scadenze" data-tab="scadenze" aria-selected="false"><span class="pillbg"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Scadenze</button>
     <button role="tab" id="tab-checklist" data-tab="checklist" aria-selected="false"><span class="pillbg"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 8.5L12 4l9.5 4.5L12 13z"/><path d="M6.5 10.5v4.5c3.2 2.3 7.8 2.3 11 0v-4.5M21.5 8.5v5"/></svg></span><span id="tab-study-l">Studio</span></button>
     <button role="tab" id="tab-tessera" data-tab="tessera" aria-selected="false"><span class="pillbg"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.3 16.2c.6-1.6 1.8-2.5 3.2-2.5s2.6.9 3.2 2.5M14 10h4.5M14 13.5h3"/></svg></span>Documenti</button>
@@ -1016,9 +1037,9 @@ function trainChecklist(){
   };
   draw();
 }
-function renderAll(){renderHero();renderLibretto();renderVele();renderScadenze();renderChecklist();renderDocs();renderImpostazioni();renderCammino()}
+function renderAll(){renderHero();renderLibretto();renderVele();renderMeteo();renderScadenze();renderChecklist();renderDocs();renderImpostazioni();renderCammino()}
 function setTab(t){tab=t;for(const b of document.querySelectorAll('.tabbar button'))b.setAttribute('aria-selected',b.dataset.tab===(t==='cammino'?'libretto':t));
-  for(const id of ['libretto','vele','scadenze','checklist','tessera','impostazioni','cammino'])$('#v-'+id).hidden=id!==t;$('#fab').hidden=t!=='libretto';window.scrollTo(0,0)}
+  for(const id of ['libretto','vele','meteo','scadenze','checklist','tessera','impostazioni','cammino'])$('#v-'+id).hidden=id!==t;$('#fab').hidden=t!=='libretto';window.scrollTo(0,0)}
 
 /* ---------- fogli ---------- */
 function closeSheet(){$('#sheet-root').innerHTML=''}
@@ -1571,7 +1592,7 @@ function ruoloLab(r){return (RUOLI.find(x=>x[0]===r)||[,''])[1]}
 function ventiChips(v){return (v||[]).length?`<span class="venti">${v.map(x=>`<b>${x}</b>`).join('')}</span>`:''}
 function renderSiti(){
   const list=siti(),sug=sitiSuggeriti();
-  let h=`<div class="vhead"><h2>I miei siti</h2><button class="btn primary small" id="add-sito">+ Aggiungi</button></div>`;
+  let h=`<button class="card meteo-cta" id="meteo-open"><span class="vicon">🌬️</span><span><strong>Meteo e vento</strong><small>Vento al suolo e in quota, brezze e termiche nei tuoi siti, confrontando sei modelli meteo</small></span></button><div class="vhead"><h2>I miei siti</h2><button class="btn primary small" id="add-sito">+ Aggiungi</button></div>`;
   if(!list.length)h+=`<div class="card empty"><strong>Nessun sito salvato</strong><p>Decolli, atterraggi e campetti dove vai di solito, con i venti adatti, le note e il link alle previsioni. Li ritrovi pronti quando registri un'uscita.</p></div>`;
   h+=list.map(s=>{const u=usciteAt(s);const nv=u.filter(f=>!isCamp(f)).length,nc=u.length-nv;
     const sub=[ruoloLab(s.ruolo),s.quota&&s.quota+' m'].filter(Boolean).join(' · ');
@@ -1589,10 +1610,10 @@ function showSito(id){
     <div class="meta">${s.ruolo?`<span class="chip-t${s.ruolo==='campo'?' camp':''}">${ruoloLab(s.ruolo)}</span>`:''}${s.quota?`<span>${esc(s.quota)} m</span>`:''}</div>
     ${(s.venti||[]).length?`<div><span class="lbl">Venti adatti</span><div style="margin-top:6px">${ventiChips(s.venti)}</div></div>`:''}
     ${s.note?`<div><span class="lbl">Note</span><p style="margin:4px 0 0;white-space:pre-wrap">${esc(s.note)}</p></div>`:''}
-    <div class="row">${s.meteo?`<a class="btn primary small" href="${esc(s.meteo)}" target="_blank" rel="noopener">Previsioni</a>`:''}<a class="btn small" href="${esc(mapUrl(s))}" target="_blank" rel="noopener">${IC_PIN} Mappa</a></div>
+    <div class="row"><button class="btn primary small" id="s-meteo-go">Meteo e vento</button>${coordsOf(s)?`<button class="btn small" id="s-pge">Siti vicini</button>`:''}${s.meteo?`<a class="btn small" href="${esc(s.meteo)}" target="_blank" rel="noopener">La tua pagina meteo</a>`:''}<a class="btn small" href="${esc(mapUrl(s))}" target="_blank" rel="noopener">${IC_PIN} Mappa</a></div>
     ${u.length?`<span class="lbl">Le tue uscite qui</span>${u.slice(0,8).map(entryCard).join('')}`:'<p class="hint">Non hai ancora uscite registrate in questo sito.</p>'}`,
     `<button class="btn primary" id="edit">Modifica</button><button class="btn danger" id="del">Elimina</button>`);
-  $('#edit').onclick=()=>editSito(s);
+  $('#edit').onclick=()=>editSito(s);$('#s-meteo-go').onclick=()=>meteoSheet(s);if($('#s-pge'))$('#s-pge').onclick=()=>{const c=coordsOf(s);pgeVicini(c.lat,c.lon,'Vicino a '+s.nome)};
   $('#del').onclick=()=>askDelete('il sito (le uscite restano)',()=>{putItem('tessere',s.id,{eliminato:true,agg:Date.now()});commit();closeSheet();toast('Sito eliminato')},()=>showSito(id));
 }
 function editSito(s){
@@ -1604,14 +1625,16 @@ function editSito(s){
     <div class="field"><span class="lbl">Venti adatti</span><div class="chips" id="s-venti">${VENTI.map(x=>`<button type="button" class="chip" data-vento="${x}" aria-pressed="${vv.has(x)}">${x}</button>`).join('')}</div></div>
     <div class="field"><label for="s-note">Note</label><textarea id="s-note" placeholder="Accesso, parcheggio, ostacoli, cosa dicono gli istruttori">${esc(s.note)}</textarea></div>
     <div class="field"><label for="s-meteo">Link alle previsioni</label><input id="s-meteo" inputmode="url" autocapitalize="off" autocorrect="off" value="${esc(s.meteo)}" placeholder="incolla l'indirizzo della pagina meteo che usi"></div>
-    ${s.lat!=null?`<p class="hint" style="margin:0">Posizione presa dalla traccia .igc: la mappa si apre sul punto del decollo.</p>`:''}
+    <div class="field"><label for="s-pos">Posizione (latitudine, longitudine)</label><input id="s-pos" inputmode="decimal" autocapitalize="off" value="${s.lat!=null?esc((+s.lat).toFixed(5)+', '+(+s.lon).toFixed(5)):''}" placeholder="es. 45.8123, 9.7234"><button type="button" class="btn small" id="s-gps" style="margin-top:6px">${IC_PIN} Usa la mia posizione</button><p class="hint" style="margin:4px 0 0">Serve per il meteo e la mappa. Si compila da sola anche dalla traccia di un volo partito da qui.</p></div>
   </form>`,`<button class="btn primary" type="submit" form="sf">Salva sito</button><button class="btn ghost" type="button" id="cancel">Annulla</button>`);
   let ruolo=s.ruolo;
   $('#cancel').onclick=()=>isNew?closeSheet():showSito(s.id);
   $('#s-ruolo').onclick=e=>{const b=e.target.closest('[data-ruolo]');if(!b)return;ruolo=b.dataset.ruolo;$('#s-ruolo').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
   $('#s-venti').onclick=e=>{const b=e.target.closest('[data-vento]');if(!b)return;const k=b.dataset.vento;vv.has(k)?vv.delete(k):vv.add(k);b.setAttribute('aria-pressed',vv.has(k))};
+  $('#s-gps').onclick=()=>{if(!navigator.geolocation)return toast('Posizione non disponibile');navigator.geolocation.getCurrentPosition(p=>{$('#s-pos').value=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5);toast('Posizione inserita')},()=>toast('Non riesco a leggere la posizione'),{timeout:10000})};
   $('#sf').onsubmit=e=>{e.preventDefault();const id=s.id||('sito-'+Date.now());const q=$('#s-quota').value;let url=$('#s-meteo').value.trim();if(url&&!/^https?:\/\//i.test(url))url='https://'+url;
-    putItem('tessere',id,{tipo:'sito',nome:$('#s-nome').value.trim(),ruolo,quota:q===''?null:+q,venti:VENTI.filter(x=>vv.has(x)),note:$('#s-note').value.trim(),meteo:url,lat:s.lat??null,lon:s.lon??null,agg:Date.now()});
+    const pm=($('#s-pos').value||'').replace(/;/g,',').match(/(-?\d+(?:[.,]\d+)?)\s*[, ]\s*(-?\d+(?:[.,]\d+)?)/);const pla=pm?+pm[1].replace(',','.'):null,plo=pm?+pm[2].replace(',','.'):null;const posOk=pm&&Math.abs(pla)<=90&&Math.abs(plo)<=180;
+    putItem('tessere',id,{tipo:'sito',nome:$('#s-nome').value.trim(),ruolo,quota:q===''?null:+q,venti:VENTI.filter(x=>vv.has(x)),note:$('#s-note').value.trim(),meteo:url,lat:posOk?pla:(($('#s-pos').value||'').trim()?s.lat??null:null),lon:posOk?plo:(($('#s-pos').value||'').trim()?s.lon??null:null),agg:Date.now()});
     commit();showSito(id);toast('Sito salvato')};
 }
 function siteOptions(ruoli){return siti().filter(s=>ruoli.includes(s.ruolo)).map(s=>`<option value="${esc(s.nome)}">`).join('')}
@@ -1619,6 +1642,278 @@ function wireSiteHint(inputId){const el=$('#'+inputId);if(!el)return;let hint=do
   const upd=()=>{const s=sitoBy(el.value);hint.hidden=!s;if(s)hint.innerHTML=`${IC_PIN} <span>${[(s.venti||[]).length?'Venti adatti: '+s.venti.join(', '):'',s.note].filter(Boolean).map(esc).join(' · ')||'Sito salvato'}</span>${s.meteo?` · <a href="${esc(s.meteo)}" target="_blank" rel="noopener">previsioni</a>`:''}`};
   el.addEventListener('input',upd);upd()}
 
+
+/* ---------- meteo e vento (Open-Meteo, più modelli a confronto) ---------- */
+const MM=[
+ {k:'arpae',nome:'ICON-2I',ente:'ItaliaMeteo-ARPAE',km:'2 km',ids:['italia_meteo_arpae_icon_2i']},
+ {k:'d2',nome:'ICON-D2',ente:'DWD, Germania',km:'2 km',ids:['icon_d2','dwd_icon_d2']},
+ {k:'arome',nome:'AROME',ente:'Météo-France',km:'2,5 km',ids:['meteofrance_arome_france','meteofrance_seamless']},
+ {k:'ch',nome:'ICON-CH',ente:'MeteoSvizzera',km:'1–2 km',ids:['meteoswiss_icon_ch1','meteoswiss_icon_ch2']},
+ {k:'ecmwf',nome:'IFS',ente:'ECMWF, Europa',km:'25 km',ids:['ecmwf_ifs025','ecmwf_ifs']},
+ {k:'gfs',nome:'GFS',ente:'NOAA, USA',km:'13–25 km',ids:['gfs_seamless','gfs_global']}];
+const MV_FULL='wind_speed_10m,wind_direction_10m,wind_gusts_10m,wind_speed_850hPa,wind_direction_850hPa,wind_speed_700hPa,wind_direction_700hPa,temperature_2m,dew_point_2m,cloud_cover,cloud_cover_low,precipitation,cape,weather_code';
+const MV_BASE='wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m,dew_point_2m,cloud_cover,cloud_cover_low,precipitation,weather_code';
+const LIM={suolo:15,raff:22,q15:25,rossoSuolo:22,rossoRaff:30,rossoQ15:32};
+const sett=d=>d==null?'':VENTI[Math.round(((d%360)+360)%360/45)%8];
+const angDiff=(a,b)=>{const d=Math.abs(((a-b)%360+540)%360-180);return d};
+const SETT_DEG={N:0,NE:45,E:90,SE:135,S:180,SO:225,O:270,NO:315};
+function med(a){a=a.filter(v=>v!=null&&isFinite(v)).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function cmean(ds,ws){let x=0,y=0,n=0;ds.forEach((d,i)=>{if(d==null)return;const w=Math.max(1,ws&&ws[i]||1);x+=Math.sin(d*Math.PI/180)*w;y+=Math.cos(d*Math.PI/180)*w;n++});if(!n)return null;return (Math.atan2(x,y)*180/Math.PI+360)%360}
+function coordsOf(s){if(s.lat!=null&&s.lon!=null)return {lat:+s.lat,lon:+s.lon};const n=norm(s.nome);const fs=flights.filter(f=>f.decLat!=null&&norm(f.sito)===n);if(fs.length)return {lat:fs.reduce((a,f)=>a+f.decLat,0)/fs.length,lon:fs.reduce((a,f)=>a+f.decLon,0)/fs.length};return null}
+async function meteoFetch(lat,lon,force){
+  const key='lv-meteo:'+lat.toFixed(3)+','+lon.toFixed(3);let cache=null;try{cache=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+  if(cache&&!force&&Date.now()-cache.t<45*60e3)return cache;
+  const one=async(id,vars)=>{const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&hourly=${vars}&models=${id}&forecast_days=3&timezone=Europe%2FRome&wind_speed_unit=kmh`;
+    const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+  const res=await Promise.all(MM.map(async m=>{for(const id of m.ids){for(const v of [MV_FULL,MV_BASE]){try{const j=await one(id,v);
+      const ws=(j.hourly||{}).wind_speed_10m||[];if(ws.some(x=>x!=null))return {k:m.k,elev:j.elevation,h:j.hourly}}catch(e){}}}return {k:m.k,h:null}}));
+  const ok=res.filter(r=>r.h);
+  if(!ok.length){if(cache)return {...cache,vecchio:true};throw new Error('offline')}
+  const out={t:Date.now(),lat,lon,mod:res};try{localStorage.setItem(key,JSON.stringify(out))}catch(e){}
+  return out;
+}
+/* analisi di un'ora: valori di consenso tra i modelli */
+function meteoOra(data,ti){
+  const ms=data.mod.filter(m=>m.h&&m.h.wind_speed_10m&&m.h.wind_speed_10m[ti]!=null);
+  const g=(v)=>ms.map(m=>m.h[v]?m.h[v][ti]:null);
+  const ws=g('wind_speed_10m'),wd=g('wind_direction_10m'),q15=g('wind_speed_850hPa'),d15=g('wind_direction_850hPa');
+  const o={n:ms.length,ws:med(ws),wg:med(g('wind_gusts_10m')),wd:cmean(wd,ws),q15:med(q15),d15:cmean(d15,q15),q30:med(g('wind_speed_700hPa')),d30:cmean(g('wind_direction_700hPa'),g('wind_speed_700hPa')),
+    t:med(g('temperature_2m')),td:med(g('dew_point_2m')),cc:med(g('cloud_cover')),ccl:med(g('cloud_cover_low')),pr:med(g('precipitation')),cape:med(g('cape')),
+    tuono:g('weather_code').filter(c=>c!=null&&c>=95).length,pioggia:g('precipitation').filter(p=>p!=null&&p>=.3).length};
+  const wsv=ws.filter(v=>v!=null);o.spread=wsv.length>1?Math.max(...wsv)-Math.min(...wsv):0;
+  o.dspread=o.wd==null?0:Math.max(0,...wd.map((d,i)=>d==null||(ws[i]||0)<4?0:angDiff(d,o.wd)));
+  o.accordo=o.n<2?'—':(o.spread<=8&&(o.dspread<=45||o.ws<6))?'buono':(o.spread<=14&&(o.dspread<=90||o.ws<6))?'medio':'scarso';
+  return o}
+function meteoGiudizio(o,site){const r=[],y=[];
+  if(o.tuono>=Math.max(1,o.n/3)||o.cape>1200)r.push('rischio temporali');
+  if(o.pioggia>=Math.max(1,o.n/2))r.push('pioggia');
+  if(o.ws>LIM.rossoSuolo)r.push('vento al suolo forte');if(o.wg>LIM.rossoRaff)r.push('raffiche forti');if(o.q15>LIM.rossoQ15)r.push('vento in quota forte');
+  if(!r.length){
+    if(o.ws>LIM.suolo)y.push('vento al suolo sostenuto');if(o.wg>LIM.raff)y.push('raffiche');if(o.q15>LIM.q15)y.push('vento in quota sostenuto');
+    if(o.cape>500)y.push('aria instabile, possibili temporali');
+    const v=(site&&site.venti)||[];if(v.length&&o.ws>5&&o.wd!=null&&!v.some(x=>angDiff(SETT_DEG[x],o.wd)<=30))y.push('direzione non adatta al sito');
+    if(o.accordo==='scarso')y.push('i modelli non sono d’accordo')}
+  return {liv:r.length?'r':y.length?'y':'g',motivi:r.length?r:y}}
+function brezzaStima(data,idx,site){
+  const ore=idx.filter(x=>x.h>=10&&x.h<=16).map(x=>meteoOra(data,x.i));if(!ore.length)return '';
+  const sole=med(ore.map(o=>o.ccl??o.cc))<60&&!ore.some(o=>o.pioggia>=Math.max(1,o.n/2));
+  const sin=med(ore.map(o=>o.q15)),sd=cmean(ore.map(o=>o.d15),ore.map(o=>o.q15));
+  const v=(site&&site.venti)||[];const esp=v[0];
+  const FIN={N:null,NE:'dalle 9 alle 12',E:'dalle 9 alle 13',SE:'dalle 10 alle 14',S:'dalle 11 alle 16',SO:'dalle 12 alle 17',O:'dalle 13 alle 18',NO:'dalle 15 alle 18'};
+  let t='';
+  if(!sole)t='Cielo coperto o pioggia nelle ore centrali: il sole scalda poco i versanti, quindi brezze deboli o assenti.';
+  else if(sin!=null&&sin>25)t=`Vento meteo forte in quota (${Math.round(sin)} km/h da ${sett(sd)}): copre le brezze e domina la giornata.`;
+  else{
+    t='Giornata da brezze: con il sole i versanti si scaldano e l’aria li risale; in valle il vento va dalla pianura verso i monti dalla tarda mattinata e si rinforza nel primo pomeriggio.';
+    if(esp){t+=FIN[esp]?` Sul tuo pendio, esposto a ${v.join('-')}, la brezza dovrebbe salire da ${esp} più o meno ${FIN[esp]}.`:` Il tuo pendio è esposto a nord: prende poco sole e la brezza sarà debole o tardiva.`;
+      if(sin!=null&&sin>=10&&sd!=null){const dd=angDiff(sd,SETT_DEG[esp]);
+        if(dd<=60)t+=` Il vento in quota (${Math.round(sin)} km/h da ${sett(sd)}) va nello stesso verso: si somma alla brezza, attenzione all’intensità.`;
+        else if(dd>=120)t+=` Il vento in quota (${Math.round(sin)} km/h da ${sett(sd)}) va contro la brezza: possibili turbolenze e zona di sottovento sul tuo pendio.`}}
+    else t+=' Indica i venti adatti nella scheda del sito per avere una stima sul tuo pendio.'}
+  return t}
+const arrowW=(d,c='currentColor')=>d==null?'':`<svg class="warr" viewBox="0 0 20 20" style="transform:rotate(${Math.round(d+180)}deg)" aria-hidden="true"><path d="M10 2L15 11H11.5V18H8.5V11H5Z" fill="${c}"/></svg>`;
+/* icone del cielo, disegnate nello stile delle schede */
+function skyIco(o){const sun='<circle cx="10" cy="9" r="4.2" fill="#f2b33d"/>'+[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${10+Math.cos(r)*6}" y1="${9+Math.sin(r)*6}" x2="${10+Math.cos(r)*8}" y2="${9+Math.sin(r)*8}" stroke="#f2b33d" stroke-width="1.4" stroke-linecap="round"/>`}).join('');
+  const cl=(x,y,c='#c9d3dd')=>`<path d="M${x-6} ${y+4}h12a3.5 3.5 0 0 0 0-7a5 5 0 0 0-9.4-1.2A3.6 3.6 0 0 0 ${x-6} ${y+4}z" transform="translate(${x*0} 0)" fill="${c}"/>`;
+  let g;if(o.tuono>=Math.max(1,o.n/3))g=cl(12,9,'#7d8a97')+'<path d="M11 14l-2 4h3l-2 4" stroke="#f2b33d" stroke-width="1.6" fill="none"/>';
+  else if(o.pioggia>=Math.max(1,o.n/2))g=cl(12,9,'#9aa7b5')+'<path d="M8 15l-1 3M12 15l-1 3M16 15l-1 3" stroke="#3b7fc4" stroke-width="1.4" stroke-linecap="round"/>';
+  else if((o.cc??0)>75)g=cl(12,11);else if((o.cc??0)>35)g=sun+cl(14,12,'#dfe6ee');else g=sun;
+  return `<svg class="sky" viewBox="0 0 24 22" aria-hidden="true">${g}</svg>`}
+/* previsioni a ventaglio (ensemble): quante versioni del modello superano i limiti */
+async function meteoEns(lat,lon,force){
+  const key='lv-ens:'+lat.toFixed(3)+','+lon.toFixed(3);let c=null;try{c=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+  if(c&&!force&&Date.now()-c.t<90*60e3)return c;
+  for(const m of [['icon_d2','ICON-D2-EPS'],['icon_eu','ICON-EU-EPS'],['icon_seamless','ICON-EPS']]){try{
+    const r=await fetch(`https://ensemble-api.open-meteo.com/v1/ensemble?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&hourly=wind_speed_10m,wind_gusts_10m&models=${m[0]}&forecast_days=3&timezone=Europe%2FRome&wind_speed_unit=kmh`);
+    if(!r.ok)continue;const j=await r.json();const h=j.hourly||{};const ws=Object.keys(h).filter(k=>/^wind_speed_10m(_member\d+)?$/.test(k)),wg=Object.keys(h).filter(k=>/^wind_gusts_10m(_member\d+)?$/.test(k));
+    if(ws.length<5)continue;
+    const out={t:Date.now(),nome:m[1],n:ws.length,time:h.time,p:[],lo:[],hi:[]};
+    h.time.forEach((_,i)=>{const v=ws.map(k=>h[k][i]).filter(x=>x!=null).sort((a,b)=>a-b),g=wg.map(k=>h[k][i]);if(!v.length){out.p.push(null);out.lo.push(null);out.hi.push(null);return}
+      let over=0;ws.forEach((k,j)=>{const a=h[k][i],b=wg[j]?h[wg[j]][i]:null;if((a!=null&&a>LIM.suolo)||(b!=null&&b>LIM.raff))over++});
+      out.p.push(Math.round(over/ws.length*100));out.lo.push(v[Math.floor(v.length*.1)]);out.hi.push(v[Math.min(v.length-1,Math.floor(v.length*.9))])});
+    try{localStorage.setItem(key,JSON.stringify(out))}catch(e){}return out}catch(e){}}
+  return c||null}
+/* vento misurato: ARPA Lombardia, OpenWindMap, aeroporti */
+async function meteoStazioni(lat,lon,force){
+  const key='lv-staz:'+lat.toFixed(2)+','+lon.toFixed(2);let c=null;try{c=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+  if(c&&!force&&Date.now()-c.t<10*60e3)return c.s;
+  const P={lat,lon},out=[];const kt=1.852,ms=3.6;
+  const jobs=[
+   (async()=>{/* ARPA Lombardia: anagrafica + ultimi dati */
+     const an=await (await fetch('https://www.dati.lombardia.it/resource/nf78-nj6b.json?$limit=2000&$where='+encodeURIComponent("tipologia in('Velocità Vento','Direzione Vento') AND (storico='N' OR storico IS NULL)"))).json();
+     const st={};for(const r of an){const la=+r.lat,lo=+r.lng;if(!isFinite(la))continue;const id=r.idstazione;st[id]=st[id]||{nome:r.nomestazione,quota:+r.quota||null,lat:la,lon:lo};if(/Velocit/.test(r.tipologia))st[id].sv=r.idsensore;else st[id].sd=r.idsensore}
+     const near=Object.values(st).filter(x=>x.sv).map(x=>({...x,dist:hav(P,x)})).filter(x=>x.dist<=25).sort((a,b)=>a.dist-b.dist).slice(0,3);if(!near.length)return;
+     const ids=near.flatMap(x=>[x.sv,x.sd]).filter(Boolean).map(x=>`'${x}'`).join(',');const since=new Date(Date.now()-3*3600e3).toISOString().slice(0,19);
+     const d=await (await fetch('https://www.dati.lombardia.it/resource/647i-nhxk.json?$limit=500&$order=data%20DESC&$where='+encodeURIComponent(`idsensore in(${ids}) AND data>'${since}'`))).json();
+     for(const x of near){const v=d.filter(r=>r.idsensore==x.sv&&+r.valore>-900).sort((a,b)=>a.data<b.data?1:-1),w=d.filter(r=>r.idsensore==x.sd&&+r.valore>-900).sort((a,b)=>a.data<b.data?1:-1);
+       if(!v.length)continue;out.push({fonte:'ARPA Lombardia',nome:x.nome,quota:x.quota,dist:x.dist,ws:+v[0].valore*ms,wd:w.length?+w[0].valore:null,wg:Math.max(...v.slice(0,6).map(r=>+r.valore))*ms,ora:v[0].data.slice(11,16),serie:v.slice(0,18).reverse().map(r=>+r.valore*ms)})}})(),
+   (async()=>{/* OpenWindMap (Pioupiou) */
+     const j=await (await fetch('https://api.pioupiou.fr/v1/live-with-meta/all')).json();
+     for(const r of j.data||[]){const L=r.location||{},M=r.measurements||{};if(L.latitude==null||M.wind_speed_avg==null)continue;const x={lat:+L.latitude,lon:+L.longitude};const dist=hav(P,x);
+       if(dist>30||(r.status&&r.status.state&&r.status.state!=='on'))continue;const age=Date.now()-Date.parse(M.date);if(!(age<90*60e3))continue;
+       out.push({fonte:'OpenWindMap',nome:(r.meta&&r.meta.name)||('Balisa '+r.id),dist,ws:+M.wind_speed_avg,wg:M.wind_speed_max!=null?+M.wind_speed_max:null,wd:M.wind_heading!=null?+M.wind_heading:null,ora:new Date(M.date).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})})}})(),
+   (async()=>{/* aeroporti (METAR) */
+     const j=await (await fetch(`https://aviationweather.gov/api/data/metar?format=json&bbox=${(lat-.45).toFixed(2)},${(lon-.6).toFixed(2)},${(lat+.45).toFixed(2)},${(lon+.6).toFixed(2)}`)).json();
+     for(const r of j||[]){if(r.wspd==null)continue;const dist=hav(P,{lat:+r.lat,lon:+r.lon});out.push({fonte:'Aeroporto',nome:(r.name||r.icaoId||'').split(',')[0],dist,ws:+r.wspd*kt,wg:r.wgst?+r.wgst*kt:null,wd:typeof r.wdir==='number'?r.wdir:null,ora:r.obsTime?new Date(r.obsTime*1000).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''})}})()];
+  await Promise.allSettled(jobs.map(p=>Promise.race([p,new Promise((_,k)=>setTimeout(()=>k('t'),9000))])));
+  out.sort((a,b)=>a.dist-b.dist);const s=out.slice(0,5);
+  if(!s.length&&c)return c.s;try{localStorage.setItem(key,JSON.stringify({t:Date.now(),s}))}catch(e){}return s}
+/* rosa dei venti del sito */
+function roseSvg(site,fc,obs){
+  const v=new Set((site&&site.venti)||[]);const cx=80,cy=80,R=62,r0=20;let g='';
+  VENTI.forEach((k,i)=>{const a1=(i*45-22.5-90)*Math.PI/180,a2=(i*45+22.5-90)*Math.PI/180;const p=(a,rr)=>[cx+Math.cos(a)*rr,cy+Math.sin(a)*rr];
+    const [x1,y1]=p(a1,R),[x2,y2]=p(a2,R),[x3,y3]=p(a2,r0),[x4,y4]=p(a1,r0);
+    g+=`<path d="M${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r0} ${r0} 0 0 0 ${x4} ${y4}Z" fill="${v.has(k)?'#7cc49a':'#e8eef3'}" stroke="#fff" stroke-width="2"/>`;
+    const [tx,ty]=p((i*45-90)*Math.PI/180,R+11);g+=`<text x="${tx}" y="${ty+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${v.has(k)?'#1d6b43':'#5b7085'}">${k}</text>`});
+  const near=obs!=null&&fc!=null&&angDiff(obs,fc)<25;const arr=(d,col,dash,len,off=0)=>{if(d==null)return '';const a=(d-90)*Math.PI/180,ox=-Math.sin(a)*off,oy=Math.cos(a)*off,x0=cx+ox+Math.cos(a)*(R-4),y0=cy+oy+Math.sin(a)*(R-4),x1=cx+ox+Math.cos(a)*(R-4-len),y1=cy+oy+Math.sin(a)*(R-4-len);const ah=(d+90)*Math.PI/180;
+    return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${col}" stroke-width="5" stroke-linecap="round" ${dash?'stroke-dasharray="2 7"':''}/><path d="M${x1+Math.cos(a)*-2} ${y1+Math.sin(a)*-2}l${Math.cos(ah)*7+Math.cos(a)*9} ${Math.sin(ah)*7+Math.sin(a)*9}l${-Math.cos(ah)*14} ${-Math.sin(ah)*14}z" fill="${col}"/>`};
+  g+=`<circle cx="${cx}" cy="${cy}" r="${r0-3}" fill="#fff"/>`+arr(obs,'#c98a00',true,44,near?8:0)+arr(fc,'#1d6fb8',false,50,near?-5:0);
+  return `<svg viewBox="-6 -6 172 172" class="rose" role="img" aria-label="Rosa dei venti del sito">${g}</svg>`}
+/* grafico della giornata */
+function dayChart(ore,ens,ensIdx){
+  const W=340,H=150,l=28,r=8,t=8,b=22;const n=ore.length;if(n<2)return '';const X=i=>l+i*(W-l-r)/(n-1);const vmax=Math.max(35,...ore.map(x=>(x.o.wg||0)+3),...ore.map(x=>(x.o.q15||0)+3));const Y=v=>H-b-(v/vmax)*(H-t-b);
+  let g=`<rect x="${l}" y="${Y(LIM.suolo)}" width="${W-l-r}" height="${Y(0)-Y(LIM.suolo)}" fill="#d5efdf"/><rect x="${l}" y="${Y(LIM.rossoSuolo)}" width="${W-l-r}" height="${Y(LIM.suolo)-Y(LIM.rossoSuolo)}" fill="#f8e7b8"/><rect x="${l}" y="${t}" width="${W-l-r}" height="${Y(LIM.rossoSuolo)-t}" fill="#f6d2cf"/>`;
+  for(const v of [0,10,20,30])if(v<=vmax)g+=`<text x="${l-4}" y="${Y(v)+3}" text-anchor="end" font-size="9" fill="#5b7085">${v}</text><line x1="${l}" y1="${Y(v)}" x2="${W-r}" y2="${Y(v)}" stroke="#fff" stroke-width=".8"/>`;
+  if(ens){const pts=ore.map((x,i)=>{const k=ensIdx[x.i];return k==null||ens.lo[k]==null?null:[X(i),Y(ens.lo[k]),Y(ens.hi[k])]});if(pts.every(Boolean))g+=`<path d="M${pts.map(p=>p[0]+' '+p[2]).join('L')}L${pts.slice().reverse().map(p=>p[0]+' '+p[1]).join('L')}Z" fill="#1d6fb8" opacity=".16"/>`}
+  const line=(f,st)=>{const p=ore.map((x,i)=>f(x)==null?null:X(i)+' '+Y(f(x)));if(p.filter(Boolean).length<2)return '';return `<path d="M${p.filter(Boolean).join('L')}" fill="none" ${st}/>`};
+  g+=line(x=>x.o.q15,'stroke="#10283d" stroke-width="1.4" stroke-dasharray="1 4" stroke-linecap="round"')+line(x=>x.o.wg,'stroke="#1d6fb8" stroke-width="1.6" stroke-dasharray="5 4"')+line(x=>x.o.ws,'stroke="#1d6fb8" stroke-width="2.6" stroke-linejoin="round"');
+  ore.forEach((x,i)=>{if(i%2===0||n<8)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="#5b7085">${x.h}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" class="dchart" role="img" aria-label="Vento nelle ore del giorno">${g}</svg>
+   <p class="legend"><span><i style="background:#1d6fb8"></i>vento</span><span><i class="dash"></i>raffiche</span><span><i class="dot"></i>~1500 m</span>${ens?`<span><i style="background:#1d6fb8;opacity:.25;height:8px"></i>margine (${ens.nome})</span>`:''}</p>`}
+async function meteoSheet(site,day=0,force=false,selH=null){
+  let c=coordsOf(site);
+  if(!c){openSheet('Meteo · '+site.nome,`<div class="card empty"><strong>Manca la posizione del sito</strong><p>Aggiungi le coordinate nella scheda del sito, oppure carica la traccia di un volo partito da qui.</p></div>`,`<button class="btn primary" id="m-edit">Aggiungi la posizione</button>`);$('#m-edit').onclick=()=>editSito(site);return}
+  if(!meteoSheet.cache||force||meteoSheet.cache.k!==c.lat+','+c.lon){
+    openSheet('Meteo · '+site.nome,`<p class="hint" id="m-load">Confronto sei modelli meteo, le previsioni a ventaglio e le stazioni vicine…</p>`,'');
+    let data;try{data=await meteoFetch(c.lat,c.lon,force)}catch(e){$('#m-load').outerHTML=`<div class="card empty"><strong>Previsioni non disponibili</strong><p>Serve la connessione per scaricarle la prima volta. Riprova quando sei online.</p></div>`;return}
+    const [ens,staz]=await Promise.all([meteoEns(c.lat,c.lon,force).catch(()=>null),meteoStazioni(c.lat,c.lon,force).catch(()=>[])]);
+    meteoSheet.cache={k:c.lat+','+c.lon,data,ens,staz}}
+  const {data,ens,staz}=meteoSheet.cache;
+  const base=data.mod.find(m=>m.h);const times=base.h.time;
+  const days=[...new Set(times.map(t=>t.slice(0,10)))].slice(0,3);day=Math.min(day,days.length-1);
+  const ensIdx={};if(ens&&ens.time)times.forEach((t,i)=>{const k=ens.time.indexOf(t);if(k>=0)ensIdx[i]=k});
+  const idx=times.map((t,i)=>({t,i,h:+t.slice(11,13)})).filter(x=>x.t.startsWith(days[day])&&x.h>=8&&x.h<=19);
+  const ore=idx.map(x=>({...x,o:meteoOra(data,x.i)})).filter(x=>x.o.n);ore.forEach(x=>{x.g=meteoGiudizio(x.o,site);const k=ensIdx[x.i];x.p=ens&&k!=null?ens.p[k]:null;if(x.p!=null&&x.p>=50&&x.g.liv==='g'){x.g.liv='y';x.g.motivi.push('vento oltre i limiti in molte previsioni')}});
+  let best=null,cur=null;ore.forEach(x=>{if(x.h>=9&&x.h<=18&&x.g.liv==='g'){cur=cur?{...cur,b:x.h}:{a:x.h,b:x.h};if(!best||cur.b-cur.a>best.b-best.a)best={...cur}}else cur=null});
+  const rossi=ore.filter(x=>x.h>=10&&x.h<=17&&x.g.liv==='r');const mot=[...new Set(ore.flatMap(x=>x.h>=10&&x.h<=17?x.g.motivi:[]))];
+  const liv=best&&best.b-best.a>=2?'g':rossi.length>=4?'r':'y';
+  const titolo=liv==='g'?`Vento nei limiti dalle ${best.a} alle ${best.b+1}`:liv==='r'?'Vento oltre i limiti':'Giornata incerta';
+  const sub=liv==='g'?(mot.length?'Fuori da questa fascia: '+mot.slice(0,2).join(', ')+'.':'Vento debole e modelli d’accordo.'):(mot.slice(0,3).join(', ')||'Condizioni variabili')+'.';
+  const fmtD=d=>new Date(d+'T12:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric'});
+  if(selH==null){const nowH=new Date().getHours();selH=day===0&&nowH>=8&&nowH<=19?nowH:(best?Math.round((best.a+best.b)/2):13)}
+  const sel=ore.find(x=>x.h===selH)||ore[Math.floor(ore.length/2)];
+  const o13=(ore.find(x=>x.h===13)||ore[0]||{}).o||{};const elev=base.elev;
+  const baseCu=o13.t!=null&&o13.td!=null&&elev!=null?Math.round((elev+125*(o13.t-o13.td))/50)*50:null;
+  const br=brezzaStima(data,idx,site);const brShort=br.split(/(?<=\.)\s/)[0];
+  const obs=day===0&&staz.length?staz[0]:null;
+  const modDay=MM.map(m=>{const r=data.mod.find(x=>x.k===m.k);if(!r||!r.h)return `<li><span>${m.nome} <small>${m.ente}</small></span><em>non copre la zona</em></li>`;
+    const ii=idx.filter(x=>x.h>=10&&x.h<=17).map(x=>x.i);const ws=ii.map(i=>r.h.wind_speed_10m[i]),wd=ii.map(i=>r.h.wind_direction_10m[i]);const q=ii.map(i=>(r.h.wind_speed_850hPa||[])[i]);
+    if(!ws.some(v=>v!=null))return `<li><span>${m.nome} <small>${m.ente}</small></span><em>non arriva a questo giorno</em></li>`;
+    return `<li><span>${m.nome} <small>${m.ente} · ${m.km}</small></span><b>${arrowW(cmean(wd,ws))}${Math.round(med(ws))} km/h ${sett(cmean(wd,ws))}${med(q)!=null?` <small>· quota ${Math.round(med(q))}</small>`:''}</b></li>`}).join('');
+  const n=data.mod.filter(m=>m.h).length,agg=new Date(data.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  const L=c.lat.toFixed(3),G=c.lon.toFixed(3);
+  const links=[['Windy',`https://www.windy.com/?${L},${G},11`],['Meteoblue',`https://www.meteoblue.com/it/tempo/previsioni/multimodel/${L}N${G}E`],['Meteo-parapente',`https://meteo-parapente.com/#/${L},${G},11`],['Paraglidable',`https://paraglidable.com/?lat=${L}&lon=${G}&zoom=10`],['XCTherm','https://xctherm.com/'],['Burnair','https://www.burnair.net/map/']];
+  const dirOk=sel&&(site.venti||[]).length&&sel.o.wd!=null?(site.venti.some(x=>angDiff(SETT_DEG[x],sel.o.wd)<=30)?'adatta al sito':'non adatta al sito'):'';
+  openSheet('Meteo · '+site.nome,`
+    <div class="seg" role="group" aria-label="Giorno" id="m-day">${days.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===day}">${i===0?'Oggi':i===1?'Domani':fmtD(d)}</button>`).join('')}</div>
+    <div class="mverd ${liv}"><span class="mdot"></span><div><strong>${titolo}</strong><p>${esc(sub)}</p></div></div>
+    <div class="card mhero">
+      ${roseSvg(site,sel&&sel.o.wd,obs&&obs.wd)}
+      <div class="mnow"><span class="lbl">${day===0&&sel&&sel.h===new Date().getHours()?'Adesso, previsto':'Alle '+(sel?sel.h:'')+', previsto'}</span>
+        <b class="big">${sel&&sel.o.ws!=null?Math.round(sel.o.ws):'–'}<small> km/h ${sett(sel&&sel.o.wd)}</small></b>
+        <span>raffiche ${sel&&sel.o.wg!=null?Math.round(sel.o.wg):'–'} · in quota ${sel&&sel.o.q15!=null?Math.round(sel.o.q15):'–'}</span>
+        ${dirOk?`<span class="tag ${dirOk[0]==='a'?'ok':'no'}">Direzione ${dirOk}</span>`:''}
+        ${sel&&sel.p!=null?`<span>Oltre i limiti in <b>${sel.p}%</b> delle previsioni</span>`:''}
+        ${obs?`<span class="obs"><i></i>Misurato ${esc(obs.ora)}: <b>${Math.round(obs.ws)} km/h ${sett(obs.wd)}</b>${obs.wg!=null?`, raff. ${Math.round(obs.wg)}`:''}<small>${esc(obs.nome)} · ${obs.dist.toFixed(0)} km</small></span>`:''}
+      </div>
+      <p class="hint rose-l"><i class="g"></i>venti adatti al sito <i class="b"></i>previsto ${obs?'<i class="o"></i>misurato':''}</p>
+    </div>
+    <div class="card">${dayChart(ore,ens,ensIdx)}</div>
+    <div class="card mtab-wrap"><table class="mtab"><thead><tr><th>Ora</th>${ore.map(x=>`<th class="${x.g.liv}${sel&&x.h===sel.h?' sel':''}" data-h="${x.h}" role="button" tabindex="0">${x.h}</th>`).join('')}</tr></thead><tbody>
+      <tr><th>Cielo</th>${ore.map(x=>`<td>${skyIco(x.o)}</td>`).join('')}</tr>
+      <tr><th>Vento</th>${ore.map(x=>`<td>${arrowW(x.o.wd)}<b>${x.o.ws!=null?Math.round(x.o.ws):'–'}</b><small>${sett(x.o.wd)}</small></td>`).join('')}</tr>
+      <tr><th>Raffiche</th>${ore.map(x=>`<td>${x.o.wg!=null?Math.round(x.o.wg):'–'}</td>`).join('')}</tr>
+      <tr><th>~1500 m</th>${ore.map(x=>`<td>${arrowW(x.o.d15)}<b>${x.o.q15!=null?Math.round(x.o.q15):'–'}</b></td>`).join('')}</tr>
+      <tr><th>~3000 m</th>${ore.map(x=>`<td>${x.o.q30!=null?Math.round(x.o.q30):'–'}</td>`).join('')}</tr>
+      ${ens?`<tr><th>Rischio</th>${ore.map(x=>`<td class="pr" style="--p:${x.p??0}">${x.p!=null?x.p+'%':'–'}</td>`).join('')}</tr>`:''}
+      <tr><th>Accordo</th>${ore.map(x=>`<td class="acc ${x.o.accordo}">${x.o.accordo==='buono'?'●●●':x.o.accordo==='medio'?'●●○':x.o.accordo==='scarso'?'●○○':'–'}</td>`).join('')}</tr>
+    </tbody></table></div><p class="hint" style="margin:-4px 2px 0">Tocca un’ora per vederla nella rosa. km/h; la freccia indica dove va il vento, la sigla da dove viene.${ens?' «Rischio»: quante delle '+ens.n+' previsioni a ventaglio superano i limiti.':''}</p>
+    <details class="card mdet"><summary><span class="lbl">Brezza <small>· stima</small></span><span>${esc(brShort)}</span></summary><p>${esc(br)}</p><p class="hint">I modelli vedono male le brezze locali: è una stima ragionata da sole, nuvole, vento in quota ed esposizione del pendio. Rileggi <a href="#teoria-cap5">Meteorologia</a>.</p></details>
+    <details class="card mdet"><summary><span class="lbl">Termiche</span><span>${baseCu?`Base dei cumuli circa ${baseCu} m`:''}${o13.cape>800?' · aria instabile, rischio temporali':o13.cape>300?' · termiche buone':' · termiche deboli'}</span></summary><p>${o13.cape>800?'Aria instabile: possibili cumuli in forte sviluppo e temporali nel pomeriggio. Guarda il cielo e scendi ai primi segni.':o13.cape>300?'Aria moderatamente instabile: termiche buone, tieni d’occhio lo sviluppo dei cumuli.':'Aria stabile o poco instabile: termiche deboli, giornata tranquilla.'}${baseCu?` La base dei cumuli è stimata dalla differenza tra temperatura e punto di rugiada verso le 13.`:''}</p></details>
+    ${staz.length?`<details class="card mdet"${day===0?' open':''}><summary><span class="lbl">Vento misurato</span><span>${staz.length===1?'1 stazione vicina':staz.length+' stazioni vicine'} · ${esc(staz[0].nome)}: ${Math.round(staz[0].ws)} km/h ${sett(staz[0].wd)}</span></summary><ul class="mlist">${staz.map(x=>`<li><span>${esc(x.nome)} <small>${esc(x.fonte)} · ${x.dist.toFixed(0)} km${x.quota?' · '+x.quota+' m':''} · ${esc(x.ora)}</small></span><b>${arrowW(x.wd,'#c98a00')}${Math.round(x.ws)} km/h ${sett(x.wd)}${x.wg!=null?` <small>raff. ${Math.round(x.wg)}</small>`:''}</b></li>`).join('')}</ul><p class="hint">Le stazioni misurano nel loro punto: in valle il vento può essere molto diverso da quello in decollo.</p></details>`:''}
+    <details class="card mdet"><summary><span class="lbl">Modelli</span><span>${n} su ${MM.length} per questa zona${sel?' · accordo '+sel.o.accordo:''}</span></summary><ul class="mlist">${modDay}</ul><p class="hint">Media 10–17. Quando i modelli dicono cose diverse la previsione è meno affidabile.</p></details>
+    <details class="card mdet"><summary><span class="lbl">Limiti</span><span>suolo ${LIM.suolo} · raffiche ${LIM.raff} · quota ${LIM.q15} km/h</span></summary><p>Sono limiti pensati per chi impara, da confermare con gli istruttori. Verde: sotto i limiti. Giallo: vicino ai limiti, direzione non adatta o modelli in disaccordo. Rosso: vento forte, pioggia o temporali.</p></details>
+    <div class="chips mlinks">${site.meteo?`<a class="chip" href="${esc(site.meteo)}" target="_blank" rel="noopener">La tua pagina meteo ↗</a>`:''}${links.map(([a,u])=>`<a class="chip" href="${u}" target="_blank" rel="noopener">${a} ↗</a>`).join('')}</div>
+    <p class="hint">È un aiuto per prepararti, non un via libera: la decisione si prende in decollo, guardando cielo e manica, con l’istruttore. Aggiornato alle ${agg}${data.vecchio?' (senza connessione: dati salvati)':''}. Previsioni: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), modelli di ItaliaMeteo-ARPAE, DWD, Météo-France, MeteoSvizzera, ECMWF, NOAA. Misure: ARPA Lombardia (CC BY 4.0), OpenWindMap, aeroporti (METAR).</p>`,
+    `<button class="btn primary" id="m-ref">Aggiorna</button><button class="btn ghost" id="m-back">${site.id?'Torna al sito':'Chiudi'}</button>`);
+  $('#m-day').onclick=e=>{const b=e.target.closest('[data-d]');if(b)meteoSheet(site,+b.dataset.d)};
+  document.querySelectorAll('.mtab th[data-h]').forEach(th=>{const go=async()=>{const sc=[...document.querySelectorAll('.sheet-body,.sheet,.mtab-wrap')].map(e=>e.scrollTop+','+e.scrollLeft);await meteoSheet(site,day,false,+th.dataset.h);[...document.querySelectorAll('.sheet-body,.sheet,.mtab-wrap')].forEach((e,i)=>{if(sc[i]){const[t,l]=sc[i].split(',');e.scrollTop=+t;e.scrollLeft=+l}})};th.onclick=go;th.onkeydown=e=>{if(e.key==='Enter')go()}});
+  $('#m-ref').onclick=()=>meteoSheet(site,day,true);
+  $('#m-back').onclick=()=>site.id?showSito(site.id):closeSheet();
+}
+function meteoQui(){if(!navigator.geolocation){toast('Posizione non disponibile su questo dispositivo');return}
+  navigator.geolocation.getCurrentPosition(p=>meteoSheet({nome:'Dove sei',lat:p.coords.latitude,lon:p.coords.longitude}),()=>toast('Non riesco a leggere la posizione'),{timeout:10000,maximumAge:600000})}
+function renderMeteo(){const v=$('#v-meteo');if(!v)return;const all=siti(),list=all.filter(s=>coordsOf(s));
+  v.innerHTML=`<div class="vhead"><h2>Meteo e vento</h2></div>
+    <p class="hint" style="margin-top:-4px">Vento al suolo e in quota, brezze e termiche: sei modelli meteo a confronto, con le previsioni a ventaglio e il vento misurato dalle stazioni vicine.</p>
+    <div class="mbtns"><button class="btn primary" id="mv-qui">${IC_PIN} Meteo dove sono</button><button class="btn" id="mv-pge">Decolli e atterraggi vicini</button></div>
+    ${list.length?`<h3 class="month">I miei siti</h3>`+list.map(s=>`<button class="card vcard" data-msito="${esc(s.id)}"><div class="vtop"><span class="vicon">${IC_PIN}</span><div><strong>${esc(s.nome)}</strong><small>${esc(ruoloLab(s.ruolo))}</small></div>${ventiChips(s.venti)}</div></button>`).join(''):`<div class="card empty"><strong>Nessun sito con la posizione</strong><p>Usa «Decolli e atterraggi vicini» per trovare e salvare i siti della zona, oppure aggiungi le coordinate a un tuo sito in Vele e siti.</p></div>`}
+    ${all.length>list.length?`<p class="hint">${all.length-list.length} ${all.length-list.length===1?'sito senza posizione: aprilo':'siti senza posizione: aprili'} in Vele e siti e aggiungi le coordinate.</p>`:''}
+    <p class="hint">È un aiuto per prepararti: la decisione si prende in decollo, guardando cielo e manica, con l’istruttore.</p>`;
+  v.querySelectorAll('[data-msito]').forEach(b=>b.onclick=()=>meteoSheet(siti().find(s=>s.id===b.dataset.msito)));
+  $('#mv-qui').onclick=meteoQui;$('#mv-pge').onclick=()=>meteoVicini(list)}
+function meteoVicini(list){const c=list.map(coordsOf);if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>pgeVicini(p.coords.latitude,p.coords.longitude,'Vicino a te'),()=>{if(c.length)pgeVicini(c.reduce((a,x)=>a+x.lat,0)/c.length,c.reduce((a,x)=>a+x.lon,0)/c.length,'Vicino ai tuoi siti');else toast('Non riesco a leggere la posizione')},{timeout:10000,maximumAge:600000});else if(c.length)pgeVicini(c[0].lat,c[0].lon,'Vicino ai tuoi siti');else toast('Non riesco a leggere la posizione')}
+function meteoScegli(){const list=siti().filter(s=>coordsOf(s));
+  openSheet('Meteo e vento',`<p class="hint" style="margin-top:0">Confronto tra sei modelli meteo per il vento al suolo e in quota, le brezze e le termiche nei tuoi siti.</p>
+    ${list.map(s=>`<button class="card vcard" data-msito="${esc(s.id)}"><div class="vtop"><span class="vicon">${IC_PIN}</span><div><strong>${esc(s.nome)}</strong><small>${esc(ruoloLab(s.ruolo))}</small></div>${ventiChips(s.venti)}</div></button>`).join('')}
+    ${siti().length>list.length?`<p class="hint">${siti().length-list.length} siti senza posizione: aprili e aggiungi le coordinate.</p>`:''}`,
+    `<button class="btn primary" id="m-qui">${IC_PIN} Meteo dove sono</button><button class="btn" id="m-pge">Decolli e atterraggi vicini</button>`);
+  document.querySelectorAll('[data-msito]').forEach(b=>b.onclick=()=>meteoSheet(siti().find(s=>s.id===b.dataset.msito)));
+  $('#m-qui').onclick=meteoQui;
+  $('#m-pge').onclick=()=>{const c=list.map(coordsOf);if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>pgeVicini(p.coords.latitude,p.coords.longitude,'Vicino a te'),()=>{if(c.length)pgeVicini(c.reduce((a,x)=>a+x.lat,0)/c.length,c.reduce((a,x)=>a+x.lon,0)/c.length,'Vicino ai tuoi siti');else toast('Non riesco a leggere la posizione')},{timeout:10000,maximumAge:600000});else if(c.length)pgeVicini(c[0].lat,c[0].lon,'Vicino ai tuoi siti')}}
+
+/* ---------- decolli e atterraggi da ParaglidingEarth (CC BY-SA 3.0) ---------- */
+const PGE_MAP={N:'N',NE:'NE',E:'E',SE:'SE',S:'S',SW:'SO',W:'O',NW:'NO'};
+function pgeParse(text){
+  const out=[];const T=text.trim();
+  const num=v=>v==null||v===''?null:+v;
+  if(T[0]==='{'||T[0]==='['){const j=JSON.parse(T);const fs=j.features||j||[];
+    for(const f of fs){const p=f.properties||f;const g=f.geometry&&f.geometry.coordinates;const o=p.orientations||p;
+      const venti=[],ok=[];for(const k in PGE_MAP){const v=+((o[k]??o[k.toLowerCase()])||0);if(v>=1)venti.push(PGE_MAP[k]);if(v>=2)ok.push(PGE_MAP[k])}
+      out.push({nome:p.name||p.site_name||'Sito',lat:g?+g[1]:num(p.lat),lon:g?+g[0]:num(p.lng||p.lon),quota:num(p.takeoff_altitude),venti:ok.length?ok:venti,
+        attLat:num(p.landing_lat),attLon:num(p.landing_lng),attNome:p.landing_name||'',link:p.pge_link||p.link||'',pg:p.paragliding==null?true:+p.paragliding===1})}}
+  else{const x=new DOMParser().parseFromString(T,'application/xml');
+    for(const t of x.getElementsByTagName('takeoff')){const g=n=>{const e=t.getElementsByTagName(n)[0];return e?e.textContent.trim():''};
+      const venti=[],ok=[];for(const k in PGE_MAP){const v=+g(k)||0;if(v>=1)venti.push(PGE_MAP[k]);if(v>=2)ok.push(PGE_MAP[k])}
+      out.push({nome:g('name')||'Sito',lat:num(g('lat')),lon:num(g('lng')),quota:num(g('takeoff_altitude')),venti:ok.length?ok:venti,attLat:num(g('landing_lat')),attLon:num(g('landing_lng')),attNome:g('landing_name'),link:g('pge_link'),pg:g('paragliding')!=='0'})}}
+  return out.filter(x=>x.lat!=null&&x.lon!=null&&isFinite(x.lat)&&isFinite(x.lon)&&x.pg);
+}
+async function pgeAround(lat,lon,km=40){
+  const key='lv-pge:'+lat.toFixed(2)+','+lon.toFixed(2)+','+km;try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<7*864e5)return c.s}catch(e){}
+  const q=`lat=${lat.toFixed(4)}&lng=${lon.toFixed(4)}&distance=${km}&limit=60`;
+  const urls=[`https://www.paragliding.earth/api/geojson/getAroundLatLngSites.php?${q}`,`https://www.paragliding.earth/api/getAroundLatLngSites.php?${q}&style=detailled`,`https://paraglidingearth.com/api/geojson/getAroundLatLngSites.php?${q}`,`https://paraglidingearth.com/api/getAroundLatLngSites.php?${q}&style=detailled`];
+  for(const u of urls){try{const r=await fetch(u);if(!r.ok)continue;const list=pgeParse(await r.text());if(list.length||u===urls[urls.length-1]){
+      list.forEach(x=>x.dist=hav({lat,lon},x));list.sort((a,b)=>a.dist-b.dist);try{localStorage.setItem(key,JSON.stringify({t:Date.now(),s:list}))}catch(e){}return list}}catch(e){}}
+  throw new Error('pge');
+}
+function pgeSalva(x,att=false){const id='sito-'+Date.now()+(att?'a':'');
+  const nome=att?(x.attNome||('Atterraggio di '+x.nome)):x.nome;
+  if(sitoBy(nome))return toast('È già tra i tuoi siti');
+  putItem('tessere',id,{tipo:'sito',nome,ruolo:att?'atterraggio':'decollo',quota:att?null:x.quota,venti:att?[]:x.venti,note:x.link?'Scheda su ParaglidingEarth: '+x.link:'',meteo:'',
+    lat:att?x.attLat:x.lat,lon:att?x.attLon:x.lon,agg:Date.now()});commit();toast(att?'Atterraggio salvato':'Decollo salvato')}
+async function pgeVicini(lat,lon,titolo){
+  openSheet('Decolli e atterraggi',`<p class="hint" id="pge-l">Cerco i siti di volo nel raggio di 40 km…</p>`,'');
+  let list;try{list=await pgeAround(lat,lon)}catch(e){
+    $('#pge-l').outerHTML=`<div class="card empty"><strong>Elenco dei siti non raggiungibile</strong><p>Serve la connessione. Puoi cercarli direttamente sul sito di ParaglidingEarth e aggiungerli a mano con le coordinate.</p><a class="btn small" href="https://www.paragliding.earth/" target="_blank" rel="noopener">Apri ParaglidingEarth ↗</a></div>`;return}
+  const L=list.slice(0,40);
+  openSheet('Decolli e atterraggi',`<p class="hint" style="margin-top:0">${esc(titolo)}: ${L.length} siti di parapendio entro 40 km, dal database comunitario ParaglidingEarth. Controlla sempre regole, accessi e avvisi con la scuola o il club locale.</p>
+    ${L.map((x,i)=>`<div class="card pge"><div class="vtop"><span class="vicon">${IC_PIN}</span><div style="min-width:0"><strong>${esc(x.nome)}</strong><small>${[x.quota?x.quota+' m':'',x.dist.toFixed(1).replace('.',',')+' km',x.attLat!=null?'con atterraggio':''].filter(Boolean).join(' · ')}</small></div>${ventiChips(x.venti)}</div>
+      <div class="row"><button class="btn primary small" data-pm="${i}">Meteo e vento</button><button class="btn small" data-ps="${i}">+ Salva decollo</button>${x.attLat!=null?`<button class="btn small" data-pa="${i}">+ Atterraggio</button>`:''}${x.link?`<a class="btn ghost small" href="${esc(x.link)}" target="_blank" rel="noopener">Scheda ↗</a>`:''}</div></div>`).join('')||'<p class="hint">Nessun sito trovato in zona.</p>'}
+    <p class="hint">Siti: <a href="https://www.paragliding.earth/" target="_blank" rel="noopener">ParaglidingEarth</a> (CC BY-SA 3.0). I venti indicati sono quelli segnati come buoni dalla comunità.</p>`,'');
+  document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>meteoSheet(L[+b.dataset.pm]));
+  document.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>pgeSalva(L[+b.dataset.ps]));
+  document.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.pa];pgeSalva(x,true);setTimeout(()=>meteoSheet({nome:x.attNome||('Atterraggio di '+x.nome),lat:x.attLat,lon:x.attLon,ruolo:'atterraggio'}),400)});
+}
 /* ---------- il mio cammino ---------- */
 const CAM_PER=[[1,'Ultimo mese'],[3,'3 mesi'],[6,'6 mesi'],[12,'Un anno']];
 const CAM_Q=[['imparato','Imparato'],['migliorare','Da migliorare'],['resta','Resta dentro'],['dopo','Giorno dopo'],['istruttore','Istruttore']];
@@ -1873,6 +2168,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#em-edit'))return editEmerg();
   const vs=e.target.closest('[data-veleseg]');if(vs){veleSeg=vs.dataset.veleseg;return renderVele()}
   if(e.target.closest('#add-sito'))return editSito(null);
+  if(e.target.closest('#meteo-open'))return meteoScegli();
   const st=e.target.closest('[data-sito]');if(st)return showSito(st.dataset.sito);
   const ss=e.target.closest('[data-sitosugg]');if(ss)return editSito(sitiSuggeriti()[+ss.dataset.sitosugg]);
   const ed=e.target.closest('[data-editdl]');if(ed)return editDeadline(deadlines.find(x=>x.id===ed.dataset.editdl));
