@@ -1892,24 +1892,50 @@ async function pgeAround(lat,lon,km=40){
   const key='lv-pge:'+lat.toFixed(2)+','+lon.toFixed(2)+','+km;try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<7*864e5)return c.s}catch(e){}
   const q=`lat=${lat.toFixed(4)}&lng=${lon.toFixed(4)}&distance=${km}&limit=60`;
   const urls=[`https://www.paragliding.earth/api/geojson/getAroundLatLngSites.php?${q}`,`https://www.paragliding.earth/api/getAroundLatLngSites.php?${q}&style=detailled`,`https://paraglidingearth.com/api/geojson/getAroundLatLngSites.php?${q}`,`https://paraglidingearth.com/api/getAroundLatLngSites.php?${q}&style=detailled`];
-  for(const u of urls){try{const r=await fetch(u);if(!r.ok)continue;const list=pgeParse(await r.text());if(list.length||u===urls[urls.length-1]){
-      list.forEach(x=>x.dist=hav({lat,lon},x));list.sort((a,b)=>a.dist-b.dist);try{localStorage.setItem(key,JSON.stringify({t:Date.now(),s:list}))}catch(e){}return list}}catch(e){}}
-  throw new Error('pge');
+  const tmo=ms=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+  let list=[];
+  for(const u of urls){try{const r=await fetch(u,{signal:tmo(8000)});if(!r.ok)continue;const l=pgeParse(await r.text());if(l.length){l.forEach(x=>x.fonte='pge');list=l;break}}catch(e){}}
+  if(!list.length){try{list=await osmAround(lat,lon,km)}catch(e){}}
+  if(!list.length)throw new Error('siti');
+  list.forEach(x=>x.dist=hav({lat,lon},x));list.sort((a,b)=>a.dist-b.dist);try{localStorage.setItem(key,JSON.stringify({t:Date.now(),s:list}))}catch(e){}return list;
 }
-function pgeSalva(x,att=false){const id='sito-'+Date.now()+(att?'a':'');
+/* riserva: OpenStreetMap (ODbL), siti segnati con sport=free_flying */
+const OSM_DIR={N:0,NNE:22.5,NE:45,ENE:67.5,E:90,ESE:112.5,SE:135,SSE:157.5,S:180,SSW:202.5,SSO:202.5,SW:225,SO:225,WSW:247.5,OSO:247.5,W:270,O:270,WNW:292.5,ONO:292.5,NW:315,NO:315,NNW:337.5,NNO:337.5};
+function osmVenti(v){if(!v)return [];const deg=t=>{t=t.trim().toUpperCase();if(t==='')return null;if(/^\d+(\.\d+)?$/.test(t))return +t%360;return OSM_DIR[t]??null};const out=new Set();
+  for(const tok of String(v).split(/[;,\s\/]+/)){if(!tok)continue;const m=tok.split('-');
+    if(m.length===2){let a=deg(m[0]),b=deg(m[1]);if(a==null||b==null)continue;if(b<a)b+=360;for(let d=a;d<=b+.1;d+=22.5)out.add(sett(d%360))}
+    else{const d=deg(tok);if(d!=null)out.add(sett(d))}}
+  return VENTI.filter(k=>out.has(k))}
+function osmParse(j){const out=[];
+  for(const e of (j.elements||[])){const t=e.tags||{};const la=e.lat??(e.center&&e.center.lat),lo=e.lon??(e.center&&e.center.lon);if(la==null||lo==null)continue;
+    if(t['free_flying:paragliding']==='no')continue;
+    const site=(t['free_flying:site']||'').toLowerCase(),nm=t.name||t['name:it']||'';
+    const yes=v=>v&&!/^no$/i.test(v);
+    let tipo=site==='takeoff'||yes(t['free_flying:takeoff'])?'decollo':/landing/.test(site)||yes(t['free_flying:landing'])?'atterraggio':/atterr|landing/i.test(nm)?'atterraggio':/^(training|towing)$/.test(site)?null:'decollo';
+    if(!tipo)continue;
+    out.push({nome:nm||(tipo==='decollo'?'Decollo senza nome':'Atterraggio senza nome'),lat:+la,lon:+lo,quota:t.ele?Math.round(parseFloat(t.ele))||null:null,
+      venti:tipo==='decollo'?osmVenti(t['free_flying:site_orientation']||t['direction:ideal']||t.direction||t['free_flying:direction']):[],tipo,fonte:'osm',
+      link:`https://www.openstreetmap.org/${e.type}/${e.id}`})}
+  return out}
+async function osmAround(lat,lon,km=40){
+  const q=`[out:json][timeout:25];nwr["sport"~"free_flying"](around:${km*1000},${lat.toFixed(4)},${lon.toFixed(4)});out center tags 120;`;
+  for(const base of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){
+    try{const c=new AbortController();setTimeout(()=>c.abort(),15000);const r=await fetch(base+'?data='+encodeURIComponent(q),{signal:c.signal});if(!r.ok)continue;return osmParse(await r.json())}catch(e){}}
+  return []}
+function pgeSalva(x,att=false){if(x.tipo==='atterraggio'&&!att){att=true;x={...x,attNome:x.nome,attLat:x.lat,attLon:x.lon}}const id='sito-'+Date.now()+(att?'a':'');
   const nome=att?(x.attNome||('Atterraggio di '+x.nome)):x.nome;
   if(sitoBy(nome))return toast('È già tra i tuoi siti');
-  putItem('tessere',id,{tipo:'sito',nome,ruolo:att?'atterraggio':'decollo',quota:att?null:x.quota,venti:att?[]:x.venti,note:x.link?'Scheda su ParaglidingEarth: '+x.link:'',meteo:'',
+  putItem('tessere',id,{tipo:'sito',nome,ruolo:att?'atterraggio':'decollo',quota:att?null:x.quota,venti:att?[]:x.venti,note:x.link?'Scheda su '+(x.fonte==='osm'?'OpenStreetMap':'ParaglidingEarth')+': '+x.link:'',meteo:'',
     lat:att?x.attLat:x.lat,lon:att?x.attLon:x.lon,agg:Date.now()});commit();toast(att?'Atterraggio salvato':'Decollo salvato')}
 async function pgeVicini(lat,lon,titolo){
   openSheet('Decolli e atterraggi',`<p class="hint" id="pge-l">Cerco i siti di volo nel raggio di 40 km…</p>`,'');
   let list;try{list=await pgeAround(lat,lon)}catch(e){
-    $('#pge-l').outerHTML=`<div class="card empty"><strong>Elenco dei siti non raggiungibile</strong><p>Serve la connessione. Puoi cercarli direttamente sul sito di ParaglidingEarth e aggiungerli a mano con le coordinate.</p><a class="btn small" href="https://www.paragliding.earth/" target="_blank" rel="noopener">Apri ParaglidingEarth ↗</a></div>`;return}
+    $('#pge-l').outerHTML=`<div class="card empty"><strong>Elenco dei siti non raggiungibile</strong><p>Né ParaglidingEarth né OpenStreetMap hanno risposto, oppure in zona non ci sono siti segnati. Puoi aggiungerli a mano in Vele e siti, con le coordinate prese da Google Maps.</p></div>`;return}
   const L=list.slice(0,40);
-  openSheet('Decolli e atterraggi',`<p class="hint" style="margin-top:0">${esc(titolo)}: ${L.length} siti di parapendio entro 40 km, dal database comunitario ParaglidingEarth. Controlla sempre regole, accessi e avvisi con la scuola o il club locale.</p>
-    ${L.map((x,i)=>`<div class="card pge"><div class="vtop"><span class="vicon">${IC_PIN}</span><div style="min-width:0"><strong>${esc(x.nome)}</strong><small>${[x.quota?x.quota+' m':'',x.dist.toFixed(1).replace('.',',')+' km',x.attLat!=null?'con atterraggio':''].filter(Boolean).join(' · ')}</small></div>${ventiChips(x.venti)}</div>
-      <div class="row"><button class="btn primary small" data-pm="${i}">Meteo e vento</button><button class="btn small" data-ps="${i}">+ Salva decollo</button>${x.attLat!=null?`<button class="btn small" data-pa="${i}">+ Atterraggio</button>`:''}${x.link?`<a class="btn ghost small" href="${esc(x.link)}" target="_blank" rel="noopener">Scheda ↗</a>`:''}</div></div>`).join('')||'<p class="hint">Nessun sito trovato in zona.</p>'}
-    <p class="hint">Siti: <a href="https://www.paragliding.earth/" target="_blank" rel="noopener">ParaglidingEarth</a> (CC BY-SA 3.0). I venti indicati sono quelli segnati come buoni dalla comunità.</p>`,'');
+  openSheet('Decolli e atterraggi',`<p class="hint" style="margin-top:0">${esc(titolo)}: ${L.length} siti di parapendio entro 40 km, ${L[0]&&L[0].fonte==='osm'?'segnati su OpenStreetMap (ParaglidingEarth è momentaneamente fuori servizio)':'dal database comunitario ParaglidingEarth'}. Controlla sempre regole, accessi e avvisi con la scuola o il club locale.</p>
+    ${L.map((x,i)=>`<div class="card pge"><div class="vtop"><span class="vicon">${IC_PIN}</span><div style="min-width:0"><strong>${esc(x.nome)}</strong><small>${[x.quota?x.quota+' m':'',x.dist.toFixed(1).replace('.',',')+' km',x.tipo==='atterraggio'?'atterraggio':x.attLat!=null?'con atterraggio':''].filter(Boolean).join(' · ')}</small></div>${ventiChips(x.venti)}</div>
+      <div class="row"><button class="btn primary small" data-pm="${i}">Meteo e vento</button><button class="btn small" data-ps="${i}">${x.tipo==='atterraggio'?'+ Salva atterraggio':'+ Salva decollo'}</button>${x.attLat!=null?`<button class="btn small" data-pa="${i}">+ Atterraggio</button>`:''}${x.link?`<a class="btn ghost small" href="${esc(x.link)}" target="_blank" rel="noopener">Scheda ↗</a>`:''}</div></div>`).join('')||'<p class="hint">Nessun sito trovato in zona.</p>'}
+    <p class="hint">Siti: ${L[0]&&L[0].fonte==='osm'?'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributori di OpenStreetMap</a> (ODbL). I venti, quando ci sono, sono quelli segnati dai mappatori: verificali.':'<a href="https://www.paragliding.earth/" target="_blank" rel="noopener">ParaglidingEarth</a> (CC BY-SA 3.0). I venti indicati sono quelli segnati come buoni dalla comunità.'}</p>`,'');
   document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>meteoSheet(L[+b.dataset.pm]));
   document.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>pgeSalva(L[+b.dataset.ps]));
   document.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.pa];pgeSalva(x,true);setTimeout(()=>meteoSheet({nome:x.attNome||('Atterraggio di '+x.nome),lat:x.attLat,lon:x.attLon,ruolo:'atterraggio'}),400)});
