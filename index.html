@@ -544,7 +544,7 @@ textarea{min-height:88px;resize:vertical;font-family:var(--f-diary);line-height:
 .mtab-wrap{overflow-x:auto;padding:10px;flex:none;min-height:min-content}.mtab{border-collapse:collapse;font-size:12px;min-width:100%}.mtab th,.mtab td{padding:5px 4px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
 .mtab tbody th{text-align:left;color:var(--muted);font-weight:600;position:sticky;left:0;background:var(--paper)}.mtab thead th{font-size:13px;border-radius:6px}.mtab thead th.g{background:#d5efdf}.mtab thead th.y{background:#f8e7b8}.mtab thead th.r{background:#f6d2cf}.mtab thead th:first-child{background:var(--paper);position:sticky;left:0;z-index:2;text-align:left;color:var(--muted);font-size:12px;border-radius:0}.mtab tbody th{z-index:2;box-shadow:6px 0 6px -5px rgba(16,40,61,.25)}.mtab thead th:first-child{box-shadow:6px 0 6px -5px rgba(16,40,61,.25)}.mdet summary .lbl small{font-weight:400;color:var(--muted)}
 .mtab td b{display:block;font-size:13px}.mtab td small{display:block;color:var(--muted);font-size:10px}.warr{width:15px;height:15px;display:block;margin:0 auto 1px;color:var(--olive)}.acc.scarso{color:#b43128}.acc.medio{color:#c98a00}.acc.buono{color:#22804f}
-details.zona{display:block;padding:14px 16px;margin-bottom:12px}.zona summary .lbl{font-size:1.05rem;font-weight:700;color:var(--ink)}.zona .pge{margin:0 0 10px;padding:12px}.zsub{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 6px}.zona .pge{box-shadow:none;border:1px solid var(--line)}.zona .vtop{cursor:pointer}.tag-ok{font-size:.8rem;color:var(--muted);align-self:center;padding:0 6px}.linkbtn{background:none;border:0;padding:0;color:var(--accent,#1d6fb8);font:inherit;text-decoration:underline;cursor:pointer}.mrow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 4px;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer}.mrow small{color:var(--muted)}.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.mbtns .btn{flex:1 1 160px}.mlist{list-style:none;padding:0;margin:6px 0 0}.mlist li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.mlist small{color:var(--muted)}.mlist em{color:var(--muted);font-size:13px}.mlist b{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;text-align:right;font-size:13px}.mlist li>span{min-width:0}.mlist .warr{margin:0}
+details.zona{display:block;padding:14px 16px;margin-bottom:12px}.zona summary .lbl{font-size:1.05rem;font-weight:700;color:var(--ink)}.zona .pge{margin:0 0 10px;padding:12px}.zzona{display:flex;align-items:center;gap:4px;margin-top:2px;color:var(--ink)!important;opacity:.85}.zzona svg{width:13px;height:13px;flex:none}.zsub{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 6px}.zona .pge{box-shadow:none;border:1px solid var(--line)}.zona .vtop{cursor:pointer}.tag-ok{font-size:.8rem;color:var(--muted);align-self:center;padding:0 6px}.linkbtn{background:none;border:0;padding:0;color:var(--accent,#1d6fb8);font:inherit;text-decoration:underline;cursor:pointer}.mrow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 4px;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer}.mrow small{color:var(--muted)}.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.mbtns .btn{flex:1 1 160px}.mlist{list-style:none;padding:0;margin:6px 0 0}.mlist li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.mlist small{color:var(--muted)}.mlist em{color:var(--muted);font-size:13px}.mlist b{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;text-align:right;font-size:13px}.mlist li>span{min-width:0}.mlist .warr{margin:0}
 .pge .row{margin-top:10px;flex-wrap:wrap}
 .mverd{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--paper)}.mverd p{margin:2px 0 0;color:var(--muted);font-size:14px}.mverd strong{font-size:18px}
 .mdot{flex:none;width:16px;height:16px;border-radius:50%;margin-top:4px;background:var(--muted)}.mverd.g .mdot{background:#22804f}.mverd.y .mdot{background:#e0a400}.mverd.r .mdot{background:#b43128}
@@ -1871,7 +1871,7 @@ function zoneSet(z){try{localStorage.setItem(ZKEY,JSON.stringify(z));return true
 function zoneHTML(){const z=zoneGet(),ks=Object.keys(z).sort((a,b)=>z[a].nome.localeCompare(z[b].nome));if(!ks.length)return '';
   const fmt=t=>new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'});
   return `<h3 class="month">Zone scaricate</h3>`+ks.map(k=>{const Z=z[k],L=Z.siti||[];const dec=L.filter(x=>x.tipo==='decollo'),att=L.filter(x=>x.tipo!=='decollo');
-    const card=(x,i)=>{const mio=!!sitoBy(x.nome);return `<div class="card pge zs"><div class="vtop" data-zm="${k}:${i}" role="button" tabindex="0"><span class="vicon">${IC_PIN}</span><div style="min-width:0"><strong>${esc(x.nome)}</strong><small>${[x.tipo==='decollo'?'Decollo':'Atterraggio',x.quota?x.quota+' m':''].filter(Boolean).join(' · ')}</small></div>${ventiChips(x.venti)}</div>
+    const card=(x,i)=>{const mio=!!sitoBy(x.nome);return `<div class="card pge zs"><div class="vtop" data-zm="${k}:${i}" role="button" tabindex="0"><span class="vicon">${IC_PIN}</span><div style="min-width:0"><strong>${esc(x.nome)}</strong><small>${[x.tipo==='decollo'?'Decollo':'Atterraggio',x.quota?x.quota+' m':''].filter(Boolean).join(' · ')}</small>${x.zona?`<small class="zzona">${IC_PIN} ${esc(x.zona)}</small>`:''}</div>${ventiChips(x.venti)}</div>
       <div class="row"><button class="btn primary small" data-zm="${k}:${i}">Meteo e vento</button>${mio?'<span class="tag-ok">Già tra i tuoi siti</span>':`<button class="btn small" data-zs="${k}:${i}">+ Salva tra i miei siti</button>`}${x.link?`<a class="btn ghost small" href="${esc(x.link)}" target="_blank" rel="noopener">Mappa ↗</a>`:''}</div></div>`};
     const idx=x=>L.indexOf(x);
     return `<details class="card mdet zona"${ks.length===1?' open':''}><summary><span class="lbl">${esc(Z.nome)} <small>· ${L.length?`${dec.length} ${dec.length===1?'decollo':'decolli'}, ${att.length} ${att.length===1?'atterraggio':'atterraggi'}`:'nessun sito segnato'}</small></span></summary>
@@ -1893,14 +1893,14 @@ function zonaScegli(){const z=zoneGet();
 async function zonaScarica(k){const P=PROV.find(x=>x[0]===k);if(!P)return;const nome=P[1];
   openSheet('Scarica una provincia',`<p class="hint" id="zst" style="margin-top:0">Scarico i siti di volo della provincia di ${esc(nome)}…</p>`,'');
   const nm=nome.replace(/"/g,'');
-  const q=`[out:json][timeout:60];(area["ISO3166-2"="IT-${k}"];area["boundary"="administrative"]["admin_level"="6"]["ref"="${k}"];area["boundary"="administrative"]["admin_level"="6"]["name"="${nm}"];area["boundary"="administrative"]["admin_level"="6"]["name"="Provincia di ${nm}"];)->.a;.a out ids;nwr["sport"~"free_flying"](area.a);out center tags;`;
+  const q=`[out:json][timeout:90];(area["ISO3166-2"="IT-${k}"];area["boundary"="administrative"]["admin_level"="6"]["ref"="${k}"];area["boundary"="administrative"]["admin_level"="6"]["name"="${nm}"];area["boundary"="administrative"]["admin_level"="6"]["name"="Provincia di ${nm}"];)->.a;.a out ids;nwr["sport"~"free_flying"](area.a)->.s;.s out center tags;${OSM_ZONA}`;
   const {j,errs}=await overpass(q,45000,m=>{const e=$('#zst');if(e)e.textContent=`Scarico i siti di volo della provincia di ${nome}… (${m})`});
   const st=$('#zst');
   if(!j){if(st)st.outerHTML=`<div class="card empty"><strong>Non riesco a scaricare la zona</strong><p>${navigator.onLine===false?'Il dispositivo è senza connessione.':'Ho provato più server di OpenStreetMap e nessuno ha risposto. Di solito sono solo occupati: riprova tra qualche minuto.'}</p><p class="hint" style="font-size:12px">Dettaglio tecnico: ${esc(errs.join(' · '))}</p></div>`;return}
   if(!(j.elements||[]).some(e=>e.type==='area')){if(st)st.outerHTML=`<div class="card empty"><strong>Non trovo i confini di ${esc(nome)}</strong><p>OpenStreetMap non mi ha restituito questa provincia. Prova «Decolli e atterraggi vicini» quando sei in zona.</p></div>`;return}
-  const seen=new Set();const L=osmParse({elements:(j.elements||[]).filter(e=>e.type!=='area')}).filter(x=>x.lat>35&&x.lat<47.5&&x.lon>6&&x.lon<19).filter(x=>{const id=x.link;if(seen.has(id))return false;seen.add(id);return true})
-    .map(x=>({nome:x.nome,lat:+x.lat.toFixed(5),lon:+x.lon.toFixed(5),quota:x.quota,venti:x.venti,tipo:x.tipo,fonte:'osm',link:x.link}))
-    .sort((a,b)=>a.tipo===b.tipo?a.nome.localeCompare(b.nome):a.tipo==='decollo'?-1:1);
+  const seen=new Set();const L=osmParse(j).filter(x=>x.lat>35&&x.lat<47.5&&x.lon>6&&x.lon<19).filter(x=>{const id=x.link;if(seen.has(id))return false;seen.add(id);return true})
+    .map(x=>({nome:x.nome,zona:x.zona,comune:x.comune,lat:+x.lat.toFixed(5),lon:+x.lon.toFixed(5),quota:x.quota,venti:x.venti,tipo:x.tipo,fonte:'osm',link:x.link}))
+    .sort((a,b)=>a.tipo!==b.tipo?(a.tipo==='decollo'?-1:1):(a.comune||'~').localeCompare(b.comune||'~')||a.nome.localeCompare(b.nome));
   const z=zoneGet();z[k]={nome,t:Date.now(),siti:L};if(!zoneSet(z))return;
   closeSheet();if(typeof setTab==='function')setTab('meteo');renderMeteo();
   toast(L.length?`${nome}: ${L.length} ${L.length===1?'sito scaricato':'siti scaricati'}`:`${nome}: nessun sito segnato`)}
@@ -1948,20 +1948,35 @@ function osmVenti(v){if(!v)return [];const deg=t=>{t=t.trim().toUpperCase();if(t
     if(m.length===2){let a=deg(m[0]),b=deg(m[1]);if(a==null||b==null)continue;if(b<a)b+=360;for(let d=a;d<=b+.1;d+=22.5)out.add(sett(d%360))}
     else{const d=deg(tok);if(d!=null)out.add(sett(d))}}
   return VENTI.filter(k=>out.has(k))}
-function osmParse(j){const out=[];
-  for(const e of (j.elements||[])){const t=e.tags||{};const la=e.lat??(e.center&&e.center.lat),lo=e.lon??(e.center&&e.center.lon);if(la==null||lo==null)continue;
+const OSM_ZONA=`foreach.s->.e(.e out ids;(node(w.e);node.e;)->.n;.n is_in->.ar;area.ar["boundary"="administrative"]["admin_level"="8"];out tags 1;node(around.e:2500)["natural"="peak"]["name"];out 5;node(around.e:2000)["place"~"^(town|village|hamlet|suburb|locality)$"]["name"];out 5;);`;
+function osmParse(j){const els=j.elements||[],sites=[],by={};let cur=null;
+  for(const e of els){const t=e.tags;
+    if(t&&/free_flying/.test(t.sport||'')){const k=e.type+e.id;if(!by[k]){by[k]={e,peaks:[],places:[]};sites.push(by[k])}cur=null;continue}
+    if(!t){cur=by[e.type+e.id]||null;continue}
+    if(!cur)continue;
+    if(e.type==='area'){if(!cur.comune&&t.admin_level==='8')cur.comune=t.name;continue}
+    if(e.type==='node'&&e.lat!=null){if(t.natural==='peak')cur.peaks.push(e);else if(t.place)cur.places.push(e)}}
+  const out=[];
+  for(const S of sites){const e=S.e,t=e.tags||{};const la=e.lat??(e.center&&e.center.lat),lo=e.lon??(e.center&&e.center.lon);if(la==null||lo==null)continue;
     if(t['free_flying:paragliding']==='no')continue;
-    const site=(t['free_flying:site']||'').toLowerCase(),nm=t.name||t['name:it']||'';
+    const site=(t['free_flying:site']||'').toLowerCase(),nm=(t.name||t['name:it']||'').trim();
     const yes=v=>v&&!/^no$/i.test(v);
-    let tipo=site==='takeoff'||yes(t['free_flying:takeoff'])?'decollo':/landing/.test(site)||yes(t['free_flying:landing'])?'atterraggio':/atterr|landing/i.test(nm)?'atterraggio':/^(training|towing)$/.test(site)?null:'decollo';
+    let tipo=site==='takeoff'||yes(t['free_flying:takeoff'])?'decollo':/landing/.test(site)||yes(t['free_flying:landing'])?'atterraggio':site&&site!=='yes'?null:/atterr|landing/i.test(nm)?'atterraggio':/ripieg|packing|scuola|campetto|training/i.test(nm)?null:'decollo';
     if(!tipo)continue;
-    out.push({nome:nm||(tipo==='decollo'?'Decollo senza nome':'Atterraggio senza nome'),lat:+la,lon:+lo,quota:t.ele?Math.round(parseFloat(t.ele))||null:null,
+    const P={lat:+la,lon:+lo};const near=(L,max)=>L.map(n=>({n:n.tags.name,d:hav(P,{lat:n.lat,lon:n.lon})})).filter(x=>x.d<=max).sort((a,b)=>a.d-b.d)[0];
+    const pk=tipo==='decollo'?near(S.peaks,2.5):null,pl=near(S.places,2),com=S.comune||'';
+    const generic=!nm||/^(decollo|atterraggio|take ?off|landing|launch|lz|start)$/i.test(nm);
+    const luogo=pl?pl.n:com;
+    const nome=!generic?nm:tipo==='decollo'?(pk?'Decollo '+pk.n:luogo?'Decollo di '+luogo:'Decollo senza nome'):(luogo?'Atterraggio di '+luogo:'Atterraggio senza nome');
+    const parti=[];const add=v=>{if(v&&!parti.includes(v)&&!nome.includes(v))parti.push(v)};
+    if(pk)add(pk.n);if(pl&&pl.n!==com)add(pl.n);if(com)add(com);
+    out.push({nome,zona:parti.join(', '),comune:com,lat:P.lat,lon:P.lon,quota:t.ele?Math.round(parseFloat(t.ele))||null:null,
       venti:tipo==='decollo'?osmVenti(t['free_flying:site_orientation']||t['direction:ideal']||t.direction||t['free_flying:direction']):[],tipo,fonte:'osm',
       link:`https://www.openstreetmap.org/${e.type}/${e.id}`})}
   return out}
 async function osmAround(lat,lon,km=40){
-  const q=`[out:json][timeout:25];nwr["sport"~"free_flying"](around:${km*1000},${lat.toFixed(4)},${lon.toFixed(4)});out center tags 120;`;
-  const {j}=await overpass(q,20000);return j?osmParse(j):[]}
+  const q=`[out:json][timeout:25];nwr["sport"~"free_flying"](around:${km*1000},${lat.toFixed(4)},${lon.toFixed(4)})->.s;.s out center tags 120;${OSM_ZONA}`;
+  const {j}=await overpass(q,30000);return j?osmParse(j):[]}
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 async function overpass(q,ms,onTry){const errs=[];let i=0;
   for(const base of OVERPASS){i++;const host=new URL(base).host;if(onTry)onTry('server '+i+' di '+OVERPASS.length);
@@ -1977,7 +1992,7 @@ async function overpass(q,ms,onTry){const errs=[];let i=0;
 function pgeSalva(x,att=false){if(x.tipo==='atterraggio'&&!att){att=true;x={...x,attNome:x.nome,attLat:x.lat,attLon:x.lon}}const id='sito-'+Date.now()+(att?'a':'');
   const nome=att?(x.attNome||('Atterraggio di '+x.nome)):x.nome;
   if(sitoBy(nome))return toast('È già tra i tuoi siti');
-  putItem('tessere',id,{tipo:'sito',nome,ruolo:att?'atterraggio':'decollo',quota:att?null:x.quota,venti:att?[]:x.venti,note:x.link?'Scheda su '+(x.fonte==='osm'?'OpenStreetMap':'ParaglidingEarth')+': '+x.link:'',meteo:'',
+  putItem('tessere',id,{tipo:'sito',nome,ruolo:att?'atterraggio':'decollo',quota:att?null:x.quota,venti:att?[]:x.venti,note:[x.zona?'Zona: '+x.zona:'',x.link?'Scheda su '+(x.fonte==='osm'?'OpenStreetMap':'ParaglidingEarth')+': '+x.link:''].filter(Boolean).join('\n'),meteo:'',
     lat:att?x.attLat:x.lat,lon:att?x.attLon:x.lon,agg:Date.now()});commit();toast(att?'Atterraggio salvato':'Decollo salvato')}
 async function pgeVicini(lat,lon,titolo){
   openSheet('Decolli e atterraggi',`<p class="hint" id="pge-l">Cerco i siti di volo nel raggio di 40 km…</p>`,'');
@@ -1985,7 +2000,7 @@ async function pgeVicini(lat,lon,titolo){
     $('#pge-l').outerHTML=`<div class="card empty"><strong>Elenco dei siti non raggiungibile</strong><p>Né ParaglidingEarth né OpenStreetMap hanno risposto, oppure in zona non ci sono siti segnati. Puoi aggiungerli a mano in Vele e siti, con le coordinate prese da Google Maps.</p></div>`;return}
   const L=list.slice(0,40);
   openSheet('Decolli e atterraggi',`<p class="hint" style="margin-top:0">${esc(titolo)}: ${L.length} siti di parapendio entro 40 km, ${L[0]&&L[0].fonte==='osm'?'segnati su OpenStreetMap (ParaglidingEarth è momentaneamente fuori servizio)':'dal database comunitario ParaglidingEarth'}. Controlla sempre regole, accessi e avvisi con la scuola o il club locale.</p>
-    ${L.map((x,i)=>`<div class="card pge"><div class="vtop"><span class="vicon">${IC_PIN}</span><div style="min-width:0"><strong>${esc(x.nome)}</strong><small>${[x.quota?x.quota+' m':'',x.dist.toFixed(1).replace('.',',')+' km',x.tipo==='atterraggio'?'atterraggio':x.attLat!=null?'con atterraggio':''].filter(Boolean).join(' · ')}</small></div>${ventiChips(x.venti)}</div>
+    ${L.map((x,i)=>`<div class="card pge"><div class="vtop"><span class="vicon">${IC_PIN}</span><div style="min-width:0"><strong>${esc(x.nome)}</strong><small>${[x.quota?x.quota+' m':'',x.dist.toFixed(1).replace('.',',')+' km',x.tipo==='atterraggio'?'atterraggio':x.attLat!=null?'con atterraggio':'',x.zona||''].filter(Boolean).join(' · ')}</small></div>${ventiChips(x.venti)}</div>
       <div class="row"><button class="btn primary small" data-pm="${i}">Meteo e vento</button><button class="btn small" data-ps="${i}">${x.tipo==='atterraggio'?'+ Salva atterraggio':'+ Salva decollo'}</button>${x.attLat!=null?`<button class="btn small" data-pa="${i}">+ Atterraggio</button>`:''}${x.link?`<a class="btn ghost small" href="${esc(x.link)}" target="_blank" rel="noopener">Scheda ↗</a>`:''}</div></div>`).join('')||'<p class="hint">Nessun sito trovato in zona.</p>'}
     <p class="hint">Siti: ${L[0]&&L[0].fonte==='osm'?'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributori di OpenStreetMap</a> (ODbL). I venti, quando ci sono, sono quelli segnati dai mappatori: verificali.':'<a href="https://www.paragliding.earth/" target="_blank" rel="noopener">ParaglidingEarth</a> (CC BY-SA 3.0). I venti indicati sono quelli segnati come buoni dalla comunità.'}</p>`,'');
   document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>meteoSheet(L[+b.dataset.pm]));
