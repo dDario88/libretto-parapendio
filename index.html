@@ -1894,10 +1894,9 @@ async function zonaScarica(k){const P=PROV.find(x=>x[0]===k);if(!P)return;const 
   openSheet('Scarica una provincia',`<p class="hint" id="zst" style="margin-top:0">Scarico i siti di volo della provincia di ${esc(nome)}…</p>`,'');
   const nm=nome.replace(/"/g,'');
   const q=`[out:json][timeout:60];(area["ISO3166-2"="IT-${k}"];area["boundary"="administrative"]["admin_level"="6"]["ref"="${k}"];area["boundary"="administrative"]["admin_level"="6"]["name"="${nm}"];area["boundary"="administrative"]["admin_level"="6"]["name"="Provincia di ${nm}"];)->.a;.a out ids;nwr["sport"~"free_flying"](area.a);out center tags;`;
-  let j=null;for(const base of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){
-    try{const c=new AbortController();setTimeout(()=>c.abort(),70000);const r=await fetch(base+'?data='+encodeURIComponent(q),{signal:c.signal});if(!r.ok)continue;j=await r.json();break}catch(e){}}
+  const {j,errs}=await overpass(q,45000,m=>{const e=$('#zst');if(e)e.textContent=`Scarico i siti di volo della provincia di ${nome}… (${m})`});
   const st=$('#zst');
-  if(!j){if(st)st.outerHTML=`<div class="card empty"><strong>Non riesco a scaricare la zona</strong><p>Serve la connessione, oppure il servizio di OpenStreetMap è occupato. Riprova tra qualche minuto.</p></div>`;return}
+  if(!j){if(st)st.outerHTML=`<div class="card empty"><strong>Non riesco a scaricare la zona</strong><p>${navigator.onLine===false?'Il dispositivo è senza connessione.':'Ho provato più server di OpenStreetMap e nessuno ha risposto. Di solito sono solo occupati: riprova tra qualche minuto.'}</p><p class="hint" style="font-size:12px">Dettaglio tecnico: ${esc(errs.join(' · '))}</p></div>`;return}
   if(!(j.elements||[]).some(e=>e.type==='area')){if(st)st.outerHTML=`<div class="card empty"><strong>Non trovo i confini di ${esc(nome)}</strong><p>OpenStreetMap non mi ha restituito questa provincia. Prova «Decolli e atterraggi vicini» quando sei in zona.</p></div>`;return}
   const seen=new Set();const L=osmParse({elements:(j.elements||[]).filter(e=>e.type!=='area')}).filter(x=>x.lat>35&&x.lat<47.5&&x.lon>6&&x.lon<19).filter(x=>{const id=x.link;if(seen.has(id))return false;seen.add(id);return true})
     .map(x=>({nome:x.nome,lat:+x.lat.toFixed(5),lon:+x.lon.toFixed(5),quota:x.quota,venti:x.venti,tipo:x.tipo,fonte:'osm',link:x.link}))
@@ -1962,9 +1961,19 @@ function osmParse(j){const out=[];
   return out}
 async function osmAround(lat,lon,km=40){
   const q=`[out:json][timeout:25];nwr["sport"~"free_flying"](around:${km*1000},${lat.toFixed(4)},${lon.toFixed(4)});out center tags 120;`;
-  for(const base of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){
-    try{const c=new AbortController();setTimeout(()=>c.abort(),15000);const r=await fetch(base+'?data='+encodeURIComponent(q),{signal:c.signal});if(!r.ok)continue;return osmParse(await r.json())}catch(e){}}
-  return []}
+  const {j}=await overpass(q,20000);return j?osmParse(j):[]}
+const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+async function overpass(q,ms,onTry){const errs=[];let i=0;
+  for(const base of OVERPASS){i++;const host=new URL(base).host;if(onTry)onTry('server '+i+' di '+OVERPASS.length);
+    const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms);
+    try{const r=await fetch(base,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:c.signal});
+      if(!r.ok){errs.push(host+' '+r.status);continue}
+      const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){errs.push(host+' risposta non valida');continue}
+      if(j.remark&&/error|timed out|runtime/i.test(j.remark)&&!(j.elements||[]).length){errs.push(host+' '+j.remark.slice(0,60));continue}
+      return {j,errs}}
+    catch(e){errs.push(host+' '+(e.name==='AbortError'?'troppo lento':'non raggiungibile'))}
+    finally{clearTimeout(tm)}}
+  return {j:null,errs}}
 function pgeSalva(x,att=false){if(x.tipo==='atterraggio'&&!att){att=true;x={...x,attNome:x.nome,attLat:x.lat,attLon:x.lon}}const id='sito-'+Date.now()+(att?'a':'');
   const nome=att?(x.attNome||('Atterraggio di '+x.nome)):x.nome;
   if(sitoBy(nome))return toast('È già tra i tuoi siti');
