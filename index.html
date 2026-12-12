@@ -547,33 +547,53 @@ textarea{min-height:88px;resize:vertical;font-family:var(--f-diary);line-height:
 details.zona{display:block;padding:14px 16px;margin-bottom:12px}.zona summary .lbl{font-size:1.05rem;font-weight:700;color:var(--ink)}.zona .pge{margin:0 0 10px;padding:12px}.mnv-g{font:700 .7rem var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}.mnv-g small{text-transform:none;letter-spacing:0;font-weight:500}.mnv>.mnv-g:first-child{margin-top:2px}.mnv-mie:empty{display:none}.mnv-g:has(+.mnv-mie:empty){display:none}.mnv-mie:empty+.mnv-add{margin-top:-4px}.mnv-add{display:flex;gap:8px;margin-top:10px}.mnv-add input{flex:1;min-width:0}.mnv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.mnv-n{font-weight:600;font-size:.92rem}.mnv-sts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.mnv-st{display:inline-flex;align-items:center;gap:4px}.mnv-st small{color:var(--muted);font-size:.78rem;margin-right:2px}.mnv-st button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:1.1rem;line-height:1;cursor:pointer}.mnv-st b{min-width:22px;text-align:center}.mnv-t{text-transform:none;letter-spacing:0;font:600 .82rem var(--f-body);padding:4px 10px}.esr-row{padding:10px 0;border-top:1px solid var(--line)}.esr-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.esr-num{font:700 1.05rem var(--f-label);white-space:nowrap}.esr-bar{height:6px;border-radius:99px;background:var(--line);margin:6px 0 4px;overflow:hidden}.esr-bar i{display:block;height:100%;background:var(--olive);border-radius:99px}.esr-row small{color:var(--muted)}.esr-old{color:var(--amber-ink)}.esr-lato{display:block;font-size:.84rem;margin-top:2px}.prt-ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}.prt-ck:first-of-type{border-top:0}.prt-ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--olive)}.prt-ck small{display:block;color:var(--muted);font-size:.84rem}
 #print-root{display:none}
 @media print{
-  @page{size:A4;margin:12mm 12mm 12mm}
+  @page{size:A4;margin:13mm 14mm}
   body.printing>*:not(#print-root){display:none!important}
   body.printing,html:has(body.printing){background:#fff!important}
   body.printing{padding:0!important;margin:0!important;display:block!important;min-height:0!important;overflow:visible!important;gap:0!important}
   body.printing::before,body.printing::after{display:none!important;content:none!important}
-  body.printing #print-root{width:auto!important;max-width:none!important;margin:0!important;padding:0!important;position:static!important}
-  body.printing #print-root{display:block;color:#111;font:10.5pt/1.4 var(--f-body),system-ui,sans-serif}
-  .p-page{break-after:page;page-break-after:always;display:flex;flex-direction:column;gap:9px}
+  body.printing #print-root{display:block;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;position:static!important;color:#1a2633;font:10.5pt/1.45 var(--f-body),system-ui,sans-serif}
+  .p-volo{--acc:#1d6fb8;--acc-soft:#e8f1f9}.p-camp{--acc:#c2410c;--acc-soft:#fdf0e7}
+  .p-page{break-after:page;page-break-after:always;display:flex;flex-direction:column;gap:10px}
   .p-page:last-child{break-after:auto;page-break-after:auto}
-  .p-run{display:flex;justify-content:space-between;font-size:8pt;color:#777;border-bottom:1px solid #ddd;padding-bottom:3px}
-  .p-ph h2{font:700 19pt var(--f-label),sans-serif;margin:2px 0 0;color:#10283d}.p-ph p{margin:1px 0 0;color:#444}.p-arr{font-weight:500;color:#444;font-size:14pt}
-  .p-badge{display:inline-block;font:700 8.5pt var(--f-label),sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1d6fb8;border:1px solid #1d6fb8;border-radius:99px;padding:1px 9px}.p-badge.camp{color:#a5520f;border-color:#a5520f}
-  .p-kv{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;border:1px solid #ccc;border-radius:6px;overflow:hidden}.p-kv div{padding:5px 8px;border-right:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3}.p-kv dt{font-size:7.5pt;text-transform:uppercase;letter-spacing:.05em;color:#666}.p-kv dd{margin:0;font-weight:600}
-  .p-graf{display:flex;gap:10px;align-items:stretch}.p-trac{flex:0 0 46%;border:1px solid #ccc;border-radius:6px;padding:4px}.p-trac svg{width:100%;height:auto;max-height:62mm}.p-trac .hint{display:none}.p-prof{flex:1;border:1px solid #ccc;border-radius:6px;padding:4px 6px;display:flex;flex-direction:column}.p-prof small{color:#666;font-size:8pt}.p-prof svg{width:100%;flex:1;min-height:30mm}
-  .p-bl{break-inside:avoid;page-break-inside:avoid}.p-bl h3{font:700 10pt var(--f-label),sans-serif;text-transform:uppercase;letter-spacing:.07em;color:#10283d;margin:0 0 3px;border-bottom:1.5px solid #10283d;padding-bottom:2px}.p-bl p{margin:3px 0 0}
-  .p-man{margin:3px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 6px}.p-man li{border:1px solid #bbb;border-radius:99px;padding:1px 8px;font-size:9.5pt}
-  .p-dia{margin:3px 0 0}.p-dia div{margin-bottom:4px}.p-dia dt{font-weight:700;font-size:9.5pt}.p-dia dd{margin:0}
-  .p-cf{display:grid;grid-template-columns:1fr auto 80px;gap:8px;align-items:center;font-size:9.5pt;padding:2px 0;border-bottom:1px dotted #ddd}.p-cf small{color:#666}.p-dots{display:flex;gap:3px}.p-dots i{width:9px;height:9px;border-radius:50%;border:1px solid #999}.p-dots i.on{background:#10283d;border-color:#10283d}
-  .p-link{font-size:8.5pt;color:#555;word-break:break-all;margin:0}
-  .p-firma{display:grid;grid-template-columns:1fr 2fr;gap:14px;padding-top:10px;margin-top:8px;break-inside:avoid;page-break-inside:avoid}.p-firma div{border-bottom:1px solid #333;height:16mm;position:relative}.p-firma span{position:absolute;bottom:-14px;left:0;font-size:8pt;color:#666}
-  .p-cover{gap:10px}.p-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #10283d;padding-bottom:6px}
-  .p-head h1{font:700 22pt var(--f-label),sans-serif;margin:0;color:#10283d}.p-head p{margin:2px 0 0}.p-meta{text-align:right}
-  .p-tot{display:flex;gap:8px}.p-tot div{flex:1;border:1px solid #bbb;border-radius:6px;padding:6px 8px}.p-tot b{display:block;font-size:14pt}.p-tot span{font-size:8.5pt;color:#555}
-  .p-h3{font:700 11pt var(--f-label),sans-serif;color:#10283d;margin:8px 0 2px;text-transform:uppercase;letter-spacing:.06em}
-  .p-tab{width:100%;border-collapse:collapse;font-size:9pt}.p-tab th{text-align:left;font-size:8pt;text-transform:uppercase;letter-spacing:.04em;color:#444;border-bottom:1.5px solid #10283d;padding:3px 5px}
-  .p-tab td{border-bottom:1px solid #ddd;padding:3px 5px;vertical-align:top}.p-tab tr{break-inside:avoid}.p-tab thead{display:table-header-group}.p-tab td:nth-child(2){white-space:nowrap}
-  .p-n{width:34px;color:#555;white-space:nowrap}.p-num{text-align:right;white-space:nowrap}.p-note{font-size:8pt;color:#777;margin:6px 0 0}
+  .p-run{display:flex;justify-content:space-between;align-items:center;font-size:7.5pt;color:#8a96a3;letter-spacing:.02em;padding-bottom:4px;border-bottom:.5pt solid #d5dde5}
+  .p-run span:first-child{display:flex;align-items:center;gap:5px}.p-toppa{width:14px;height:14px;border-radius:50%}
+  .p-ph{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-top:2px}
+  .p-ph-l{min-width:0;flex:1}
+  .p-tags{display:flex;gap:8px;align-items:center}
+  .p-badge{font:700 8pt var(--f-label),sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+  .p-feel{display:inline-flex;align-items:center;gap:3px;font-size:8.5pt;color:#4a5866;border:.5pt solid #c9d2db;border-radius:99px;padding:0 7px 0 4px}.p-feel svg{width:12px;height:12px;stroke:var(--acc)}
+  .p-ph h2{font:700 22pt/1.1 var(--f-label),sans-serif;margin:3px 0 0;color:#10283d}.p-arr{font-weight:500;color:#5b6977;font-size:15pt}
+  .p-quando{margin:3px 0 0;color:#5b6977}
+  .p-visto{flex:0 0 52mm;border:.75pt solid #b9c4cf;border-radius:6px;padding:5px 8px 6px;display:flex;flex-direction:column;gap:0}
+  .p-visto-t{font:700 7pt var(--f-label),sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a96a3}
+  .p-visto-l{height:9mm;border-bottom:.5pt solid #8a96a3;position:relative}.p-visto-l span{position:absolute;left:0;bottom:1px;font-size:7pt;color:#8a96a3}
+  .p-dati{margin:0;padding:6px 0;background:none;border-top:.5pt solid #d5dde5;border-bottom:.5pt solid #d5dde5;display:flex;flex-wrap:wrap;gap:2px 0;color:#5b6977;font-size:9.5pt}
+  .p-dati span{white-space:nowrap}.p-dati span+span::before{content:"·";margin:0 7px;color:#b9c4cf}.p-dati b{color:#10283d;font-weight:600}
+  .p-graf{display:flex;gap:10px}.p-trac{flex:0 0 44%;border:.5pt solid #d5dde5;border-radius:6px;padding:4px}.p-trac svg{width:100%;height:auto;max-height:60mm}.p-trac .hint{display:none}
+  .p-prof{flex:1;border:.5pt solid #d5dde5;border-radius:6px;padding:4px 8px 6px;display:flex;flex-direction:column}.p-prof small{color:#8a96a3;font-size:7.5pt}.p-prof svg{width:100%;height:28mm;flex:none}
+  .p-sez{break-inside:avoid;page-break-inside:avoid}
+  .p-sez h3{font:700 8.5pt var(--f-label),sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin:0 0 4px;padding-bottom:2px;border-bottom:.5pt solid #d5dde5}
+  .p-sez p{margin:0}
+  .p-man{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 5px}.p-man li{border:.5pt solid var(--acc);color:#10283d;border-radius:99px;padding:0 8px;font-size:9pt}
+  .p-sez blockquote{margin:0;padding:2px 0 2px 10px;border-left:2pt solid var(--acc);font-style:italic;color:#24313d}
+  .p-dia{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.p-dia div{break-inside:avoid}.p-dia dt{font-size:8pt;font-weight:700;color:#5b6977;text-transform:uppercase;letter-spacing:.04em}.p-dia dd{margin:1px 0 0}
+  .p-cfw{display:flex;gap:14px;align-items:center}.p-radar{flex:0 0 42mm}.p-radar svg{width:100%;height:auto}.p-radar polygon[stroke="var(--line)"],.p-radar line{stroke:#d5dde5}.p-radar polygon:not([fill="none"]){fill:var(--acc-soft);stroke:var(--acc)}.p-radar circle{fill:var(--acc)}
+  .p-cfl{flex:1}.p-cf{display:grid;grid-template-columns:1fr auto 62px;gap:8px;align-items:center;font-size:9pt;padding:1.5px 0;border-bottom:.5pt dotted #d5dde5}.p-cf small{color:#8a96a3;font-size:8pt}
+  .p-link{font-size:8pt;color:#8a96a3;word-break:break-all;margin:0}
+  .p-cover{gap:14px}
+  .p-cov-h{display:flex;align-items:center;gap:16px;padding-bottom:12px;border-bottom:1.5pt solid #10283d}
+  .p-toppa-big{width:30mm;height:30mm;border-radius:50%;object-fit:cover}
+  .p-cov-k{margin:0;font:700 8.5pt var(--f-label),sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1d6fb8}
+  .p-cov-h h1{font:700 32pt/1 var(--f-label),sans-serif;margin:4px 0 0;color:#10283d}.p-cov-n{margin:6px 0 0;font-size:13pt;font-weight:600}
+  .p-cov-per{margin:0;color:#5b6977;font-size:9.5pt}
+  .p-tot{display:flex;border-top:.5pt solid #d5dde5;border-bottom:.5pt solid #d5dde5}.p-tot div{flex:1;padding:8px 10px;border-left:.5pt solid #d5dde5}.p-tot div:first-child{border-left:0;padding-left:0}
+  .p-tot b{display:block;font:700 20pt/1.1 var(--f-label),sans-serif;color:#10283d}.p-tot span{font-size:8.5pt;color:#5b6977}
+  .p-h3,.p-esb h3{font:700 8.5pt var(--f-label),sans-serif;color:#10283d;margin:4px 0 2px;text-transform:uppercase;letter-spacing:.1em}
+  .p-elenco{column-count:2;column-gap:16px}.p-el{display:grid;grid-template-columns:26px 70px 1fr 32px;gap:6px;font-size:9pt;padding:2.5px 0;border-bottom:.5pt solid #e6ebf0;break-inside:avoid}
+  .p-el-n{font-weight:700;color:var(--acc)}.p-el-d{color:#5b6977;white-space:nowrap}.p-el-w{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p-el-t{text-align:right;color:#5b6977}
+  .p-esw{display:grid;grid-template-columns:1fr 1fr;gap:16px}.p-esb h3{color:var(--acc)}.p-esr{display:flex;justify-content:space-between;gap:8px;font-size:9pt;padding:2px 0;border-bottom:.5pt solid #e6ebf0}.p-esr small{color:#8a96a3}
+  .p-note{font-size:7.5pt;color:#8a96a3;margin:0}
 }
 .zzona{display:flex;align-items:center;gap:4px;margin-top:2px;color:var(--ink)!important;opacity:.85}.zzona svg{width:13px;height:13px;flex:none}.zsub{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 6px}.zona .pge{box-shadow:none;border:1px solid var(--line)}.zona .vtop{cursor:pointer}.tag-ok{font-size:.8rem;color:var(--muted);align-self:center;padding:0 6px}.linkbtn{background:none;border:0;padding:0;color:var(--accent,#1d6fb8);font:inherit;text-decoration:underline;cursor:pointer}.mrow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 4px;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer}.mrow small{color:var(--muted)}.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.mbtns .btn{flex:1 1 160px}.mlist{list-style:none;padding:0;margin:6px 0 0}.mlist li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.mlist small{color:var(--muted)}.mlist em{color:var(--muted);font-size:13px}.mlist b{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;text-align:right;font-size:13px}.mlist li>span{min-width:0}.mlist .warr{margin:0}
 .pge .row{margin-top:10px;flex-wrap:wrap}
@@ -1349,7 +1369,7 @@ function stampaScegli(){const P=(()=>{try{return JSON.parse(localStorage.getItem
     <div class="card fs"><p class="fs-title">Cosa includere</p>
       ${ck('prt-camp','Campetti',P.camp!==false,'anche loro una pagina ciascuno')}
       ${ck('prt-cop','Pagina iniziale di riepilogo',P.cop!==false,'totali, elenco delle uscite ed esercizi')}
-      ${ck('prt-firma',"Spazio per la firma dell'istruttore",P.firma!==false,'in fondo a ogni pagina')}</div>
+      ${ck('prt-firma',"Riquadro per il visto dell'istruttore",P.firma!==false,'in alto a destra in ogni pagina')}</div>
     <p class="hint">Si apre la finestra di stampa: per avere il PDF scegli «Salva come PDF» (Mac) oppure, su iPhone, tocca Condividi nell'anteprima e salva in File.</p>
   </form>`,`<button class="btn primary" type="submit" form="prt">Stampa o salva in PDF</button>`);
   $('#prt-per').onchange=e=>{$('#prt-date').hidden=e.target.value!=='date'};
@@ -1368,49 +1388,59 @@ function stampa(o){
   if(!sel.length){toast('Nessuna uscita in questo periodo');return}
   const V=sel.filter(f=>!isCamp(f)),C=sel.filter(isCamp);
   const e=x=>esc(x==null?'':String(x)),br=x=>e(x).replace(/\n/g,'<br>');
+  const km=x=>String(x).replace('.',',');
   const man=f=>f.manovre||(f.esercizi||[]).map(n=>({n}));
-  const intest=`<div class="p-run"><span>Libretto di volo${o.nome?' · '+e(o.nome):''}</span><span>Primo corso · ASD Volo anch'io</span></div>`;
-  const dati=rows=>{rows=rows.filter(r=>r[1]!=null&&r[1]!=='');return rows.length?`<dl class="p-kv">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>`:''};
-  const blocco=(tit,html)=>html?`<section class="p-bl"><h3>${tit}</h3>${html}</section>`:'';
+  const corso="Primo corso · ASD Volo anch'io";
+  const toppa=`<img class="p-toppa" src="logo.webp" alt="" onerror="this.remove()">`;
+  const run=`<div class="p-run"><span>${toppa}Libretto di volo${o.nome?' · '+e(o.nome):''}</span><span>${corso}</span></div>`;
+  const feel=m=>m?`<span class="p-feel">${FACE[m]||''}${e(m)}</span>`:'';
+  const visto=o.firma?`<div class="p-visto"><span class="p-visto-t">Visto dell'istruttore</span><div class="p-visto-l"><span>Data</span></div><div class="p-visto-l"><span>Firma</span></div></div>`:'';
+  const riga=items=>{items=items.filter(x=>x&&x[0]!=null&&x[0]!=='');return items.length?`<p class="p-dati">${items.map(([v,l])=>`<span><b>${e(v)}</b>${l?' '+l:''}</span>`).join('')}</p>`:''};
+  const sez=(tit,html,cls='')=>html?`<section class="p-sez ${cls}"><h3>${tit}</h3>${html}</section>`:'';
   const pagina=f=>{const c=isCamp(f);
-    const titolo=c?(f.luogo||'Campetto'):(f.sito||'Volo')+(f.atterraggio?` <span class="p-arr">→ ${e(f.atterraggio)}</span>`:'');
-    const orari=f.inizio?`${e(f.inizio)}${f.fine?'–'+e(f.fine):''}`:'';
-    const nums=c?dati([['Durata',f.durata?fmtDur(f.durata):''],['Gonfiaggi',f.gonfiaggi],['Piccoli voli',f.voletti],['Vela',velaName(f)],['Condizioni',f.vento]])
-      :dati([['Tipo',f.tipo],['Durata',f.durata?fmtDur(f.durata):''],['Quota max',f.quotaMax!=null?f.quotaMax+' m':''],['Quota decollo',f.quotaDecollo!=null?f.quotaDecollo+' m':''],['Dislivello',f.dislivello!=null?f.dislivello+' m':''],['Distanza',f.distanza!=null?f.distanza+' km':''],['Percorso',f.lunghezza?f.lunghezza+' km':''],['Salita max',f.salitaMax?'+'+f.salitaMax+' m/s':''],['Velocità max',f.velMax?f.velMax+' km/h':''],['Vela',velaName(f)],['Condizioni',f.vento],['Traccia',f.fileTraccia]]);
-    const prof=!c&&f.profilo&&f.profilo.length>1?(()=>{const mn=Math.min(...f.profilo),mx=Math.max(...f.profilo);return `<div class="p-prof"><small>Profilo di quota · ${mn}–${mx} m</small><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="${sparkPath(f.profilo,300,70,4)} L300 70 L0 70 Z" fill="#dfe8f1"/><path d="${sparkPath(f.profilo,300,70,4)}" fill="none" stroke="#1d6fb8" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div>`})():'';
+    const titolo=c?e(f.luogo||'Campetto'):e(f.sito||'Volo')+(f.atterraggio?` <span class="p-arr">→ ${e(f.atterraggio)}</span>`:'');
+    const quando=e(fmtDate(f.data))+(f.inizio?` · ${e(f.inizio)}${f.fine?'–'+e(f.fine):''}`:'');
+    const dati=c?riga([[f.durata?fmtDur(f.durata):'','ore'],[f.gonfiaggi,'gonfiaggi'],[f.voletti,'piccoli voli'],[velaName(f),''],[f.vento,'']])
+      :riga([[f.tipo,''],[f.durata?fmtDur(f.durata):'','di volo'],[f.quotaMax!=null?f.quotaMax+' m':'','quota max'],[f.quotaDecollo!=null?f.quotaDecollo+' m':'','al decollo'],[f.dislivello!=null?f.dislivello+' m':'','di dislivello'],[f.distanza!=null?km(f.distanza)+' km':'','dal decollo'],[f.lunghezza?km(f.lunghezza)+' km':'','percorsi'],[f.salitaMax?'+'+km(f.salitaMax)+' m/s':'','salita max'],[f.velMax?f.velMax+' km/h':'','velocità max'],[velaName(f),''],[f.vento,'']]);
+    const prof=!c&&f.profilo&&f.profilo.length>1?(()=>{const mn=Math.min(...f.profilo),mx=Math.max(...f.profilo),d=sparkPath(f.profilo,300,70,4);return `<div class="p-prof"><small>Profilo di quota · ${mn}–${mx} m</small><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="${d} L300 70 L0 70 Z" fill="#e3edf6"/><path d="${d}" fill="none" stroke="#1d6fb8" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div>`})():'';
     const trac=!c&&f.traccia?`<div class="p-trac">${trackSvg(f.traccia)}</div>`:'';
     const M=man(f);
-    const diario=[['Feeling',f.umore],...DIARIO.map(([k,l])=>[l,f[k]]),[c?'Dove ho fatto fatica o sentito tensione':'Dove ho sentito paura o tensione',f.paura],['Cosa porto alla prossima uscita',f.prossimo&&f.progredire!==f.prossimo?f.prossimo:'']].filter(x=>x[1]);
-    const SET=c?COMFORT_CAMP:COMFORT,cf=f.comfort&&Object.keys(f.comfort).length?SET.filter(([k])=>f.comfort[k]).map(([k,l])=>`<div class="p-cf"><span>${e(l)}</span><svg class="p-dots" viewBox="0 0 64 12" width="64" height="12" aria-hidden="true">${[1,2,3,4,5].map(i=>`<circle cx="${6+i*12-12}" cy="6" r="4.5" fill="${i<=f.comfort[k]?'#10283d':'none'}" stroke="${i<=f.comfort[k]?'#10283d':'#999'}" stroke-width="1"/>`).join('')}</svg><small>${e((SCALA.find(x=>x[0]===+f.comfort[k])||[])[1]||'')}</small></div>`).join(''):'';
-    return `<article class="p-page">${intest}
-      <header class="p-ph"><div class="p-badge ${c?'camp':''}">${c?'Campetto':'Volo'} n° ${num.get(f.id)}</div><h2>${titolo}</h2><p>${e(fmtDate(f.data))}${orari?' · '+orari:''}</p></header>
-      ${nums}
+    const dia=[...DIARIO.map(([k,l])=>[l,f[k]]),[c?'Dove ho fatto fatica o sentito tensione':'Dove ho sentito paura o tensione',f.paura],['Cosa porto alla prossima uscita',f.prossimo&&f.progredire!==f.prossimo?f.prossimo:'']].filter(x=>x[1]);
+    const SET=c?COMFORT_CAMP:COMFORT,hasC=f.comfort&&Object.keys(f.comfort).length;
+    const cfList=hasC?SET.filter(([k])=>f.comfort[k]).map(([k,l])=>{const v=+f.comfort[k];return `<div class="p-cf"><span>${e(l)}</span><svg class="p-dots" viewBox="0 0 58 10" width="58" height="10" aria-hidden="true">${[1,2,3,4,5].map(i=>`<circle cx="${5+(i-1)*12}" cy="5" r="4" fill="${i<=v?'var(--acc)':'none'}" stroke="${i<=v?'var(--acc)':'#aaa'}" stroke-width="1"/>`).join('')}</svg><small>${e((SCALA.find(x=>x[0]===v)||[])[1]||'')}</small></div>`}).join(''):'';
+    return `<article class="p-page ${c?'p-camp':'p-volo'}">${run}
+      <header class="p-ph"><div class="p-ph-l"><div class="p-tags"><span class="p-badge">${c?'Campetto':'Volo'} n° ${num.get(f.id)}</span>${feel(f.umore)}</div><h2>${titolo}</h2><p class="p-quando">${quando}</p></div>${visto}</header>
+      ${dati}
       ${prof||trac?`<div class="p-graf">${trac}${prof}</div>`:''}
-      ${blocco(c?'Su cosa ho lavorato':'Esercizi in volo',M.length?`<ul class="p-man">${M.map(m=>`<li>${e(manTxt(m))}</li>`).join('')}</ul>`:'')}
-      ${blocco('Note tecniche',f.note?`<p>${br(f.note)}</p>`:'')}
-      ${blocco("Cosa mi ha detto l'istruttore",f.istruttore?`<p>${br(f.istruttore)}</p>`:'')}
-      ${blocco('Diario',diario.length?`<dl class="p-dia">${diario.map(([k,v])=>`<div><dt>${k}</dt><dd>${br(v)}</dd></div>`).join('')}</dl>`:'')}
-      ${blocco('La mia zona di comfort',cf)}
-      ${blocco('Riflessioni del giorno dopo',f.dopo?`<p>${br(f.dopo)}</p>`:'')}
+      ${sez(c?'Su cosa ho lavorato':'Esercizi in volo',M.length?`<ul class="p-man">${M.map(m=>`<li>${e(manTxt(m))}</li>`).join('')}</ul>`:'')}
+      ${sez('Note tecniche',f.note?`<p>${br(f.note)}</p>`:'')}
+      ${sez("Cosa mi ha detto l'istruttore",f.istruttore?`<blockquote>${br(f.istruttore)}</blockquote>`:'')}
+      ${sez('Diario',dia.length?`<dl class="p-dia">${dia.map(([k,v])=>`<div><dt>${k}</dt><dd>${br(v)}</dd></div>`).join('')}</dl>`:'')}
+      ${sez('La mia zona di comfort',hasC?`<div class="p-cfw"><div class="p-radar">${radarSvg(f.comfort,false,SET)}</div><div class="p-cfl">${cfList}</div></div>`:'')}
+      ${sez('Riflessioni del giorno dopo',f.dopo?`<p>${br(f.dopo)}</p>`:'')}
       ${/^https?:\/\//.test(f.xcontest||'')?`<p class="p-link">Volo online: ${e(f.xcontest)}</p>`:''}
-      ${o.firma?`<div class="p-firma"><div><span>Data</span></div><div><span>Firma dell'istruttore</span></div></div>`:''}
     </article>`};
   let cop='';
   if(o.cop){const tot=V.reduce((s,f)=>s+(f.durata||0),0),gonf=C.reduce((s,f)=>s+(+f.gonfiaggi||0),0),siti=new Set(V.map(f=>f.sito).filter(Boolean));
-    const esTab=(L,groups,tit)=>{const st={};for(const f of L)for(const m of man(f)){const q=st[m.n]||(st[m.n]={n:m.n,t:0,v:0,sx:0,dx:0});q.v++;const k=(m.q||0)+(m.sx||0)+(m.dx||0);q.t+=k||1;q.sx+=m.sx||0;q.dx+=m.dx||0}
+    const esTab=(L,groups,tit,cls)=>{const st={};for(const f of L)for(const m of man(f)){const q=st[m.n]||(st[m.n]={n:m.n,t:0,v:0,sx:0,dx:0});q.v++;const k=(m.q||0)+(m.sx||0)+(m.dx||0);q.t+=k||1;q.sx+=m.sx||0;q.dx+=m.dx||0}
       const base=groups.flatMap(g=>g[1]);const R=Object.values(st).sort((x,y)=>{const i=base.indexOf(x.n),j=base.indexOf(y.n);return (i<0?999:i)-(j<0?999:j)});
-      return R.length?`<h3 class="p-h3">${tit}</h3><table class="p-tab"><thead><tr><th>Esercizio</th><th class="p-num">Volte</th><th class="p-num">Uscite</th><th>Lato</th></tr></thead><tbody>${R.map(q=>`<tr><td>${e(q.n)}</td><td class="p-num">${q.t}</td><td class="p-num">${q.v}</td><td>${q.sx||q.dx?`sx ${q.sx} · dx ${q.dx}`:''}</td></tr>`).join('')}</tbody></table>`:''};
-    cop=`<article class="p-page p-cover"><header class="p-head"><div><h1>Libretto di volo</h1><p>${o.nome?`<b>${e(o.nome)}</b> · `:''}Primo corso · ASD Volo anch'io</p></div><div class="p-meta">${e(per)}<br><small>Stampato il ${e(fmtDate(today()))}</small></div></header>
-      <div class="p-tot"><div><b>${V.length}</b><span>voli</span></div><div><b>${fmtDur(tot)}</b><span>ore di volo</span></div><div><b>${siti.size}</b><span>${siti.size===1?'decollo':'decolli diversi'}</span></div>${o.camp?`<div><b>${C.length}</b><span>campetti</span></div><div><b>${gonf}</b><span>gonfiaggi</span></div>`:''}</div>
-      <h3 class="p-h3">Le uscite</h3><table class="p-tab"><thead><tr><th></th><th>Data</th><th>Dove</th><th class="p-num">Durata</th></tr></thead><tbody>${sel.map(f=>`<tr><td class="p-n">${isCamp(f)?'C':'V'} ${num.get(f.id)}</td><td>${e(fmtDate(f.data))}</td><td>${e(isCamp(f)?(f.luogo||'Campetto'):(f.sito||'')+(f.atterraggio?' → '+f.atterraggio:''))}</td><td class="p-num">${f.durata?fmtDur(f.durata):'—'}</td></tr>`).join('')}</tbody></table>
-      ${esTab(V,MANOVRE_VOLO,'Esercizi in volo')}${esTab(C,MANOVRE_CAMP,'Esercizi al campetto')}
+      return R.length?`<div class="p-esb ${cls}"><h3>${tit}</h3>${R.map(q=>`<div class="p-esr"><span>${e(q.n)}${q.sx||q.dx?` <small>sx ${q.sx} · dx ${q.dx}</small>`:''}</span><b>${q.t}</b></div>`).join('')}</div>`:''};
+    const tots=[[V.length,'voli'],[fmtDur(tot),'ore di volo'],[siti.size,siti.size===1?'decollo':'decolli diversi']].concat(o.camp?[[C.length,'campetti'],[gonf,'gonfiaggi']]:[]);
+    cop=`<article class="p-page p-cover">
+      <header class="p-cov-h">${toppa.replace('p-toppa','p-toppa-big')}<div><p class="p-cov-k">${corso}</p><h1>Libretto di volo</h1>${o.nome?`<p class="p-cov-n">${e(o.nome)}</p>`:''}</div></header>
+      <p class="p-cov-per">${e(per)} · stampato il ${e(fmtDate(today()))}</p>
+      <div class="p-tot">${tots.map(([v,l])=>`<div><b>${e(v)}</b><span>${l}</span></div>`).join('')}</div>
+      <h3 class="p-h3">Le uscite</h3>
+      <div class="p-elenco">${sel.map(f=>`<div class="p-el ${isCamp(f)?'p-camp':'p-volo'}"><span class="p-el-n">${isCamp(f)?'C':'V'}${num.get(f.id)}</span><span class="p-el-d">${e(fmtDate(f.data))}</span><span class="p-el-w">${e(isCamp(f)?(f.luogo||'Campetto'):(f.sito||'')+(f.atterraggio?' → '+f.atterraggio:''))}</span><span class="p-el-t">${f.durata?fmtDur(f.durata):''}</span></div>`).join('')}</div>
+      <div class="p-esw">${esTab(V,MANOVRE_VOLO,'Esercizi in volo','p-volo')}${esTab(C,MANOVRE_CAMP,'Esercizi al campetto','p-camp')}</div>
       <p class="p-note">V = volo, C = campetto. Il numero conta tutte le uscite registrate, anche fuori dal periodo scelto.</p></article>`}
   const html=`<div class="p-doc">${cop}${sel.map(pagina).join('')}</div>`;
   let root=document.getElementById('print-root');if(!root){root=document.createElement('div');root.id='print-root';document.body.appendChild(root)}
   root.innerHTML=html;document.body.classList.add('printing');
   const fine=()=>{document.body.classList.remove('printing');root.innerHTML='';window.removeEventListener('afterprint',fine)};
   window.addEventListener('afterprint',fine);
-  setTimeout(()=>{try{window.print()}catch(err){toast('Stampa non disponibile su questo dispositivo')}},60);
+  const imgs=[...root.querySelectorAll('img')].map(im=>im.complete?null:new Promise(ok=>{im.onload=im.onerror=ok;setTimeout(ok,1500)})).filter(Boolean);
+  Promise.all(imgs).then(()=>setTimeout(()=>{try{window.print()}catch(err){toast('Stampa non disponibile su questo dispositivo')}},60));
 }
 /* ---------- backup ---------- */
 function exportData(){
