@@ -550,8 +550,11 @@ details.zona{display:block;padding:14px 16px;margin-bottom:12px}.zona summary .l
   @page{size:A4;margin:12mm 12mm 12mm}
   body.printing>*:not(#print-root){display:none!important}
   body.printing,html:has(body.printing){background:#fff!important}
+  body.printing{padding:0!important;margin:0!important;display:block!important;min-height:0!important;overflow:visible!important;gap:0!important}
+  body.printing::before,body.printing::after{display:none!important;content:none!important}
+  body.printing #print-root{width:auto!important;max-width:none!important;margin:0!important;padding:0!important;position:static!important}
   body.printing #print-root{display:block;color:#111;font:10.5pt/1.4 var(--f-body),system-ui,sans-serif}
-  .p-page{break-after:page;page-break-after:always;display:flex;flex-direction:column;gap:9px;min-height:266mm;box-sizing:border-box}.p-cover{min-height:0}
+  .p-page{break-after:page;page-break-after:always;display:flex;flex-direction:column;gap:9px}
   .p-page:last-child{break-after:auto;page-break-after:auto}
   .p-run{display:flex;justify-content:space-between;font-size:8pt;color:#777;border-bottom:1px solid #ddd;padding-bottom:3px}
   .p-ph h2{font:700 19pt var(--f-label),sans-serif;margin:2px 0 0;color:#10283d}.p-ph p{margin:1px 0 0;color:#444}.p-arr{font-weight:500;color:#444;font-size:14pt}
@@ -563,7 +566,7 @@ details.zona{display:block;padding:14px 16px;margin-bottom:12px}.zona summary .l
   .p-dia{margin:3px 0 0}.p-dia div{margin-bottom:4px}.p-dia dt{font-weight:700;font-size:9.5pt}.p-dia dd{margin:0}
   .p-cf{display:grid;grid-template-columns:1fr auto 80px;gap:8px;align-items:center;font-size:9.5pt;padding:2px 0;border-bottom:1px dotted #ddd}.p-cf small{color:#666}.p-dots{display:flex;gap:3px}.p-dots i{width:9px;height:9px;border-radius:50%;border:1px solid #999}.p-dots i.on{background:#10283d;border-color:#10283d}
   .p-link{font-size:8.5pt;color:#555;word-break:break-all;margin:0}
-  .p-firma{margin-top:auto;display:grid;grid-template-columns:1fr 2fr;gap:14px;padding-top:16px}.p-firma div{border-bottom:1px solid #333;height:16mm;position:relative}.p-firma span{position:absolute;bottom:-14px;left:0;font-size:8pt;color:#666}
+  .p-firma{display:grid;grid-template-columns:1fr 2fr;gap:14px;padding-top:10px;margin-top:8px;break-inside:avoid;page-break-inside:avoid}.p-firma div{border-bottom:1px solid #333;height:16mm;position:relative}.p-firma span{position:absolute;bottom:-14px;left:0;font-size:8pt;color:#666}
   .p-cover{gap:10px}.p-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #10283d;padding-bottom:6px}
   .p-head h1{font:700 22pt var(--f-label),sans-serif;margin:0;color:#10283d}.p-head p{margin:2px 0 0}.p-meta{text-align:right}
   .p-tot{display:flex;gap:8px}.p-tot div{flex:1;border:1px solid #bbb;border-radius:6px;padding:6px 8px}.p-tot b{display:block;font-size:14pt}.p-tot span{font-size:8.5pt;color:#555}
@@ -1378,7 +1381,7 @@ function stampa(o){
     const trac=!c&&f.traccia?`<div class="p-trac">${trackSvg(f.traccia)}</div>`:'';
     const M=man(f);
     const diario=[['Feeling',f.umore],...DIARIO.map(([k,l])=>[l,f[k]]),[c?'Dove ho fatto fatica o sentito tensione':'Dove ho sentito paura o tensione',f.paura],['Cosa porto alla prossima uscita',f.prossimo&&f.progredire!==f.prossimo?f.prossimo:'']].filter(x=>x[1]);
-    const SET=c?COMFORT_CAMP:COMFORT,cf=f.comfort&&Object.keys(f.comfort).length?SET.filter(([k])=>f.comfort[k]).map(([k,l])=>`<div class="p-cf"><span>${e(l)}</span><span class="p-dots">${[1,2,3,4,5].map(i=>`<i class="${i<=f.comfort[k]?'on':''}"></i>`).join('')}</span><small>${e((SCALA.find(x=>x[0]===+f.comfort[k])||[])[1]||'')}</small></div>`).join(''):'';
+    const SET=c?COMFORT_CAMP:COMFORT,cf=f.comfort&&Object.keys(f.comfort).length?SET.filter(([k])=>f.comfort[k]).map(([k,l])=>`<div class="p-cf"><span>${e(l)}</span><svg class="p-dots" viewBox="0 0 64 12" width="64" height="12" aria-hidden="true">${[1,2,3,4,5].map(i=>`<circle cx="${6+i*12-12}" cy="6" r="4.5" fill="${i<=f.comfort[k]?'#10283d':'none'}" stroke="${i<=f.comfort[k]?'#10283d':'#999'}" stroke-width="1"/>`).join('')}</svg><small>${e((SCALA.find(x=>x[0]===+f.comfort[k])||[])[1]||'')}</small></div>`).join(''):'';
     return `<article class="p-page">${intest}
       <header class="p-ph"><div class="p-badge ${c?'camp':''}">${c?'Campetto':'Volo'} n° ${num.get(f.id)}</div><h2>${titolo}</h2><p>${e(fmtDate(f.data))}${orari?' · '+orari:''}</p></header>
       ${nums}
